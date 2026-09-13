@@ -1,0 +1,15 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+*.swp
+*.swo
+*~
+
+# Temp
+*.tmp
+*.bak
+
+# Keep .obsidian/ if you still want to open in Obsidian occasionally
+# .obsidian/
