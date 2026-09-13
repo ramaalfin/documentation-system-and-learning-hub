@@ -22,3 +22,49 @@ Migrated from Obsidian-dependent setup to Git-native workflow:
 - Updated AGENTS.md to use standard markdown links instead of Obsidian wikilinks
 - Updated overview.md and conventions.md for Git workflow
 - Set up GitHub as remote for cross-device sync via GitHub Mobile
+
+## [2026-09-13] ingest | Vue Templates
+
+Processed raw/Vue Templates.md. Created summary page (sources/), 3 concept pages (vue-template-fundamentals, template-directives, template-compilation). Covered Vue 3 template compilation pipeline, all major directives, static hoisting optimization, patch flags, and common pitfalls.
+
+## [2026-09-13] upgrade | Second Brain Enhancement
+
+Enhanced wiki to "Second Brain" system with new workflows:
+- Added directories: learning/, career/, projects/, journal/, experiences/
+- Updated AGENTS.md with 5 new workflows: Learning, Career, Projects, Journal, Experiences
+- Created templates for all new categories
+- Updated scripts (health.sh, search.sh) to support new directories
+- Added new scripts: new-journal.sh, new-learning.sh, new-project.sh, new-experience.sh
+- Updated overview.md and index.md with new categories
+- Added status and priority fields to frontmatter format
+
+## [2026-09-13] ingest | Second Brain Workflow Guide
+
+Saved workflow guide for using Second Brain effectively. Created analyses/second-brain-workflow-guide.md with daily workflow, efficiency checklist, template reference, and best practices.
+
+## [2026-09-13] learning | Vue.js Fundamentals
+
+Created learning path for Vue.js. Established learning vuejs-fundamentals.md with goals, skills, milestones, and progress tracking. Linked to Vue Templates source and concepts.
+
+## [2026-09-13] projects | Vue Portfolio
+
+Created project for Vue portfolio. Established vue-portfolio.md with goals, timeline, milestones, and technologies. Linked to Vue Templates learning path and career goals.
+
+## [2026-09-13] journal | Daily Entry
+
+Created daily journal entry for 2026-09-13. Documented accomplishments, challenges, insights, and learning from Vue Templates study session. Linked to learning path, project, and source.
+
+## [2026-09-13] link | Cross-reference Update
+
+Updated related links across all Vue Templates pages:
+- Source: vue-templates.md → added links to learning, project, journal
+- Concept: vue-template-fundamentals.md → added links to learning, project
+- All pages now properly interconnected for Second Brain multiplier effect
+
+## [2026-09-13] expand | Vue Template Fundamentals
+
+Expanded vue-template-fundamentals.md with detailed compilation pipeline sections:
+- Added "Parse: HTML Template → Template AST" — pipeline, 14 AST node types, concrete AST JSON example, programmatic compilation with `compile()` API
+- Added "Transform: Optimasi AST" — static hoisting, patch flagging (bitmask), tree flattening, block tree collection, v-once/v-memo handling
+- Added "Generate: Render Function Output" — module mode vs function mode, generated helpers, render function anatomy, complete flow diagram
+- Updated Key Takeaways with compilation pipeline summary

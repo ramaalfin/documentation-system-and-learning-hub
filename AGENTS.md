@@ -25,7 +25,12 @@ Three layers:
 │   ├── sources/                #   Summary pages for each source
 │   ├── entities/               #   Entity pages (people, orgs, tools)
 │   ├── concepts/               #   Concept pages (theories, methods)
-│   └── analyses/               #   Analysis pages (comparisons, synthesis)
+│   ├── analyses/               #   Analysis pages (comparisons, synthesis)
+│   ├── learning/               #   Learning paths and skill development
+│   ├── career/                 #   Career goals, skills, portfolio
+│   ├── projects/               #   Active and past projects
+│   ├── journal/                #   Daily journal and reflections
+│   └── experiences/            #   Life experiences and timeline
 ├── scripts/                    # Git workflow helper scripts
 │   ├── sync.sh                 #   Push/pull/status wrapper
 │   ├── search.sh               #   Search across wiki
@@ -47,6 +52,7 @@ When the user asks to ingest a source:
 5. Create or update relevant concept pages in `wiki/concepts/`
 6. Update `wiki/index.md` with the new entry
 7. Append to `wiki/log.md` with timestamp
+8. Move the processed raw documents to '/archives' folder.
 
 A single source may touch 10-15 wiki pages.
 
@@ -70,6 +76,51 @@ When the user asks to health-check the wiki:
 5. Check for missing cross-references
 6. Report findings and suggest fixes
 
+### Learning
+
+When the user wants to track learning progress:
+
+1. Create or update learning path pages in `wiki/learning/`
+2. Link to relevant concepts and sources
+3. Track skill development and milestones
+4. Update career goals and portfolio
+
+### Career
+
+When the user wants to manage career development:
+
+1. Create or update career goal pages in `wiki/career/`
+2. Track skills, achievements, and portfolio items
+3. Link to relevant projects and experiences
+4. Update learning paths based on career needs
+
+### Projects
+
+When the user wants to manage projects:
+
+1. Create or update project pages in `wiki/projects/`
+2. Track project status, goals, and outcomes
+3. Link to relevant sources, concepts, and experiences
+4. Archive completed projects
+
+### Journal
+
+When the user wants to journal or reflect:
+
+1. Create daily/weekly journal entries in `wiki/journal/`
+2. Capture thoughts, ideas, and reflections
+3. Link to relevant experiences and learning
+4. Track personal growth and insights
+
+### Experiences
+
+When the user wants to record life experiences:
+
+1. Create experience pages in `wiki/experiences/`
+2. Document timeline of events and milestones
+3. Link to relevant learning, career, and project pages
+4. Capture lessons learned and personal growth
+
 ## Wiki Page Conventions
 
 ### Frontmatter
@@ -79,12 +130,14 @@ All wiki pages should include YAML frontmatter:
 ```yaml
 ---
 title: Page Title
-type: source | entity | concept | analysis
+type: source | entity | concept | analysis | learning | career | project | journal | experience
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
 tags: [tag1, tag2]
 sources: [source-filename.md]
 related: [other-page.md]
+status: active | completed | archived
+priority: high | medium | low
 ---
 ```
 
@@ -98,6 +151,11 @@ Use standard markdown links: `[Page Name](../type/page-name.md)` or `[Display Te
 - Entity pages: use the entity's common name (e.g., `Andrej Karpathy.md`)
 - Concept pages: use lowercase-kebab-case (e.g., `retrieval-augmented-generation.md`)
 - Analysis pages: use descriptive titles (e.g., `rag-vs-wiki-comparison.md`)
+- Learning pages: use skill/topic name (e.g., `vuejs-fundamentals.md`)
+- Career pages: use goal/milestone name (e.g., `frontend-developer.md`)
+- Project pages: use project name (e.g., `personal-portfolio.md`)
+- Journal pages: use date format (e.g., `2026-09-13.md`)
+- Experience pages: use event/milestone name (e.g., `first-job.md`)
 
 ## Index Format
 
@@ -115,6 +173,21 @@ Use standard markdown links: `[Page Name](../type/page-name.md)` or `[Display Te
 
 ## Analyses
 - [[analysis-name]] - What it compares or explores
+
+## Learning
+- [[learning-path-name]] - Skill or topic being learned
+
+## Career
+- [[career-goal-name]] - Career objective or milestone
+
+## Projects
+- [[project-name]] - Project status and description
+
+## Journal
+- [[journal-entry-date]] - Daily/weekly reflection
+
+## Experiences
+- [[experience-name]] - Life event or milestone
 ```
 
 ## Log Format
@@ -130,6 +203,21 @@ Synthesized answer from 4 wiki pages. Filed as analyses/new-analysis.md.
 
 ## [YYYY-MM-DD] lint | Health check
 Found 2 orphan pages, 1 contradiction, 3 missing cross-references.
+
+## [YYYY-MM-DD] learning | Skill/Topic
+Updated learning path for [skill/topic]. Added 2 new concepts, linked to 3 sources.
+
+## [YYYY-MM-DD] career | Goal/Milestone
+Updated career goal for [goal]. Added 2 new skills, linked to 1 project.
+
+## [YYYY-MM-DD] projects | Project Name
+Updated project status for [project]. Added 2 new milestones, linked to 3 sources.
+
+## [YYYY-MM-DD] journal | Date
+Created daily journal entry. Captured 3 key insights, linked to 2 experiences.
+
+## [YYYY-MM-DD] experiences | Event/Milestone
+Recorded experience: [event]. Linked to 2 learning paths, 1 career goal.
 ```
 
 The prefix format makes the log parseable with unix tools: `grep "^## \[" wiki/log.md`

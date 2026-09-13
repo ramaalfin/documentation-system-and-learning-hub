@@ -13,19 +13,29 @@ SOURCES=$(find wiki/sources -name '*.md' 2>/dev/null | wc -l | tr -d ' ')
 ENTITIES=$(find wiki/entities -name '*.md' 2>/dev/null | wc -l | tr -d ' ')
 CONCEPTS=$(find wiki/concepts -name '*.md' 2>/dev/null | wc -l | tr -d ' ')
 ANALYSES=$(find wiki/analyses -name '*.md' 2>/dev/null | wc -l | tr -d ' ')
+LEARNING=$(find wiki/learning -name '*.md' 2>/dev/null | wc -l | tr -d ' ')
+CAREER=$(find wiki/career -name '*.md' 2>/dev/null | wc -l | tr -d ' ')
+PROJECTS=$(find wiki/projects -name '*.md' 2>/dev/null | wc -l | tr -d ' ')
+JOURNAL=$(find wiki/journal -name '*.md' 2>/dev/null | wc -l | tr -d ' ')
+EXPERIENCES=$(find wiki/experiences -name '*.md' 2>/dev/null | wc -l | tr -d ' ')
 TOTAL=$(find wiki/ -name '*.md' | wc -l | tr -d ' ')
 
-echo "  Sources:   $SOURCES"
-echo "  Entities:  $ENTITIES"
-echo "  Concepts:  $CONCEPTS"
-echo "  Analyses:  $ANALYSES"
-echo "  Total:     $TOTAL"
+echo "  Sources:      $SOURCES"
+echo "  Entities:     $ENTITIES"
+echo "  Concepts:     $CONCEPTS"
+echo "  Analyses:     $ANALYSES"
+echo "  Learning:     $LEARNING"
+echo "  Career:       $CAREER"
+echo "  Projects:     $PROJECTS"
+echo "  Journal:      $JOURNAL"
+echo "  Experiences:  $EXPERIENCES"
+echo "  Total:        $TOTAL"
 echo ""
 
 # Orphan pages (no inbound links)
 echo "Orphan pages (no links pointing to them):"
 ORPHAN_COUNT=0
-for dir in wiki/sources wiki/entities wiki/concepts wiki/analyses; do
+for dir in wiki/sources wiki/entities wiki/concepts wiki/analyses wiki/learning wiki/career wiki/projects wiki/journal wiki/experiences; do
     [ -d "$dir" ] || continue
     for f in "$dir"/*.md; do
         [ -f "$f" ] || continue

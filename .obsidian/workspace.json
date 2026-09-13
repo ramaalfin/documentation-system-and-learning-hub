@@ -4,17 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "7b308e10624d3180",
+        "id": "9b300af59ee042c2",
         "type": "tabs",
         "children": [
           {
-            "id": "d203166df3a0500c",
+            "id": "89196be1884ee59a",
             "type": "leaf",
             "state": {
-              "type": "graph",
-              "state": {},
-              "icon": "lucide-git-fork",
-              "title": "Graph view"
+              "type": "markdown",
+              "state": {
+                "file": "wiki/journal/2026-09-13.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "2026-09-13"
             }
           }
         ]
@@ -51,7 +55,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "Vue Templates",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -181,25 +185,40 @@
       "bases:Create new base": false
     }
   },
-  "active": "250dc0490a7a0b2e",
+  "active": "89196be1884ee59a",
   "lastOpenFiles": [
-    "scripts/new-source.sh",
-    "scripts/health.sh",
-    "scripts/search.sh",
-    "scripts/sync.sh",
-    "scripts",
-    "README.md",
+    "wiki/learning/vuejs-fundamentals.md",
+    "raw/Vue Templates.md",
+    "raw/Tapi kenapa ada banyak sekali Frameworks Javacript?.md",
+    "wiki/concepts/vue-template-fundamentals.md",
+    "wiki/journal/2026-09-13.md",
+    "wiki/index.md",
     "wiki/conventions.md",
+    "wiki/sources/vue-templates.md",
+    "wiki/projects/vue-portfolio.md",
+    "archives/Vue Templates.md",
+    "wiki/analyses/second-brain-workflow-guide.md",
+    "AGENTS.md",
+    "wiki/career/template.md",
+    "scripts/new-career.sh",
+    "scripts/new-experience.sh",
+    "scripts/new-project.sh",
+    "scripts/new-learning.sh",
+    "scripts/new-journal.sh",
+    "wiki/experiences/template.md",
+    "wiki/journal/template.md",
+    "wiki/projects/template.md",
+    "wiki/learning/template.md",
+    "wiki/experiences",
+    "wiki/journal",
+    "wiki/projects",
+    "wiki/career",
+    "wiki/learning",
+    "wiki/concepts/template-compilation.md",
+    "wiki/concepts/template-directives.md",
+    "README.md",
     "wiki/overview.md",
     "wiki/log.md",
-    "wiki/index.md",
-    "AGENTS.md",
-    "wiki/sources",
-    "wiki/entities",
-    "wiki/concepts",
-    "wiki/analyses",
-    "wiki",
-    "raw/assets",
     "Welcome.md"
   ]
 }

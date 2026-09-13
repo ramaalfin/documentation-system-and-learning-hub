@@ -10,7 +10,7 @@ cd "$(dirname "$0")/.."
 if [ -z "$QUERY" ]; then
     echo "Usage: $0 <keyword> [scope]"
     echo ""
-    echo "Scopes: all, sources, entities, concepts, analyses"
+    echo "Scopes: all, sources, entities, concepts, analyses, learning, career, projects, journal, experiences"
     exit 1
 fi
 
@@ -30,6 +30,21 @@ case $SCOPE in
     analyses)
         grep -rni "$QUERY" wiki/analyses/ --include="*.md" 2>/dev/null || echo "No results."
         ;;
+    learning)
+        grep -rni "$QUERY" wiki/learning/ --include="*.md" 2>/dev/null || echo "No results."
+        ;;
+    career)
+        grep -rni "$QUERY" wiki/career/ --include="*.md" 2>/dev/null || echo "No results."
+        ;;
+    projects)
+        grep -rni "$QUERY" wiki/projects/ --include="*.md" 2>/dev/null || echo "No results."
+        ;;
+    journal)
+        grep -rni "$QUERY" wiki/journal/ --include="*.md" 2>/dev/null || echo "No results."
+        ;;
+    experiences)
+        grep -rni "$QUERY" wiki/experiences/ --include="*.md" 2>/dev/null || echo "No results."
+        ;;
     all)
         grep -rni "$QUERY" wiki/ --include="*.md" 2>/dev/null | head -30
         echo ""
@@ -37,6 +52,6 @@ case $SCOPE in
         ;;
     *)
         echo "Unknown scope: $SCOPE"
-        echo "Available: all, sources, entities, concepts, analyses"
+        echo "Available: all, sources, entities, concepts, analyses, learning, career, projects, journal, experiences"
         ;;
 esac

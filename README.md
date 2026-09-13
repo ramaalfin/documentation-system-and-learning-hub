@@ -1,6 +1,6 @@
 # Documentation System & Learning Hub
 
-A personal knowledge base built using the [LLM Wiki pattern](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) by Andrej Karpathy. Git-based, no vendor lock-in.
+A personal knowledge base built using the [LLM Wiki pattern](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) by Andrej Karpathy. Enhanced as a "Second Brain" for learning, career development, and life management. Git-based, no vendor lock-in.
 
 ## Quick Start
 
@@ -23,12 +23,22 @@ A personal knowledge base built using the [LLM Wiki pattern](https://gist.github
 │   ├── sources/            #   Source summaries
 │   ├── entities/           #   People, orgs, tools
 │   ├── concepts/           #   Theories, methods
-│   └── analyses/           #   Comparisons, synthesis
+│   ├── analyses/           #   Comparisons, synthesis
+│   ├── learning/           #   Learning paths and skill development
+│   ├── career/             #   Career goals, skills, portfolio
+│   ├── projects/           #   Active and past projects
+│   ├── journal/            #   Daily journal and reflections
+│   └── experiences/        #   Life experiences and timeline
 ├── scripts/                # Helper scripts
 │   ├── sync.sh             #   Push/pull/status
 │   ├── search.sh           #   Search wiki
 │   ├── health.sh           #   Health check
-│   └── new-source.sh       #   New source template
+│   ├── new-source.sh       #   New source template
+│   ├── new-journal.sh      #   New journal entry template
+│   ├── new-learning.sh     #   New learning path template
+│   ├── new-project.sh      #   New project template
+│   ├── new-experience.sh   #   New experience template
+│   └── new-career.sh       #   New career goal template
 └── AGENTS.md               # LLM instructions (the schema)
 ```
 
@@ -46,6 +56,11 @@ The wiki has three layers:
 - "Ingest this article" → processes source, creates wiki pages
 - "What do I know about X?" → queries wiki, synthesizes answer
 - "Health check the wiki" → finds orphans, contradictions, gaps
+- "Create a journal entry for today" → creates daily journal
+- "Help me plan my learning path for X" → creates learning goal
+- "Start a new project for X" → creates project plan
+- "Record my experience with X" → creates experience page
+- "Set a career goal for X" → creates career objective
 
 ### Git Commands (via scripts)
 ```bash
@@ -66,6 +81,21 @@ The wiki has three layers:
 
 # Create new source template
 ./scripts/new-source.sh "source-name"
+
+# Create new journal entry
+./scripts/new-journal.sh [date]
+
+# Create new learning path
+./scripts/new-learning.sh "learning-path-name"
+
+# Create new project
+./scripts/new-project.sh "project-name"
+
+# Create new experience
+./scripts/new-experience.sh "experience-name"
+
+# Create new career goal
+./scripts/new-career.sh "career-goal-name"
 ```
 
 ## Sync Across Devices
