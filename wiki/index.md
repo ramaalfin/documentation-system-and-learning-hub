@@ -13,6 +13,8 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 ## Sources
 
 - [[vue-templates]] - Vue Templates: HTML-based syntax for declarative DOM-to-data binding (2026-09-13)
+- [[vue-directives]] - Vue Directives: Special attributes (v-prefix) for reactive DOM behavior + custom directives (2026-09-15)
+- [[vue-error-and-warn-handler]] - Vue Error & Warn Handler: Custom global handlers untuk capture application errors (2026-09-15)
 
 ## Entities
 
@@ -22,6 +24,8 @@ _No entities documented yet._
 
 - [[vue-template-fundamentals]] - Core concepts: text interpolation, attribute binding, reactivity flow
 - [[template-directives]] - Directives reference: v-if, v-for, v-on, v-model, v-show + modifiers
+- [[custom-directives]] - Custom directives: lifecycle hooks, binding args, DOM behaviors, memory cleanup
+- [[error-handling]] - Error handling di Vue: global handlers, component-level boundaries, async error capture
 - [[template-compilation]] - Compiler pipeline: AST, static hoisting, patch flags, runtime vs build-time
 
 ## Analyses

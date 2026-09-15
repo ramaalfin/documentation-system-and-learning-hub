@@ -68,3 +68,11 @@ Expanded vue-template-fundamentals.md with detailed compilation pipeline section
 - Added "Transform: Optimasi AST" — static hoisting, patch flagging (bitmask), tree flattening, block tree collection, v-once/v-memo handling
 - Added "Generate: Render Function Output" — module mode vs function mode, generated helpers, render function anatomy, complete flow diagram
 - Updated Key Takeaways with compilation pipeline summary
+
+## [2026-09-15] ingest | Vue Directives
+
+Processed raw/Vue Directives.md. Created summary page (sources/vue-directives.md) and concept page (concepts/custom-directives.md). Added custom directives (lifecycle hooks, binding args, DOM behaviors), memory leak prevention (unmounted cleanup), and v-html security (XSS risk). Updated index with 2 new entries.
+
+## [2026-09-15] ingest | Vue Error And Warn Handler
+
+Processed raw/Vue Error And Warn Handler.md. Created summary page (sources/vue-error-and-warn-handler.md) and concept page (concepts/error-handling.md) dalam bahasa Indonesia. Covered app.config.errorHandler, app.config.warnHandler, onErrorCaptured, error boundary pattern, async error handling, dan production setup. Updated index with 2 new entries.
