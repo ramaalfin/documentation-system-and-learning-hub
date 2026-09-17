@@ -187,6 +187,8 @@
   },
   "active": "b76fc5db3b197812",
   "lastOpenFiles": [
+    "wiki/concepts/props.md",
+    "wiki/sources/props-vuejs.md",
     "wiki/sources/component-basics-passing-props.md",
     "raw/Components Basics.md",
     "raw/Props  Vue.js.md",
@@ -211,8 +213,6 @@
     "wiki/conventions.md",
     "raw/Vue Error And Warn Handler.md",
     "raw/Vue Templates.md",
-    "wiki/concepts/vue-template-fundamentals.md",
-    "wiki/journal/2026-09-13.md",
     "Untitled",
     "scripts/new-career.sh",
     "scripts/new-experience.sh",

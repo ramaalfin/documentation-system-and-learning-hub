@@ -84,3 +84,7 @@ Processed raw/Component Registration.md. Created summary page (sources/component
 ## [2026-09-17] ingest | Single-File Components
 
 Processed raw/Single-File Components.md. Created summary page (sources/single-file-components.md) and concept page (concepts/single-file-components.md) dalam bahasa Indonesia. Covered SFC structure (template/script/style), benefits, compilation pipeline, `<script setup>` vs Options API, separation of concerns discussion, src imports alternative. Updated index with 2 new entries.
+
+## [2026-09-17] ingest | Props (Component Basics + Vue.js Guide)
+
+Processed raw/Components Basics.md (Passing Props section) and raw/Props Vue.js.md. Created 2 source pages (sources/component-basics-passing-props.md, sources/props-vuejs.md) and 1 concept page (concepts/props.md) dalam bahasa Indonesia. Covered props declaration (array, object, TypeScript), reactive props destructure, static vs dynamic passing, one-way data flow, prop validation, boolean casting, object spread binding, custom events, slots, dynamic components. Updated index with 3 new entries.

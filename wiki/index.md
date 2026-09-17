@@ -17,6 +17,8 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 - [[vue-error-and-warn-handler]] - Vue Error & Warn Handler: Custom global handlers untuk capture application errors (2026-09-15)
 - [[component-registration]] - Component Registration: Global vs local registration, name casing, tree-shaking (2026-09-17)
 - [[single-file-components]] - Single-File Components: Template + logic + styling dalam satu file `.vue` (2026-09-17)
+- [[component-basics-passing-props]] - Component Basics — Passing Props: Props, events, slots, dynamic components (2026-09-17)
+- [[props-vuejs]] - Props (Vue.js Guide): Deklarasi, validation, one-way data flow, boolean casting (2026-09-17)
 
 ## Entities
 
@@ -30,6 +32,7 @@ _No entities documented yet._
 - [[error-handling]] - Error handling di Vue: global handlers, component-level boundaries, async error capture
 - [[component-registration]] - Component registration: global vs local, name casing, tree-shaking considerations
 - [[single-file-components]] - SFC: `<template>`, `<script setup>`, `<style>`, compilation, separation of concerns
+- [[props]] - Props: declaration, passing, one-way data flow, validation, boolean casting
 - [[template-compilation]] - Compiler pipeline: AST, static hoisting, patch flags, runtime vs build-time
 
 ## Analyses
