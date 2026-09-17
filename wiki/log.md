@@ -88,3 +88,11 @@ Processed raw/Single-File Components.md. Created summary page (sources/single-fi
 ## [2026-09-17] ingest | Props (Component Basics + Vue.js Guide)
 
 Processed raw/Components Basics.md (Passing Props section) and raw/Props Vue.js.md. Created 2 source pages (sources/component-basics-passing-props.md, sources/props-vuejs.md) and 1 concept page (concepts/props.md) dalam bahasa Indonesia. Covered props declaration (array, object, TypeScript), reactive props destructure, static vs dynamic passing, one-way data flow, prop validation, boolean casting, object spread binding, custom events, slots, dynamic components. Updated index with 3 new entries.
+
+## [2026-09-17] ingest | Component Events (Component Basics + Component Events)
+
+Processed raw/Components Basics.md (Listening to Events section) and raw/Component Events.md. Created 2 source pages (sources/component-basics-listening-to-events.md, sources/component-events.md) and 1 concept page (concepts/component-events.md) dalam bahasa Indonesia. Covered emitting events ($emit, defineEmits), listening to events, event arguments, event validation (object syntax), TypeScript event typing, non-bubbling behavior, native event handling. Updated index with 3 new entries.
+
+## [2026-09-17] ingest | Component v-model
+
+Processed raw/Component v-model.md. Created summary page (sources/component-v-model.md) and concept page (concepts/component-v-model.md) dalam bahasa Indonesia. Covered defineModel() macro, under the hood (modelValue + update:modelValue), v-model arguments, multiple v-model bindings, custom modifiers, prop options, pre 3.4 usage comparison. Updated index with 2 new entries.

@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "raw/Props  Vue.js.md",
+                "file": "raw/Component v-model.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Props  Vue.js"
+              "title": "Component v-model"
             }
           }
         ]
@@ -187,11 +187,19 @@
   },
   "active": "b76fc5db3b197812",
   "lastOpenFiles": [
+    "wiki/concepts/component-v-model.md",
+    "wiki/sources/component-v-model.md",
+    "raw/Component Events.md",
+    "raw/Component v-model.md",
+    "wiki/concepts/component-events.md",
+    "wiki/sources/component-events.md",
+    "wiki/sources/component-basics-listening-to-events.md",
+    "raw/Props  Vue.js.md",
+    "raw/Components Basics 1.md",
     "wiki/concepts/props.md",
     "wiki/sources/props-vuejs.md",
     "wiki/sources/component-basics-passing-props.md",
     "raw/Components Basics.md",
-    "raw/Props  Vue.js.md",
     "raw/Single-File Components.md",
     "wiki/concepts/single-file-components.md",
     "wiki/sources/single-file-components.md",
@@ -205,14 +213,6 @@
     "wiki/projects/vue-portfolio.md",
     "wiki/projects/template.md",
     "wiki/sources/vue-directives.md",
-    "raw/Vue Directives.md",
-    "README.md",
-    "Welcome.md",
-    "AGENTS.md",
-    "wiki/index.md",
-    "wiki/conventions.md",
-    "raw/Vue Error And Warn Handler.md",
-    "raw/Vue Templates.md",
     "Untitled",
     "scripts/new-career.sh",
     "scripts/new-experience.sh",

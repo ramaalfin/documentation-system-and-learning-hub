@@ -19,6 +19,9 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 - [[single-file-components]] - Single-File Components: Template + logic + styling dalam satu file `.vue` (2026-09-17)
 - [[component-basics-passing-props]] - Component Basics — Passing Props: Props, events, slots, dynamic components (2026-09-17)
 - [[props-vuejs]] - Props (Vue.js Guide): Deklarasi, validation, one-way data flow, boolean casting (2026-09-17)
+- [[component-basics-listening-to-events]] - Component Basics — Listening to Events: Custom events, $emit, event arguments (2026-09-17)
+- [[component-events]] - Component Events: Emit, declare, validate events; TypeScript typing (2026-09-17)
+- [[component-v-model]] - Component v-model: Two-way binding, defineModel(), arguments, multiple bindings, modifiers (2026-09-17)
 
 ## Entities
 
@@ -33,6 +36,8 @@ _No entities documented yet._
 - [[component-registration]] - Component registration: global vs local, name casing, tree-shaking considerations
 - [[single-file-components]] - SFC: `<template>`, `<script setup>`, `<style>`, compilation, separation of concerns
 - [[props]] - Props: declaration, passing, one-way data flow, validation, boolean casting
+- [[component-events]] - Component events: emit, listen, declare, validate, non-bubbling behavior
+- [[component-v-model]] - Component v-model: defineModel(), two-way binding, arguments, modifiers
 - [[template-compilation]] - Compiler pipeline: AST, static hoisting, patch flags, runtime vs build-time
 
 ## Analyses
