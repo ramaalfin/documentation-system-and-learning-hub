@@ -76,3 +76,11 @@ Processed raw/Vue Directives.md. Created summary page (sources/vue-directives.md
 ## [2026-09-15] ingest | Vue Error And Warn Handler
 
 Processed raw/Vue Error And Warn Handler.md. Created summary page (sources/vue-error-and-warn-handler.md) and concept page (concepts/error-handling.md) dalam bahasa Indonesia. Covered app.config.errorHandler, app.config.warnHandler, onErrorCaptured, error boundary pattern, async error handling, dan production setup. Updated index with 2 new entries.
+
+## [2026-09-17] ingest | Component Registration
+
+Processed raw/Component Registration.md. Created summary page (sources/component-registration.md) and concept page (concepts/component-registration.md) dalam bahasa Indonesia. Covered global registration (app.component()), local registration (components option, script setup), component name casing (PascalCase vs kebab-case), tree-shaking considerations. Updated index with 2 new entries.
+
+## [2026-09-17] ingest | Single-File Components
+
+Processed raw/Single-File Components.md. Created summary page (sources/single-file-components.md) and concept page (concepts/single-file-components.md) dalam bahasa Indonesia. Covered SFC structure (template/script/style), benefits, compilation pipeline, `<script setup>` vs Options API, separation of concerns discussion, src imports alternative. Updated index with 2 new entries.

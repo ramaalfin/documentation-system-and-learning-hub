@@ -15,6 +15,8 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 - [[vue-templates]] - Vue Templates: HTML-based syntax for declarative DOM-to-data binding (2026-09-13)
 - [[vue-directives]] - Vue Directives: Special attributes (v-prefix) for reactive DOM behavior + custom directives (2026-09-15)
 - [[vue-error-and-warn-handler]] - Vue Error & Warn Handler: Custom global handlers untuk capture application errors (2026-09-15)
+- [[component-registration]] - Component Registration: Global vs local registration, name casing, tree-shaking (2026-09-17)
+- [[single-file-components]] - Single-File Components: Template + logic + styling dalam satu file `.vue` (2026-09-17)
 
 ## Entities
 
@@ -26,6 +28,8 @@ _No entities documented yet._
 - [[template-directives]] - Directives reference: v-if, v-for, v-on, v-model, v-show + modifiers
 - [[custom-directives]] - Custom directives: lifecycle hooks, binding args, DOM behaviors, memory cleanup
 - [[error-handling]] - Error handling di Vue: global handlers, component-level boundaries, async error capture
+- [[component-registration]] - Component registration: global vs local, name casing, tree-shaking considerations
+- [[single-file-components]] - SFC: `<template>`, `<script setup>`, `<style>`, compilation, separation of concerns
 - [[template-compilation]] - Compiler pipeline: AST, static hoisting, patch flags, runtime vs build-time
 
 ## Analyses
