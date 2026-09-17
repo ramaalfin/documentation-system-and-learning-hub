@@ -22,6 +22,7 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 - [[component-basics-listening-to-events]] - Component Basics — Listening to Events: Custom events, $emit, event arguments (2026-09-17)
 - [[component-events]] - Component Events: Emit, declare, validate events; TypeScript typing (2026-09-17)
 - [[component-v-model]] - Component v-model: Two-way binding, defineModel(), arguments, multiple bindings, modifiers (2026-09-17)
+- [[fallthrough-attributes]] - Fallthrough Attributes: Attribute inheritance, $attrs, disable inheritance, multi-root handling (2026-09-17)
 
 ## Entities
 
@@ -38,6 +39,7 @@ _No entities documented yet._
 - [[props]] - Props: declaration, passing, one-way data flow, validation, boolean casting
 - [[component-events]] - Component events: emit, listen, declare, validate, non-bubbling behavior
 - [[component-v-model]] - Component v-model: defineModel(), two-way binding, arguments, modifiers
+- [[fallthrough-attributes]] - Attribute inheritance: $attrs, fallthrough, disable inheritance, multi-root
 - [[template-compilation]] - Compiler pipeline: AST, static hoisting, patch flags, runtime vs build-time
 
 ## Analyses
