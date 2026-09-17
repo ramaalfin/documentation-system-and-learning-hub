@@ -100,3 +100,7 @@ Processed raw/Component v-model.md. Created summary page (sources/component-v-mo
 ## [2026-09-17] ingest | Fallthrough Attributes
 
 Processed raw/Fallthrough Attributes.md. Created summary page (sources/fallthrough-attributes.md) and concept page (concepts/fallthrough-attributes.md) dalam bahasa Indonesia. Covered attribute inheritance (single root), class & style merging, v-on listener inheritance, nested component forwarding, disabling inheritance (inheritAttrs: false), $attrs access, multi-root node handling, useAttrs() API. Updated index with 2 new entries.
+
+## [2026-09-17] ingest | Template Syntax
+
+Added concept page (concepts/template-syntax.md) untuk bagian Template Syntax dari raw/Vue Templates.md. Covered text interpolation, raw HTML (v-html), attribute binding (v-bind/:), JavaScript expressions, directives (arguments, dynamic arguments, modifiers). Updated index with 1 new concept entry.

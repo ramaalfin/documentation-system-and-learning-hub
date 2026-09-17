@@ -40,6 +40,7 @@ _No entities documented yet._
 - [[component-events]] - Component events: emit, listen, declare, validate, non-bubbling behavior
 - [[component-v-model]] - Component v-model: defineModel(), two-way binding, arguments, modifiers
 - [[fallthrough-attributes]] - Attribute inheritance: $attrs, fallthrough, disable inheritance, multi-root
+- [[template-syntax]] - Template syntax: interpolation, attribute binding, expressions, directives, modifiers
 - [[template-compilation]] - Compiler pipeline: AST, static hoisting, patch flags, runtime vs build-time
 
 ## Analyses
