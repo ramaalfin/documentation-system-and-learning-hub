@@ -104,3 +104,11 @@ Processed raw/Fallthrough Attributes.md. Created summary page (sources/fallthrou
 ## [2026-09-17] ingest | Template Syntax
 
 Added concept page (concepts/template-syntax.md) untuk bagian Template Syntax dari raw/Vue Templates.md. Covered text interpolation, raw HTML (v-html), attribute binding (v-bind/:), JavaScript expressions, directives (arguments, dynamic arguments, modifiers). Updated index with 1 new concept entry.
+
+## [2026-09-17] reorder | Concept Roadmap
+
+Reordered Concepts section di index.md sesuai learning roadmap:
+1. Components: Registration → SFC → Props → Events → v-model → Attribute Inheritance
+2. Templates: Syntax → Fundamentals → Compilation
+3. Directives: Built-in → Custom
+4. App Configurations: Error/Warn Handler

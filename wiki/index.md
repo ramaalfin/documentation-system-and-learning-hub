@@ -2,7 +2,7 @@
 title: Wiki Index
 type: index
 created: 2026-09-13
-updated: 2026-09-13
+updated: 2026-09-17
 tags: [index, navigation]
 ---
 
@@ -30,18 +30,29 @@ _No entities documented yet._
 
 ## Concepts
 
-- [[vue-template-fundamentals]] - Core concepts: text interpolation, attribute binding, reactivity flow
-- [[template-directives]] - Directives reference: v-if, v-for, v-on, v-model, v-show + modifiers
-- [[custom-directives]] - Custom directives: lifecycle hooks, binding args, DOM behaviors, memory cleanup
-- [[error-handling]] - Error handling di Vue: global handlers, component-level boundaries, async error capture
+### 1. Components
+
 - [[component-registration]] - Component registration: global vs local, name casing, tree-shaking considerations
 - [[single-file-components]] - SFC: `<template>`, `<script setup>`, `<style>`, compilation, separation of concerns
 - [[props]] - Props: declaration, passing, one-way data flow, validation, boolean casting
 - [[component-events]] - Component events: emit, listen, declare, validate, non-bubbling behavior
 - [[component-v-model]] - Component v-model: defineModel(), two-way binding, arguments, modifiers
 - [[fallthrough-attributes]] - Attribute inheritance: $attrs, fallthrough, disable inheritance, multi-root
+
+### 2. Templates
+
 - [[template-syntax]] - Template syntax: interpolation, attribute binding, expressions, directives, modifiers
+- [[vue-template-fundamentals]] - Core concepts: text interpolation, attribute binding, reactivity flow
 - [[template-compilation]] - Compiler pipeline: AST, static hoisting, patch flags, runtime vs build-time
+
+### 3. Directives
+
+- [[template-directives]] - Built-in directives: v-if, v-for, v-on, v-model, v-show + modifiers
+- [[custom-directives]] - Custom directives: lifecycle hooks, binding args, DOM behaviors, memory cleanup
+
+### 4. App Configurations
+
+- [[error-handling]] - Error handling di Vue: global handlers, component-level boundaries, async error capture
 
 ## Analyses
 
