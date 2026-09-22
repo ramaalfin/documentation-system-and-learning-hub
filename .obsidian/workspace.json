@@ -41,12 +41,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "wiki/concepts/component-registration.md",
+                "file": "raw/Built-in Directives.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "component-registration"
+              "title": "Built-in Directives"
             }
           }
         ],
@@ -84,7 +84,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "Vue Templates",
+                "query": "single file component",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -92,7 +92,7 @@
                 "sortOrder": "alphabetical"
               },
               "icon": "lucide-search",
-              "title": "Search"
+              "title": "Penelusuran"
             }
           },
           {
@@ -112,7 +112,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 238.046875
   },
   "right": {
     "id": "bc19db2e7bc91c73",
@@ -216,32 +216,32 @@
   },
   "active": "448f3ac0cb2fa108",
   "lastOpenFiles": [
-    "wiki/sources/component-registration.md",
-    "wiki/index.md",
-    "wiki/concepts/component-registration.md",
-    "wiki/conventions.md",
     "raw/Template Syntax.md",
+    "raw/Built-in Directives.md",
+    "raw/Template Syntax 1.md",
     "wiki/concepts/template-syntax.md",
     "raw/Vue Directives.md",
+    "wiki/concepts/fallthrough-attributes.md",
+    "wiki/concepts/component-v-model.md",
+    "wiki/concepts/component-events.md",
+    "wiki/concepts/props.md",
+    "wiki/concepts/single-file-components.md",
+    "raw/Single-File Components.md",
+    "wiki/log.md",
+    "raw/Components Basics.md",
+    "wiki/entities/rama-alfin.md",
+    "wiki/experiences/template.md",
+    "wiki/concepts/component-registration.md",
+    "wiki/sources/cv-rama-alfin.md",
+    "raw/CV_Rama_Alfin.md",
+    "wiki/sources/component-registration.md",
+    "wiki/index.md",
+    "wiki/conventions.md",
     "raw/Vue Templates.md",
     "raw/Fallthrough Attributes.md",
-    "wiki/concepts/fallthrough-attributes.md",
     "wiki/sources/fallthrough-attributes.md",
     "raw/Component v-model.md",
-    "wiki/concepts/component-v-model.md",
     "wiki/sources/component-v-model.md",
-    "raw/Component Events.md",
-    "wiki/concepts/component-events.md",
-    "wiki/sources/component-events.md",
-    "wiki/sources/component-basics-listening-to-events.md",
-    "raw/Props  Vue.js.md",
-    "raw/Components Basics 1.md",
-    "wiki/concepts/props.md",
-    "wiki/sources/props-vuejs.md",
-    "wiki/sources/component-basics-passing-props.md",
-    "raw/Components Basics.md",
-    "raw/Single-File Components.md",
-    "wiki/concepts/single-file-components.md",
     "Untitled",
     "scripts/new-career.sh",
     "scripts/new-experience.sh",

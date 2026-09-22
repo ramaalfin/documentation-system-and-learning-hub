@@ -112,3 +112,15 @@ Reordered Concepts section di index.md sesuai learning roadmap:
 2. Templates: Syntax → Fundamentals → Compilation
 3. Directives: Built-in → Custom
 4. App Configurations: Error/Warn Handler
+
+## [2026-09-17] ingest | CV Rama Alfin Baehaqi
+
+Processed raw/CV_Rama_Alfin.md. Created source page (sources/cv-rama-alfin.md) and entity page (entities/rama-alfin.md) — profil lengkap, tech stack, pengalaman kerja, proyek unggulan, pendidikan. Added entities directory. Updated index with 2 new entries.
+
+## [2026-09-17] expand | Directives
+
+Expanded concepts/template-directives.md dengan konten komprehensif:
+- Directive syntax (arguments, dynamic arguments, modifiers)
+- 10 built-in directives: v-bind, v-on, v-if/v-else-if/v-else, v-show, v-for, v-model, v-slot, v-pre, v-once, v-memo
+- Detailed explanation, behavior notes, code examples, use cases
+- Complete quick reference table, directive priority, best practices

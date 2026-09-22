@@ -2,7 +2,7 @@
 title: Wiki Index
 type: index
 created: 2026-09-13
-updated: 2026-09-17
+updated: 2026-09-17 (last expanded: Directives)
 tags: [index, navigation]
 ---
 
@@ -23,10 +23,11 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 - [[component-events]] - Component Events: Emit, declare, validate events; TypeScript typing (2026-09-17)
 - [[component-v-model]] - Component v-model: Two-way binding, defineModel(), arguments, multiple bindings, modifiers (2026-09-17)
 - [[fallthrough-attributes]] - Fallthrough Attributes: Attribute inheritance, $attrs, disable inheritance, multi-root handling (2026-09-17)
+- [[cv-rama-alfin]] - CV Rama Alfin Baehaqi: Frontend Engineer, 2+ years experience (2026-09-17)
 
 ## Entities
 
-_No entities documented yet._
+- [[rama-alfin]] - Rama Alfin Baehaqi — Frontend Engineer (React, Next.js, TypeScript)
 
 ## Concepts
 
