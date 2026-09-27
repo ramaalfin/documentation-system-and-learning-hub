@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "wiki/sources/ndh-2026-summary.md",
+                "file": "wiki/projects/NDH/ndh-2026-summary.md",
                 "mode": "source",
                 "source": false
               },
@@ -83,8 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 238.046875,
-    "collapsed": true
+    "width": 238.046875
   },
   "right": {
     "id": "bc19db2e7bc91c73",
@@ -186,10 +185,13 @@
       "bases:Buat basis baru": false
     }
   },
-  "active": "18669c5eb8d47603",
+  "active": "250dc0490a7a0b2e",
   "lastOpenFiles": [
+    "wiki/projects/NMS/siklus-bisnis-4-5-6.md",
+    "wiki/projects/NMS/siklus-bisnis-7-8-9-10.md",
+    "wiki/projects/NDH",
     "wiki/concepts/template-syntax.md",
-    "wiki/sources/ndh-2026-summary.md",
+    "wiki/projects/NDH/ndh-2026-summary.md",
     "wiki/concepts/template-directives.md",
     "wiki/concepts/vue-template-fundamentals.md",
     "wiki/projects/vue-portfolio.md",
@@ -213,8 +215,6 @@
     "wiki/log.md",
     "raw/Components Basics.md",
     "wiki/entities/rama-alfin.md",
-    "wiki/experiences/template.md",
-    "wiki/concepts/component-registration.md",
     "Untitled",
     "scripts/new-career.sh",
     "scripts/new-experience.sh",
@@ -222,7 +222,6 @@
     "scripts/new-learning.sh",
     "scripts/new-journal.sh",
     "wiki/experiences",
-    "wiki/journal",
-    "wiki/projects"
+    "wiki/journal"
   ]
 }
