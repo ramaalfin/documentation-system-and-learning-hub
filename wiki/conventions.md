@@ -22,6 +22,40 @@ Your operating preferences and conventions for the wiki. Edit this file to tell 
 - **Format**: Markdown pages, comparison tables, or other formats
 - **Language**: Default language for wiki pages
 
+## Concept Page Depth (wajib)
+
+Setiap halaman di `wiki/concepts/` wajib **lengkap dan detail**, mengikuti
+dokumentasi resmi Vue (`vuejs.org/guide` + `vuejs.org/api`) dan Nuxt
+(`nuxt.com/docs`) — bukan ringkasan, bukan catatan singkat.
+
+Syarat minimum halaman concepts:
+
+1. **Sumber resmi** — fetch dokumentasi resmi sebelum menulis; URL dicatat di
+   frontmatter `sources:` dan bagian "Sumber".
+2. **Semua varian/fungsi API** dijelaskan: sintaks, opsi/parameter, tipe
+   nilai, perilaku default, dan batasan (edge cases).
+3. **Kode contoh nyata** — minimal setengah konten berupa contoh `<script setup>`
+   (+ versi Options API bila relevan), bukan pseudocode.
+4. **Perilaku runtime** dijelaskan: kapan jalan, apa yang berubah di DOM/state,
+   efek samping, warning/error bawaan Vue.
+5. **Pitfall / kesalahan umum** punya bagian sendiri, dengan solusi.
+6. **Perbandingan** dengan API alternatif (mis. `watch` vs `computed`,
+   `v-if` vs `v-show`) dalam tabel.
+7. **Quick reference + best practices** di akhir.
+8. **Tautan silang** `[[…]]` ke halaman terkait di wiki, plus **urutan baca**
+   sesuai roadmap.sh/vue (lihat bagian di bawah).
+9. Panjang wajar: **≥300 baris** — kalau kurang, materinya belum lengkap.
+
+## Urutan Baca (roadmap.sh/vue)
+
+Topik diurutkan 1–82 mengikuti urutan visual `roadmap.sh/vue`. Nominasi urutan
+ada di `wiki/learning/askvue-vue-roadmap.md` bagian "Urutan Baca (1–82)".
+
+- Frontmatter halaman concepts memakai `roadmap-order:` dan `roadmap-topic:`
+- Badan halaman dibuka/bertanda blok kutip: posisi ke-N dari 82, tautan ke
+  `[[askvue-vue-roadmap]]`, topik sebelumnya & sesudahnya
+
+
 ## Naming
 
 - **Entities**: Full name (e.g., "Andrej Karpathy") or handle (e.g., "@karpathy")

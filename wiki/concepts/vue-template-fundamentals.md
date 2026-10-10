@@ -2,17 +2,34 @@
 title: "Vue Template Fundamentals"
 type: concept
 created: 2026-09-13
-updated: 2026-09-13
-tags: [vue, vue3, templates, fundamentals, reactivity]
-sources: [../../raw/Vue Templates.md]
+updated: 2026-10-09
+tags: [vue, vue3, templates, fundamentals, reactivity, compiler, ast, virtual-dom]
+sources:
+  - ../../raw/Vue Templates.md
+  - https://vuejs.org/guide/extras/rendering-mechanism
+  - https://vuejs.org/guide/extras/render-function
+  - https://vuejs.org/api/render-function
+  - https://vuejs.org/guide/scaling-up/sfc
+  - https://vuejs.org/api/ssr
+  - https://vuejs.org/guide/best-practices/performance
+  - https://nuxt.com/docs/4.x/guide/concepts/rendering
+roadmap-order: [1, 5]
+roadmap-topic: [templates, binding-events]
 related:
   - "../sources/vue-templates.md"
   - "template-directives.md"
+  - "template-syntax.md"
   - "template-compilation.md"
+  - "single-file-components.md"
+  - "slots.md"
   - "../learning/vuejs-fundamentals.md"
   - "../projects/vue-portfolio.md"
+  - "../learning/askvue-vue-roadmap.md"
 ---
 ## Vue Template Fundamentals
+
+> **Urutan baca**: #1, #5 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A. Fundamentals.
+> Sebelumnya: — (awal) · Berikutnya: #2 components → [[component-registration]] · Peta: [[askvue-vue-roadmap]]
 
 Template adalah HTML-based syntax yang dideklarasikan secara declarative untuk mengikat rendered DOM ke component data.
 
@@ -534,11 +551,12 @@ Static nodes di-cache terpisah, tidak masuk block children.
 ```
 
 ```javascript
-// v-once dalam render function
+// v-once dalam render function: subtree di-evaluasi saat render pertama,
+// lalu hasilnya di-cache — runtime skip patching pada update berikutnya.
+// (Compiler meng-inline hasilnya; tidak ada patch flag khusus untuk v-once.)
 function render(ctx) {
   return createBlock('div', null, [
-    // Marked as ONCE — runtime skip patching
-    createVNode('p', null, ctx.expensiveComputation, 1 | 128 /* TEXT | FALLBACK */)
+    _hoisted_1 // vnode cache untuk <p v-once> — identik di semua render berikutnya
   ])
 }
 
@@ -769,7 +787,7 @@ const count = ref(42)
 | Method calls | Variable declarations |
 | Arithmetic operators | `for`/`while` loops |
 | Property access | Assignment expressions |
-| Global functions (有限) | Side effects |
+| Global functions (terbatas) | Side effects |
 
 ## Attribute Binding
 
@@ -883,3 +901,246 @@ const items = ref([1, 2, 3])
 16. `v-bind` menghubungkan **attribute DOM** ke **reactive data**
 17. Boolean attributes di-handle otomatis oleh Vue
 18. Template scope terbatas pada **component scope**
+
+## Catatan Nuxt / SSR
+
+- Di Nuxt, semua SFC (`*.vue`) dikompilasi oleh Vite lewat `@vitejs/plugin-vue` pada saat dev/build — template **tidak pernah** dikompilasi di browser. Artinya full runtime compiler tidak ikut ke bundle, dan semua optimasi compile-time (static hoisting, patch flags, block tree) aktif penuh.
+- Render output untuk SSR dihasilkan oleh `vue/server-renderer` (`renderToString`, streaming API) dari app yang dibuat dengan `createSSRApp`. Lihat [[template-compilation]] bagian SSR untuk detail alurnya.
+- Patch flags dan tree flattening juga mempercepat **SSR hydration**: hydrasi satu elemen bisa mengambil fast path berdasarkan patch flag-nya, dan hanya block nodes + dynamic descendants yang di-traverse — partial hydration di level template.
+- Nuxt mendukung rendering mode universal, client-only (`ssr: false`), hybrid (route rules), dan edge-side rendering; semuanya tetap berdiri di atas pipeline kompilasi template yang sama.
+- Untuk pola server components / islands di Nuxt, render function hasil kompilasi dijalankan di server lalu hasil HTML-nya di-embed — prinsip parse/transform/generate di halaman ini tetap berlaku.
+
+## Pitfall / Kesalahan Umum
+
+### 1. Memakai API compiler di runtime tanpa perlu
+
+```javascript
+// ❌ Menarik compile() ke client bundle hanya untuk satu template dinamis
+import { compile } from 'vue'
+const { code } = compile(userTemplate)
+// Bundle membawa full compiler (~14kb min+gz) dan render function
+// dievaluasi via new Function() — lebih lambat, no CSP-safe, no tree-shaking
+```
+
+```javascript
+// ✅ Fix: kompilasi di build time; di runtime hanya pakai render function
+// hasil kompilasi. Untuk input user yang benar-benar dinamis, pertimbangkan
+// sandbox/komponen terpisah, atau terima trade-off runtime compiler secara sadar.
+```
+
+Kompilasi adalah pekerjaan build tool (`@vitejs/plugin-vue`, `vue-loader`). `compile()` dari `'vue'` ada untuk kasus langka (template builder, CMS) — bukan default.
+
+### 2. Template ref vs timing kompilasi
+
+```vue
+<script setup>
+import { ref, onMounted } from 'vue'
+
+const el = ref(null)
+
+console.log(el.value) // null — ref belum terisi
+
+onMounted(() => {
+  console.log(el.value) // <div> — DOM sudah dibuat
+})
+</script>
+
+<template>
+  <div ref="el"></div>
+</template>
+```
+
+Kompilasi **tidak** "meresolve" ref ke elemen; compiler hanya menghasilkan kode yang melewatkan string ref ke runtime, dan runtime mengisinya setelah DOM dibuat (mount). Mengakses `ref.value` di scope setup sebelum mount selalu `null`. Di Vue 3.5+, gunakan `useTemplateRef()` untuk ref yang lebih eksplisit.
+
+### 3. Template expressions BUKAN sandbox keamanan
+
+Banyak yang mengira ekspresi `{{ }}` dijalankan di "sandbox". Kenyataannya: compiler hanya membatasi **bentuk sintaks** (ekspresi, bukan statements — tidak ada `if`/`for`/deklarasi variabel), tapi hasilnya tetap JavaScript biasa yang dievaluasi dengan akses ke scope component:
+
+```vue
+<!-- ❌ Bukan "ditolak compiler" sebagai keamanan — ini buruk karena side effect,
+      bukan karena tidak bisa dieksekusi -->
+<p>{{ window.location.href }}</p> <!-- secara sintaks valid, tapi anti-pattern -->
+```
+
+Implikasi: **jangan pernah menyisipkan konten user mentah ke template string yang dikompilasi** (risiko injection). Template = code, bukan data. Untuk data, pakai binding biasa (`{{ data }}`, `:href="url"`).
+
+### 4. Mengira render function selalu lebih cepat
+
+Faktanya sebaliknya untuk sebagian besar kasus: **template** mendapat optimasi compile-time yang tidak bisa diberikan compiler ke render function tulisan tangan — static hoisting, patch flags, block tree, condensing static vnode jadi `innerHTML`. Render function hand-written dianggap `BAIL` (turun ke full diff) dan kehilangan hint:
+
+```javascript
+// ❌ "Lebih dekat ke metal" tidak berarti lebih cepat:
+// tanpa patch flags, runtime harus diff props satu per satu
+return h('div', { class: cls }, [h('p', null, msg)])
+
+// ✅ Template yang setara mendapat patch flags & hoisting otomatis
+// <div :class="cls"><p>{{ msg }}</p></div>
+```
+
+Render function (atau JSX) tepat hanya untuk komponen yang butuh logika rendering sangat dinamis — bukan sebagai "optimasi". Lihat [[template-compilation]] untuk perbandingan build-time vs runtime.
+
+### 5. Penyalahgunaan `v-once` / `v-memo`
+
+```vue
+<!-- ❌ v-once pada data yang masih berubah: UI membeku selamanya -->
+<p v-once>{{ livePrice }}</p>
+
+<!-- ❌ v-memo dengan deps terlalu luas: sama saja dengan tidak ada -->
+<li v-for="item in list" :key="item.id" v-memo="[item]">…</li>
+
+<!-- ✅ v-memo dengan deps minimal dan spesifik -->
+<li v-for="item in list" :key="item.id" v-memo="[item.selected]">…</li>
+```
+
+`v-once` = komitmen "tidak pernah update" (cocok untuk data statis sekali baca seperti timestamp render pertama). `v-memo` = skip patch **hanya jika** seluruh array deps identik (perbandingan shallow `===`) — kalau isinya object baru tiap render, ia tidak pernah match dan percuma. Keduanya berguna, tapi melanggar kontrak reaktivitas dengan sengaja; pastikan UI memang tidak perlu menampilkan update terbaru. Lihat juga performa di [[reactivity-fundamentals]].
+
+### 6. Hydration mismatch dari render non-deterministik
+
+```vue
+<script setup>
+// ❌ Server dan client menghasilkan nilai berbeda → hydration mismatch
+const now = Date.now()
+const id = Math.random().toString(36).slice(2)
+</script>
+
+<template>
+  <p>{{ now }}</p>
+</template>
+```
+
+```vue
+<script setup>
+import { ref, onMounted } from 'vue'
+// ✅ Tunda nilai non-deterministik sampai client
+const now = ref(null)
+onMounted(() => { now.value = Date.now() })
+</script>
+
+<template>
+  <p>{{ now ?? '…' }}</p>
+  <!-- atau bungkus dengan <ClientOnly> di Nuxt -->
+</template>
+```
+
+SSR merender HTML di server; hydration mencocokkan DOM yang ada dengan vnode yang dirender ulang di client. Output yang berbeda memicu warning "Hydration mismatch" dan di sebagian kasus merusak subtree. Solusi: jaga render deterministik, pindahkan akses `window`/`Date` ke `onMounted`, atau pakai `<ClientOnly>` / `data-allow-mismatch` untuk kasus yang disengaja. Lihat [[template-compilation]] bagian SSR.
+
+### 7. Salah baca patch flags saat membaca output compiler
+
+Patch flags adalah **bitmask yang di-OR**, bukan angka tunggal yang berdiri sendiri:
+
+```text
+TEXT | CLASS = 1 | 2 = 3   ← jangan kira "3" adalah constant bernama
+TEXT | PROPS = 1 | 8 = 9
+CLASS | STYLE = 2 | 4 = 6
+```
+
+Komentar di output compiler (`/* TEXT | CLASS */`) menunjukkan gabungan flag. Nilai negatif (`HOISTED = -1`, `BAIL = -2`) adalah penanda khusus: `-1` = node statis (skip patch total), `-2` = optimizer menyerah (full diff).
+
+## Perbandingan
+
+| Optimasi | Level | Tanda di output compile | Kapan dipakai |
+|---|---|---|---|
+| Static Hoisting | Node statis penuh | `HOISTED = -1`, dipindah ke luar blok | Elemen statis tanpa binding (logo, divider) |
+| Patch Flags | Per-binding | Komentar `/* TEXT \| CLASS \| PROPS */` + argumen ke-3 `h()` | Default semua node yang punya binding dinamis |
+| Tree Flattening / Block Tree | Per-blok | Array `children` diratakan, `dynamicChildren` terkumpul | Selalu aktif; menang `v-if`/`v-for` di dalam blok |
+| `v-once` | Sub-tree | Node di-cache, patch dilewati | Konten yang diketahui tidak pernah berubah |
+| `v-memo` | Sub-tree + deps | Cache manual per array deps | List besar yang hampir statis (bandingkan `[[reactivity-fundamentals]]`) |
+| `[[async-components]]` / Suspense | Komponen | Tidak terlihat di AST — keputusan runtime | Komponen berat/rarely used, code splitting |
+
+Aturan praktis: compiler sudah mengoptimalkan secara otomatis (hoisting + patch
+flags) — jangan mengganti otomasi itu dengan optimasi manual kecuali profil
+menunjukkan bottleneck. Perbandingan dengan cara kerja di level render function:
+lihat [[template-compilation]] (praktis) vs halaman ini (internals).
+
+## Quick Reference
+
+### Tiga Tahap Compile
+
+| Tahap | Input | Output | Fungsi |
+|---|---|---|---|
+| Parse | Template string | Template AST | Tokenizer → AST builder → validasi |
+| Transform | Template AST | Optimized AST | Static hoisting, patch flags, tree flattening, block tree, v-once/v-memo |
+| Generate | Optimized AST | Render function (JS) | Module mode (build) atau function mode (runtime) |
+
+### Helper yang Dihasilkan Compiler (impor dari `'vue'`)
+
+| Helper | Peran |
+|---|---|
+| `openBlock()` / `createElementBlock()` | Membuka tracking scope & membuat block vnode (alias lama: `createBlock`) |
+| `createElementVNode()` / `createVNode()` | Membuat element vnode (optimized) |
+| `toDisplayString()` | Konversi value ke display string (interpolasi) |
+| `normalizeClass()` / `normalizeStyle()` / `normalizeProps()` | Normalisasi binding class/style/props |
+| `withCtx()` | Bind context untuk slot function |
+| `renderList()` | Helper `v-for` |
+| `renderSlot()` | Helper `<slot>` |
+| `withDirectives()` | Attach custom directive ke vnode |
+| `resolveComponent()` / `resolveDirective()` | Resolve komponen/directive terdaftar by name |
+| `createCommentVNode()` | Vnode komentar (placeholder `v-if` false, dll) |
+| `Fragment` | Type constant untuk fragment (multi-root / v-for) |
+| `_hoisted_N` | Vnode statis yang di-cache di luar render function |
+
+### Patch Flags (bitmask)
+
+| Nilai | Nama | Arti |
+|---|---|---|
+| 1 | `TEXT` | Text content berubah |
+| 2 | `CLASS` | `class` binding berubah |
+| 4 | `STYLE` | `style` binding berubah |
+| 8 | `PROPS` | Props non-class/style berubah (`"id, value"`) |
+| 16 | `FULL_PROPS` | Dynamic key props (`v-bind` objek) — diff semua props |
+| 32 | `NEED_HYDRATION` | Perlu hydration treatment (SSR) |
+| 64 | `STABLE_FRAGMENT` | Fragment dengan urutan children stabil |
+| 128 | `KEYED_FRAGMENT` | Fragment dari `v-for` + `key` |
+| 256 | `UNKEYED_FRAGMENT` | Fragment `v-for` tanpa key |
+| 512 | `NEED_PATCH` | Non-prop node ref |
+| 1024 | `DYNAMIC_SLOTS` | Slot dinamis |
+| -1 | `HOISTED` | Vnode statis — skip patching |
+| -2 | `BAIL` | Optimizer bail-out — full diff |
+
+### API Programatik
+
+```javascript
+import { compile } from 'vue'
+
+const { code, ast, errors, tips } = compile(template, {
+  mode: 'module',           // 'module' (build) | 'function' (runtime)
+  hoistStatic: true,
+  prefixIdentifiers: true,
+  onError(err) { /* compile error */ }
+})
+```
+
+## Best Practices
+
+1. **Pakai template sebagai default** — compile-time optimizations (hoisting, patch flags, blocks) hanya hidup di template; turun ke render function hanya saat logika rendering memang sangat dinamis.
+2. **Kompilasi di build time** — gunakan SFC + `@vitejs/plugin-vue` (atau `vue-loader`); jangan membawa runtime compiler ke bundle tanpa kebutuhan nyata.
+3. **Biarkan node statis jadi statis** — jangan menaruh binding dynamic di bagian yang sebenarnya konstan (mis. `:class="'fixed'"` mengalahkan hoisting).
+4. **`key` yang stabil di `v-for`** — `KEYED_FRAGMENT` (flag 128) hanya aktif dengan key yang benar; tanpa key, diffing jatuh ke jalur unkeyed yang lebih lambat dan bisa merusak state input.
+5. **Jangan side-effect di ekspresi template** — ekspresi dievaluasi ulang saat re-render; logika di method/computed, tampilan di template.
+6. **`v-memo` hanya untuk list besar dengan perubahan sebagian** — deps array harus minimal, berisi primitif/value yang benar-benar cukup merepresentasikan "apakah perlu update".
+7. **Hindari non-deterministik saat SSR** — `Date.now()`, `Math.random()`, akses `window` di render menimbulkan hydration mismatch; tunda ke `onMounted` atau `<ClientOnly>`.
+8. **Manfaatkan [Template Explorer](https://template-explorer.vuejs.org/)** untuk melihat output kompilasi (AST, patch flags, blok) saat men-debug performa render.
+9. **Cek bundle untuk kode development-only** — pastikan production build memakai `vue.runtime.esm-bundler.js` + `process.env.NODE_ENV` di-stripping, supaya validasi template/warning tidak ikut production.
+10. **Komponen mahal, DOM node murah** — di list besar, kurangi abstraksi komponen yang tidak perlu (anak berupa element biasa) alih-alih menambah render function manual.
+
+## Sumber
+
+- https://vuejs.org/guide/extras/rendering-mechanism
+- https://vuejs.org/guide/extras/render-function
+- https://vuejs.org/api/render-function
+- https://vuejs.org/guide/scaling-up/sfc
+- https://vuejs.org/api/ssr
+- https://vuejs.org/guide/best-practices/performance
+- https://nuxt.com/docs/4.x/guide/concepts/rendering
+- https://template-explorer.vuejs.org/
+
+## Related
+
+- [[template-compilation]] — panduan praktis: kapan build-time vs runtime, wiring Vite/Nuxt, SSR compile
+- [[template-syntax]] — sintaks template yang dikompilasi (interpolation, directives)
+- [[template-directives]] — directives yang menghasilkan AST type DIRECTIVE (7)
+- [[single-file-components]] — format SFC yang di-compile `@vue/compiler-sfc`
+- [[slots]] — helper `renderSlot`/`withCtx` yang dihasilkan compiler untuk `<slot>`
+- [[reactivity-fundamentals]] — dependencies yang di-track saat render effect berjalan
+- [[lifecycle-hooks]] — kapan render function pertama dipanggil (mount)
+- [[askvue-vue-roadmap]] — posisi #1 dan #5 dari 82 topik

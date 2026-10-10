@@ -2,11 +2,19 @@
 title: "Directives"
 type: concept
 created: 2026-09-13
-updated: 2026-09-17
-tags: [vue, vue3, directives, v-if, v-for, v-on, v-model, v-show, v-bind, v-slot, v-pre, v-once, v-memo]
+updated: 2026-10-09
+tags: [vue, vue3, directives, v-if, v-for, v-on, v-model, v-show, v-bind, v-text, v-html, v-slot, v-pre, v-cloak, v-once, v-memo, event-modifiers, key-modifiers, modifiers]
 sources:
   - "../../raw/Vue Templates.md"
   - "../../raw/Vue Directives.md"
+  - https://vuejs.org/api/built-in-directives.html
+  - https://vuejs.org/guide/essentials/event-handling.html
+  - https://vuejs.org/guide/essentials/conditional
+  - https://vuejs.org/guide/essentials/list
+  - https://vuejs.org/guide/essentials/class-and-style
+  - https://vuejs.org/guide/best-practices/security
+  - https://nuxt.com/docs/4.x/guide/concepts/auto-imports
+  - https://nuxt.com/docs/4.x/directory-structure/app/plugins
 related:
   - "../sources/vue-templates.md"
   - "../sources/vue-directives.md"
@@ -14,10 +22,22 @@ related:
   - "custom-directives.md"
   - "vue-template-fundamentals.md"
   - "template-compilation.md"
+  - "async-components.md"
+  - "event-handling.md"
+  - "component-v-model.md"
+  - "slots.md"
   - "../learning/vuejs-fundamentals.md"
+  - "../learning/askvue-vue-roadmap.md"
+status: active
+priority: high
+roadmap-order: [21, 40]
+roadmap-topic: [directives, v-bind, v-on, v-if, v-else, v-else-if, v-for, v-show, v-model, v-text, v-html, v-slot, v-once, v-pre, v-cloak, event-modifiers, key-modifiers, mouse-button-modifiers, modifiers]
 ---
 
 ## Directives
+
+> **Urutan baca**: #21–#40 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian B. Template & Directives.
+> Sebelumnya: #20 async-components → [[async-components]] · Berikutnya: #41 composition-api (Tahap 2) · Peta: [[askvue-vue-roadmap]]
 
 Directives adalah special attributes dengan prefix `v-` yang menghubungkan DOM behavior ke reactive data. Setiap directive bereaksi saat expression value berubah.
 
@@ -60,14 +80,15 @@ v-name:argument.modifier="expression"
 ```vue
 <!-- Event modifiers -->
 <form @submit.prevent="onSubmit">
-<input @keyup.enter="submit">
+  <input @keyup.enter="submit">
+</form>
 
 <!-- v-model modifiers -->
 <input v-model.trim="text">
 <input v-model.number="age">
 
-<!-- v-bind modifier -->
-<div :class.sync="classes">
+<!-- v-bind tanpa modifier di Vue 3 (.sync sudah dihapus, gunakan v-model pada props) -->
+<div :class="classes" :style="{ opacity }">
 ```
 
 ## Built-in Directives
@@ -154,23 +175,190 @@ function handleEvent(event) { console.log(event.target) }
 </template>
 ```
 
-**Event Modifiers:**
+#### Event Modifiers
+
+Modifier dievaluasi **berurutan dari kiri ke kanan** — kode yang di-generate Vue mengikuti urutan yang sama, jadi urutan menentukan perilaku.
 
 | Modifier | Fungsi |
 |----------|--------|
-| `.prevent` | `event.preventDefault()` |
-| `.stop` | `event.stopPropagation()` |
-| `.once` | Listener hanya sekali |
-| `.self` | Hanya jika `event.target === element` |
-| `.capture` | Gunakan capture mode |
-| `.passive` | Passive listener (scroll performance) |
+| `.stop` | `event.stopPropagation()` — hentikan propagasi ke parent |
+| `.prevent` | `event.preventDefault()` — cegah default action (mis. reload halaman) |
+| `.capture` | Pasang listener di capture phase (parent → child) |
+| `.self` | Hanya trigger handler jika `event.target === element` |
+| `.once` | Handler maksimal sekali |
+| `.passive` | Listener dengan `{ passive: true }` — default tidak bisa di-prevent |
 
-**Key Modifiers:**
+```vue
+<!-- stop propagation -->
+<a @click.stop="doThis">Stop</a>
+
+<!-- prevent default -->
+<form @submit.prevent="onSubmit"></form>
+
+<!-- modifiers bisa di-chain -->
+<a @click.stop.prevent="doThat">Stop + Prevent</a>
+
+<!-- modifier tanpa expression (handler opsional) -->
+<form @submit.prevent></form>
+
+<!-- hanya element itu sendiri, bukan event dari child -->
+<div @click.self="doThat">...</div>
+
+<!-- capture mode: element dalam di-handle sebelum element luar -->
+<div @click.capture="doThis">...</div>
+
+<!-- click hanya di-trigger sekali -->
+<a @click.once="doThis">Once</a>
+
+<!-- passive scroll: onScroll tidak bisa membatalkan scroll -->
+<div @scroll.passive="onScroll">...</div>
+```
+
+**Order sensitivity (urutan penting):**
+
+```
+@click.prevent.self  →  preventDefault pada element ITU DAN semua children-nya
+@click.self.prevent  →  preventDefault HANYA pada element itu sendiri
+```
+
+**Catatan:**
+- `.capture`, `.once`, `.passive` adalah mirror dari options native `addEventListener`.
+- Jangan pakai `.passive` bersamaan dengan `.prevent` — `.passive` sudah memberi tahu browser bahwa kamu tidak akan membatalkan default action, dan browser akan memberi warning.
+- `.passive` dipakai untuk performa scroll/touch di mobile.
+- Di Vue 2 ada modifier `.native` untuk mendengar native DOM event pada component; **di Vue 3 `.native` sudah dihapus** — listener yang tidak di-declare sebagai emit akan jatuh (fallthrough) ke root element sebagai native listener, lihat [[fallthrough-attributes]].
+- Object syntax (`v-on="{ mousedown: doThis }"`) tidak mendukung modifiers.
+
+#### Key Modifiers
+
+Hanya untuk keyboard events. Vue menerima nama key apa pun dari
+[`KeyboardEvent.key`](https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_key_values)
+yang di-conversi ke kebab-case (mis. `PageDown` → `.page-down`).
+
+**Key aliases (daftar lengkap):**
 
 ```
 .enter  .tab  .delete  .esc  .space  .up  .down  .left  .right
-.ctrl  .alt  .shift  .meta  .page-up  .page-down
 ```
+
+**Tambahan (bukan alias, tapi valid sebagai nama key):**
+
+```
+.page-up  .page-down  .home  .end  .backspace  .caps-lock  dll.
+```
+
+- `.delete` adalah **alias yang menangkap dua tombol**: "Delete" DAN "Backspace".
+- Karena semua nama `KeyboardEvent.key` valid, `.backspace` juga bisa ditulis langsung (mis. hanya ingin Backspace, tanpa Delete).
+- **keyCodes numeric sudah dihapus/deprecated** — `@keyup.13` (keyCode 13 = Enter) tidak didukung di Vue 3. Gunakan nama key: `@keyup.enter`.
+
+```vue
+<input @keyup.enter="submit" />
+<input @keyup.page-down="onPageDown" />
+<input @keyup.esc="cancel" />
+```
+
+**System modifier keys** — hanya trigger saat tombol sistem ditekan:
+
+```
+.ctrl  .alt  .shift  .meta
+```
+
+```vue
+<!-- Alt + Enter -->
+<input @keyup.alt.enter="clear" />
+
+<!-- Ctrl + Enter -->
+<input @keyup.ctrl.enter="submit" />
+
+<!-- Ctrl + Click -->
+<div @click.ctrl="doSomething">Do something</div>
+```
+
+Catatan:
+- `.meta` = Command (⌘) di Mac, Windows key (⊞) di Windows.
+- Dengan `keyup`, system key harus **masih tertahan saat key dilepas** — melepas `.ctrl` sendirian tidak akan trigger `keyup.ctrl`.
+
+**`.exact` modifier** — kontrol kombinasi system modifier yang benar-benar dibutuhkan:
+
+```vue
+<!-- tetap fire walau Alt/Shift juga tertahan -->
+<button @click.ctrl="onClick">A</button>
+
+<!-- hanya fire saat Ctrl saja, tanpa key lain -->
+<button @click.ctrl.exact="onCtrlClick">A</button>
+
+<!-- hanya fire tanpa system modifier apa pun -->
+<button @click.exact="onClick">A</button>
+```
+
+#### Mouse Button Modifiers
+
+```
+.left  .right  .middle
+```
+
+```vue
+<!-- Klik kiri saja -->
+<div @click.left="onPrimary">Main button</div>
+
+<!-- Klik kanan: cegah context menu browser -->
+<div @click.right.prevent="onContextMenu">Right click</div>
+
+<!-- Klik tengah -->
+<div @click.middle="onAuxiliary">Middle button</div>
+```
+
+Catatan:
+- Nama modifier didasarkan pada layout mouse **right-handed**: `.left`/`.right`/`.middle` = "main"/"secondary"/"auxiliary", bukan tombol fisik literal.
+- Trackpad: tap 1 jari → `.left`, tap 2 jari → `.right`, tap 3 jari → `.middle`.
+- Tersedia native sejak Vue 2.2 (tanpa plugin), diimplementasikan dengan membandingkan `event.button` (`0`/`1`/`2`).
+- `@click.right` dipakai bersama `.prevent` untuk mematikan context menu browser.
+
+#### Contoh Gabungan (Practical)
+
+```vue
+<script setup>
+const selected = ref([])
+function toggleMulti(id, event) {
+  if (event.ctrlKey || event.metaKey) {
+    selected.value = selected.value.includes(id)
+      ? selected.value.filter(s => s !== id)
+      : [...selected.value, id]
+  }
+}
+function closeModal() { isOpen.value = false }
+function onSubmit() { /* data logic saja */ }
+function onScroll() { /* load more */ }
+</script>
+
+<template>
+  <!-- Ctrl + Click multi-select -->
+  <div v-for="user in users" :key="user.id"
+       @click.ctrl="toggleMulti(user.id, $event)">
+    {{ user.name }}
+  </div>
+
+  <!-- Ctrl + Click EXACT (tanpa key lain) -->
+  <div @click.ctrl.exact="setSingleSelect(user.id)">Exact Ctrl</div>
+
+  <!-- TIDAK ada modifier bawaan ".close" — salah: @keydown.esc.close -->
+  <!-- Benar: tutup modal di dalam handler -->
+  <input @keydown.esc="closeModal" />
+
+  <!-- atau chain modifier biasa -->
+  <div @keydown.esc.stop.prevent="closeModal">Dialog</div>
+
+  <!-- Form submit tanpa reload halaman -->
+  <form @submit.prevent="onSubmit">
+    <input v-model="text" />
+    <button type="submit">Kirim</button>
+  </form>
+
+  <!-- Scroll listener yang tidak memblokir performa -->
+  <div @scroll.passive="onScroll">Daftar panjang...</div>
+</template>
+```
+
+> `@keydown.esc.close` **bukan** built-in — `.close` akan dianggap key alias yang tidak dikenal sehingga handler tidak akan pernah ter-trigger (tidak error, diam-diam tidak jalan).
 
 ---
 
@@ -348,15 +536,131 @@ const age = ref(18)
 **v-model Under the Hood:**
 
 ```
-v-model="text"
+v-model="text"                       <!-- pada <input> biasa -->
     ↓
 :value="text"
 @input="text = $event.target.value"
+
+v-model="search"                     <!-- pada <MyInput> component -->
+    ↓
+:modelValue="search"
+@update:modelValue="search = $event"
+
+v-model:title="title"                <!-- argument v-model kustom -->
+    ↓
+:title="title"
+@update:title="title = $event"
 ```
+
+Pada **native input**, `v-model` adalah sugar untuk `:value` + `@input` (`change` bila pakai `.lazy`). Pada **component**, tidak ada atribut `value`/`input` bawaan — child component **wajib** mendclare prop `modelValue` dan emit `update:modelValue` (atau `title` + `update:title` untuk argumen kustom). Tanpa pasangan prop+emit itu, `v-model` hanya jatuh menjadi attrs biasa dan tidak ada dua arah sama sekali. Lihat [[component-v-model]].
 
 ---
 
-### 7. `v-slot` — Named Slot
+### 7. `v-text` — Text Content
+
+Update text content element dengan men-set property `textContent`.
+
+```vue
+<script setup>
+const msg = ref('Hello Vue')
+const count = ref(42)
+</script>
+
+<template>
+  <span v-text="msg"></span>
+
+  <!-- Sama persis dengan interpolation -->
+  <span>{{ msg }}</span>
+
+  <!-- Number di-coerce jadi string -->
+  <span v-text="count"></span>
+
+  <!-- TIDAK boleh dicampur — children di bawah akan dihapus -->
+  <span v-text="msg">Teks ini hilang</span>
+
+  <!-- Butuh update sebagian teks? Pakai interpolation -->
+  <span>Punya teks tetap, bagian dinamis: {{ dynamicPortion }}</span>
+</template>
+```
+
+**Behavior:**
+- **Expects:** `string` — selain string di-coerce (angka → string) oleh `textContent`
+- **`null` / `undefined` → element kosong** (textContent = `""`)
+- **Overwrite seluruh children** — element apapun di dalamnya (tag, text lain) diganti total, jadi `v-text` **tidak bisa dicampur dengan konten lain**
+- Setara 100% dengan mustache interpolation; bedanya hanya cara menulis, `{{ }}` lebih umum karena bisa digabung dengan teks statis
+
+**Kapan dipakai:**
+- Menampilkan satu teks tunggal dari data (plain text, tanpa markup)
+- Ketika semua isi element memang harus diganti oleh satu expression
+
+---
+
+### 8. `v-html` — Raw HTML
+
+Update `innerHTML` element — content di-insert sebagai **HTML mentah**, sintaks Vue di dalamnya TIDAK di-compile.
+
+```vue
+<script setup>
+const trustedHtml = ref('<strong>Tebal</strong> dan <em>miring</em>')
+</script>
+
+<template>
+  <div v-html="trustedHtml"></div>
+</template>
+```
+
+**Security Warning — XSS:**
+
+> Dynamically rendering arbitrary HTML bisa dengan mudah menyebabkan
+> [XSS attacks](https://en.wikipedia.org/wiki/Cross-site_scripting).
+> Hanya pakai `v-html` pada content yang trusted dan **JANGAN PERNAH** pada
+> user-provided content.
+
+```vue
+<script setup>
+// JANGAN PERNAH: HTML dari user (comment, profile bio, search result, dll)
+const userComment = ref('Halo <img src=x onerror="alert(document.cookie)">')
+</script>
+
+<template>
+  <!-- Gambar rusak → onerror dieksekusi → cookie user bisa dicuri -->
+  <div v-html="userComment"></div>
+</template>
+```
+
+**Sanitasi dengan DOMPurify (wajib untuk HTML semi-trusted):**
+
+```vue
+<script setup>
+import DOMPurify from 'dompurify'
+
+const rawHtml = ref(cmsContent) // content dari CMS / markdown hasil render
+const safeHtml = computed(() => DOMPurify.sanitize(rawHtml.value))
+</script>
+
+<template>
+  <!-- Tag berbahaya (script, onerror, javascript: URL) di-strip -->
+  <div v-html="safeHtml"></div>
+</template>
+```
+
+**Aturan:**
+- **JANGAN PERNAH pakai `v-html` untuk user-generated content** — comment, bio, nama, hasil pencarian. Render sebagai text (`{{ }}` / `v-text`) saja.
+- Jika butuh "compose template" dengan `v-html` → rethink: pakai **components**.
+- **Scoped styles tidak berlaku** pada content `v-html` — HTML itu tidak lewat template compiler. Solusi: CSS modules atau global `<style>` dengan strategi scoping manual (mis. BEM).
+- **SSR:** output `v-html` ikut di-serialize ke HTML yang dikirim server, jadi payload XSS tereksekusi saat browser mem-parse halaman (bahkan sebelum JavaScript runtime / hydration jalan). Sanitasi harus dilakukan **sebelum** render, idealnya di server.
+
+**Perbandingan `{{ }}` vs `v-text` vs `v-html`:**
+
+| Cara | Mekanisme | HTML escaping | Risiko XSS | Kapan pakai |
+|------|-----------|---------------|------------|-------------|
+| `{{ }}` | Text interpolation | Di-escape (`<` → `&lt;`) | Aman | Default untuk semua text |
+| `v-text` | Set `textContent` | Di-escape (jadi text biasa) | Aman | Satu teks tunggal, overwrite children |
+| `v-html` | Set `innerHTML` | **Tidak di-escape** | **Tinggi jika input tidak trusted** | Hanya content trusted / sudah di-sanitize |
+
+---
+
+### 9. `v-slot` — Named Slot
 
 Untuk content distribution di components.
 
@@ -411,7 +715,7 @@ Untuk content distribution di components.
 
 ---
 
-### 8. `v-pre` — Skip Compilation
+### 10. `v-pre` — Skip Compilation
 
 Skip compilation untuk element dan semua children-nya.
 
@@ -431,7 +735,57 @@ Skip compilation untuk element dan semua children-nya.
 
 ---
 
-### 9. `v-once` — One-Time Render
+### 11. `v-cloak` — Hide Un-compiled Template
+
+Menyembunyikan element sampai template selesai di-compile. Hanya dibutuhkan pada setup **tanpa build step** (in-DOM template).
+
+**FOUC (Flash of Un-compiled Content):** saat memakai template langsung di HTML, user bisa melihat teks mustache mentah (`{{ message }}`) sebelum instance component selesai mount. Setelah mount, Vue mengganti isi element dengan hasil render — tapi flash-nya sudah terlihat.
+
+**CSS rule yang wajib ada** (tanpa ini `v-cloak` tidak berefek apa-apa):
+
+```css
+[v-cloak] {
+  display: none;
+}
+```
+
+**Contoh lengkap (no-build-step / in-DOM template):**
+
+```html
+<!-- index.html -->
+<style>
+  [v-cloak] {
+    display: none;
+  }
+</style>
+
+<div id="app" v-cloak>
+  <p>{{ message }}</p>
+</div>
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+<script>
+  const { createApp } = Vue
+  createApp({
+    data() {
+      return { message: 'Hello Vue' }
+    }
+  }).mount('#app')
+</script>
+```
+
+Tanpa `v-cloak`, `{{ message }}` tampil beberapa milidetik sebelum Vue.js selesai memuat dan merender. Dengan `v-cloak` + CSS, `#app` tersembunyi sampai mount selesai, lalu muncul tanpa FOUC.
+
+**Behavior:**
+- **Plain attribute, bukan directive dengan value** — tidak menerima expression, argument, maupun modifier; cukup tulis `v-cloak` saja (kebalikan dari `v-if="show"` yang bernilai).
+- **Attribute tetap menempel selama instance belum mounted**, lalu **di-remove otomatis oleh Vue saat `app.mount()` selesai** — element baru tampil begitu kompilasi selesai.
+- **Pasang pada element container yang di-mount** (`<div id="app" v-cloak>`) — di Vue 3, runtime melepas `v-cloak` hanya dari container tersebut (template diambil dari `container.innerHTML`, container di-clear, lalu di-render ulang). `v-cloak` pada element anak di dalam template tidak ikut di-render, jadi tidak efektif.
+- Tanpa CSS `[v-cloak] { display: none }`, attribute ini tidak berefek apa-apa.
+- **Hanya dibutuhkan pada no-build-step setups** — dengan build step (Vite/webpack) template sudah ter-compile sebelum runtime, jadi FOUC jarang terjadi dan `v-cloak` biasanya tidak diperlukan.
+
+---
+
+### 12. `v-once` — One-Time Render
 
 Render hanya sekali, tidak update saat data berubah.
 
@@ -452,7 +806,7 @@ Render hanya sekali, tidak update saat data berubah.
 
 ---
 
-### 10. `v-memo` — Memoized Sub-tree
+### 13. `v-memo` — Memoized Sub-tree
 
 Memoize rendered sub-tree berdasarkan dependencies.
 
@@ -495,6 +849,306 @@ Catatan: v-if punya prioritas lebih tinggi dari v-for di Vue 3
          (kebalikan dari Vue 2!)
 ```
 
+> Warning dev terkait prioritas, `key`, dll. hanya muncul di **development build**. Production build membuang semua branch code khusus dev (warnings, props validation, devtools) untuk payload lebih kecil — lihat [Production Deployment](https://vuejs.org/guide/best-practices/production-deployment).
+
+## Catatan Nuxt / SSR
+
+### Directive built-in selalu tersedia (tanpa import)
+
+- `v-if`, `v-bind`, `v-on`, `v-model`, `v-for`, dll. adalah bagian dari **runtime Vue** — tidak perlu di-import di mana pun, di Vue murni maupun Nuxt.
+- **Auto-import Nuxt** hanya menyangkut *components* (`app/components/`), *composables* (`app/composables/`), dan *Vue APIs* (`ref`, `computed`, `watch`, `useFetch`, …). Jadi di `<script setup>` cukup `const show = ref(true)` tanpa `import { ref } from 'vue'`, dan component cukup `<MyCard />` tanpa import — lihat [[template-syntax]] bagian Nuxt.
+- Import eksplisit tetap tersedia lewat `#imports`; nonaktifkan dengan `imports.autoImport: false` di `nuxt.config`.
+- **Custom directive** tidak ikut auto-import — tetap harus didaftarkan lewat plugin (`nuxtApp.vueApp.directive`) — [[custom-directives]] bagian Nuxt.
+
+### Rendering directive di server
+
+- `v-if`, `v-for`, `v-else-if`, `v-text`, dan interpolasi `{{ }}` **di-render penuh di server** sesuai state yang tersedia saat SSR — HTML yang dikirim sudah memuat cabang yang benar.
+- `v-show` **ikut di-serialize**: kondisi false menghasilkan element dengan inline `style="display: none;"` di HTML server (element tetap ada), sehingga hydration cocok. `v-show` juga memicu transitions saat kondisi berubah.
+- `v-html` ikut ter-serialize **mentah** ke HTML — sanitasi harus dilakukan *sebelum* render (idealnya di server), karena payload XSS bisa dieksekusi browser bahkan sebelum JavaScript jalan.
+- `v-cloak` **tidak diperlukan di Nuxt** — template sudah ter-compile saat build (setup no-build-step adalah satu-satunya tempat `v-cloak` dibutuhkan).
+- Custom directive **tidak dijalankan saat SSR** (tidak ada DOM); hook `getSSRProps` dipakai untuk menyuplai atribut SSR — [[custom-directives]] bagian SSR.
+
+### Hydration mismatch dengan `v-if` berbasis state client
+
+```vue
+<script setup>
+// ❌ Salah: localStorage tidak ada di server → SSR error;
+//    bila diambil dengan guard pun, isi client bisa beda dari
+//    hasil render server → hydration mismatch
+const theme = ref(typeof localStorage !== 'undefined'
+  ? localStorage.getItem('theme') ?? 'light'
+  : 'light')
+</script>
+
+<template>
+  <div v-if="theme === 'dark'">…</div>
+</template>
+```
+
+```vue
+<script setup>
+// ✅ Fix: state default identik di server & client,
+//    baca sumber client-only SETELAH mount
+import { ref, onMounted } from 'vue'
+const theme = ref('light')
+onMounted(() => { theme.value = localStorage.getItem('theme') ?? 'light' })
+</script>
+
+<template>
+  <!-- awalnya false di dua sisi; setelah mount baru berubah -->
+  <div v-if="theme === 'dark'">…</div>
+</template>
+```
+
+Di Nuxt, alternatif yang lebih simpel:
+
+- Bungkus bagian client-only dengan komponen `<ClientOnly>` — server tidak merendernya sama sekali, jadi tidak ada yang bisa mismatch.
+- Baca `localStorage`/`window` hanya di `onMounted` / `useState` dengan default yang sama di server.
+- Untuk mismatch yang disengaja, Vue 3.5+ menyediakan attribute `data-allow-mismatch` sebagai kontrol eksplisit.
+
+## Pitfall / Kesalahan Umum
+
+### 1. `v-if` + `v-for` pada element yang sama
+
+```vue
+<!-- ❌ Salah: v-if dievaluasi LEBIH DULU → "todo" tidak ada di scope -->
+<li v-for="todo in todos" v-if="!todo.isComplete">
+  {{ todo.name }}
+</li>
+
+<!-- ✅ Fix A: pindahkan v-for ke <template> wrapper (lebih eksplisit) -->
+<template v-for="todo in todos">
+  <li v-if="!todo.isComplete">{{ todo.name }}</li>
+</template>
+
+<!-- ✅ Fix B (filter): pakai computed -->
+<script setup>
+const activeTodos = computed(() => todos.value.filter(t => !t.isComplete))
+</script>
+<template>
+  <li v-for="todo in activeTodos" :key="todo.id">{{ todo.name }}</li>
+</template>
+```
+
+Untuk kasus "render list hanya jika list tampil" (`v-if="shouldShow"`), pindahkan `v-if` ke **container element** (`<ul v-if="shouldShow">`), bukan ke tiap item.
+
+### 2. `key` tidak dipakai / memakai index
+
+```vue
+<!-- ❌ Salah: tanpa key, atau key = index
+      → in-place patch: state form ikut menempel ke index, bukan item -->
+<li v-for="(item, index) in items" :key="index">
+  <input v-model="item.text" />
+</li>
+
+<!-- ✅ Fix: key unik & primitive (string/number) -->
+<li v-for="item in items" :key="item.id">
+  <input v-model="item.text" />
+</li>
+
+<!-- ✅ <template v-for>: key di <template>, bukan di anaknya -->
+<template v-for="todo in todos" :key="todo.name">
+  <li>{{ todo.name }}</li>
+</template>
+```
+
+Catatan: `key` wajib **primitive** — jangan pakai object. Default in-place patch hanya aman bila output tidak bergantung pada component state atau DOM state sementara (nilai input). Untuk `<MyComponent v-for>` jangan lupa `:key` + pass data lewat props secara eksplisit.
+
+### 3. `v-model` pada component tanpa prop + emit
+
+```vue
+<!-- ❌ Salah: child tidak declare modelValue dan tidak emit update:modelValue
+      → v-model diam-diam hanya jatuh ke attrs, tidak ada dua arah -->
+<MyInput v-model="query" />
+
+<!-- ✅ Fix di child (manual) -->
+<script setup>
+const props = defineProps(['modelValue'])
+const emit = defineEmits(['update:modelValue'])
+</script>
+<input
+  :value="props.modelValue"
+  @input="emit('update:modelValue', $event.target.value)"
+/>
+
+<!-- ✅ Fix (Vue 3.4+): defineModel() -->
+<script setup>
+const model = defineModel()
+</script>
+<input v-model="model" />
+```
+
+Detail: [[component-v-model]]. Untuk argumen kustom (`v-model:title`) pasangannya jadi prop `title` + emit `update:title`.
+
+### 4. `v-show` di `<template>` / dipakai dengan `v-else`
+
+```vue
+<!-- ❌ Salah: <template> tidak punya DOM → v-show tidak bisa bekerja -->
+<template v-show="ok">
+  <p>a</p>
+  <p>b</p>
+</template>
+
+<!-- ❌ Salah juga: v-show tidak mendukung v-else -->
+<div v-if="a">A</div>
+<div v-show="b">B</div> <!-- ini BUKAN else-block -->
+
+<!-- ✅ Fix: grouping pakai v-if di <template>, toggle cepat pakai element nyata -->
+<template v-if="ok">
+  <p>a</p>
+  <p>b</p>
+</template>
+
+<div v-show="ok">A</div>
+```
+
+### 5. `v-html` untuk konten user tanpa sanitasi
+
+```vue
+<!-- ❌ Salah: XSS -->
+<div v-html="userBio"></div>
+
+<!-- ✅ Fix: DOMPurify, atau render sebagai teks -->
+<div v-html="DOMPurify.sanitize(userBio)"></div>
+<div>{{ userBio }}</div>
+```
+
+Jangan juga berharap `<style scoped>` men-target konten `v-html` — HTML itu tidak lewat template compiler; pakai CSS modules atau global style dengan strategi scoping manual (BEM).
+
+### 6. Dynamic argument melanggar batasan
+
+```vue
+<!-- ❌ Salah: spasi/quote tidak valid di nama attribute → compiler warning -->
+<a :['foo' + bar]="value">…</a>
+
+<!-- ❌ Salah: selain string dan null → runtime warning (null = hapus binding) -->
+<a :[42]="value">…</a>
+
+<!-- ❌ in-DOM template: browser menurunkan huruf besar
+      :[someAttr] → :[someattr] -->
+<a :[someAttr]="value">…</a>
+
+<!-- ✅ Fix: computed property untuk ekspresi kompleks -->
+<a :[resolvedAttr]="value">…</a>
+```
+
+### 7. Urutan modifier salah
+
+```text
+@click.prevent.self  → preventDefault dijalankan DULU, lalu cek .self
+                       → default event dicegah untuk element DAN event dari children
+@click.self.prevent  → cek .self DULU: event dari children keluar sebelum prevent
+                       → preventDefault HANYA untuk element itu sendiri
+```
+
+```vue
+<!-- ❌ .passive memberi tahu browser bahwa default TIDAK akan dicegah;
+      dipasangkan dengan .prevent → warning browser dan percuma -->
+<div @scroll.prevent.passive="onScroll">…</div>
+
+<!-- ✅ Fix: pilih salah satu -->
+<div @scroll.passive="onScroll">…</div>
+
+<!-- ❌ object syntax tidak mendukung modifiers sama sekali -->
+<div v-on="{ click: handler }">…</div>
+<!-- ✅ Fix: tulis eksplisit -->
+<div @click.stop="handler">…</div>
+```
+
+### 8. `v-once` pada data yang seharusnya berubah
+
+```vue
+<!-- ❌ Salah: count tidak akan pernah tampil ter-update -->
+<p v-once>{{ count }}</p>
+
+<!-- ✅ Fix: hapus v-once; bila hanya sebagian besar yang statis,
+      memoisasi subtree dengan v-memo (3.2+) -->
+<p>{{ count }}</p>
+<div v-memo="[count]">
+  <!-- hanya subtree ini yang di-skip saat count tidak berubah -->
+</div>
+```
+
+`v-once` cocok untuk konten yang **memang tidak pernah berubah** (footer statis, hasil komputasi tetap) — bukan untuk data dinamis.
+
+### 9. `v-cloak` tanpa CSS atau di element yang salah
+
+```vue
+<!-- ❌ Salah: tanpa CSS, v-cloak tidak menyembunyikan apa pun -->
+<style>/* hilang */</style>
+<div id="app" v-cloak>{{ message }}</div>
+
+<!-- ❌ Salah: di element anak — di Vue 3 v-cloak hanya dilepas
+      dari container yang di-mount -->
+<div id="app">
+  <p v-cloak>{{ message }}</p>
+</div>
+
+<!-- ✅ Fix: CSS wajib + pasang pada container mount -->
+<style>
+  [v-cloak] { display: none; }
+</style>
+<div id="app" v-cloak>{{ message }}</div>
+```
+
+Dan ingat: `v-cloak` hanya relevan pada **no-build-step setup**; di Vite/Nuxt tidak diperlukan.
+
+### 10. `v-memo` ditempatkan di dalam `v-for`
+
+```vue
+<!-- ❌ Salah: v-memo harus berada di element YANG SAMA dengan v-for -->
+<div v-for="item in list" :key="item.id">
+  <span v-memo="[item.selected]">{{ item.name }}</span>
+</div>
+
+<!-- ✅ Fix: satu element dengan keduanya -->
+<div v-for="item in list" :key="item.id" v-memo="[item.selected]">
+  <p>{{ item.name }}</p>
+  <p>{{ item.selected ? 'Active' : 'Inactive' }}</p>
+</div>
+```
+
+Dependency array yang salah (kosong / tidak lengkap) membuat update penting terlewat — `v-memo="[]"` setara dengan `v-once`.
+
+## Perbandingan
+
+### `v-if` vs `v-show`
+
+| Aspek | `v-if` | `v-show` |
+|-------|--------|----------|
+| Mekanisme | Tambah/hapus element dari DOM | Toggle CSS `display` |
+| Kondisi awal `false` | **Tidak dirender sama sekali** (lazy) | Dirender, lalu `display: none` |
+| Biaya toggle | Tinggi: destroy & recreate (listeners/components dibuat ulang) | Rendah: ganti CSS saja |
+| Biaya awal | Rendah bila awalnya false | Selalu render penuh |
+| Di `<template>` | Didukung (grouping tanpa wrapper) | **Tidak didukung** |
+| Dengan `v-else` | Didukung | Tidak |
+| Transitions | Ikut terpicu saat kondisi berubah | Ikut terpicu saat kondisi berubah |
+| Prioritas vs `v-for` | Lebih tinggi (dievaluasi duluan) | Tidak relevan |
+| Kapan pakai | Kondisi jarang berubah; konten berat/mahal | Sering on/off; konten ringan |
+
+### Filter list: `v-for` + `v-if` vs computed filtering
+
+| Aspek | `v-for` + `v-if` (dihindari) | `computed` filtering |
+|-------|------------------------------|----------------------|
+| Contoh | `<li v-for="u in users" v-if="u.isActive">` | `<li v-for="u in activeUsers">` dengan `computed(() => users.filter(...))` |
+| Prioritas | `v-if` jalan duluan → variabel `v-for` belum tersedia (error) | Tidak ada konflik prioritas |
+| Efisiensi | Filter ulang tiap render tanpa caching | Hasil di-cache, dihitung ulang hanya saat dependensi berubah |
+| Readability | Tersembunyi di template | Terlihat eksplisit di script |
+| Rekomendasi resmi | **Tidak disarankan** | Direkomendasikan untuk filtering/sorting |
+| Alternatif lain | `v-if` di container (`<ul v-if="show">`) bila hanya menampilkan/menyembunyikan seluruh list | Method `even(numbers)` untuk loop bersarang tempat computed tidak praktis |
+
+Hati-hati: `reverse()`/`sort()` **memutasi** array — jangan dipanggil langsung di computed getter; salin dulu: `[...numbers].reverse()`.
+
+### Output teks: interpolation vs `v-text` vs `v-html`
+
+| Cara | Mekanisme | Escape | Risiko XSS | Fleksibilitas |
+|------|-----------|--------|------------|---------------|
+| `{{ }}` | Text interpolation | Ya | Aman | Bisa dicampur teks statis |
+| `v-text` | Set `textContent` (menimpa semua children) | Ya | Aman | Satu teks tunggal |
+| `v-html` | Set `innerHTML` | **Tidak** | Tinggi bila untrusted | Markup bebas, sintaks Vue tidak di-compile |
+
+(Rincian dan contoh: bagian `v-text` dan `v-html` di atas, serta [[template-syntax]].)
+
 ## Complete Quick Reference
 
 | Directive | Purpose | Shorthand | Example |
@@ -502,6 +1156,8 @@ Catatan: v-if punya prioritas lebih tinggi dari v-for di Vue 3
 | `v-bind` | Attribute binding | `:` | `:href="url"` |
 | `v-on` | Event handling | `@` | `@click="handler"` |
 | `v-model` | Two-way binding | — | `v-model="text"` |
+| `v-text` | Text content (`textContent`) | — | `v-text="msg"` |
+| `v-html` | Raw HTML (`innerHTML`) | — | `v-html="html"` |
 | `v-if` | Conditional render | — | `v-if="show"` |
 | `v-else-if` | Else-if condition | — | `v-else-if="type === 'a'"` |
 | `v-else` | Else condition | — | `v-else` |
@@ -509,6 +1165,7 @@ Catatan: v-if punya prioritas lebih tinggi dari v-for di Vue 3
 | `v-for` | List rendering | — | `v-for="item in list"` |
 | `v-slot` | Named slot | `#` | `#header` |
 | `v-pre` | Skip compilation | — | `v-pre` |
+| `v-cloak` | Hide sampai ter-compile | — | `v-cloak` |
 | `v-once` | One-time render | — | `v-once` |
 | `v-memo` | Memoized sub-tree | — | `v-memo="[dep]"` |
 
@@ -522,3 +1179,33 @@ Catatan: v-if punya prioritas lebih tinggi dari v-for di Vue 3
 6. **`v-memo` untuk optimasi** — List items yang jarang berubah
 7. **`v-once` untuk static content** — Tidak perlu re-render
 8. **`v-pre` untuk raw mustache** — Menampilkan `{{ }}` literal
+9. **Sanitasi sebelum `v-html`** — Jangan pernah pakai `v-html` untuk user-generated content; sanitasi dengan DOMPurify (`DOMPurify.sanitize(html)`) atau render sebagai text biasa
+10. **`v-cloak` wajib dibarengi CSS** — Pasang `[v-cloak] { display: none }` dan letakkan `v-cloak` pada element container yang di-mount (`#app`), bukan element anak
+11. **`v-model` di component: siapkan pasangan prop + emit** — `modelValue` + `update:modelValue` (atau `defineModel()`); tanpa itu binding diam-diam mati
+12. **Sadari konteks SSR** — `v-if` jangan bergantung pada state khusus client saat setup; `v-cloak` tidak perlu di Nuxt/Vite; custom directive butuh `getSSRProps` bila atributnya harus ada di HTML server
+13. **Filter/sort lewat computed, bukan `v-if` dalam `v-for`** — lebih eksplisit dan ter-cache; jangan memutasi array di computed (pakai salinan)
+
+## Sumber
+
+- [Built-in Directives — Vue.js API](https://vuejs.org/api/built-in-directives.html) — v-text, v-html, v-cloak (diakses 2026-10-09)
+- [Event Handling — Vue.js Guide](https://vuejs.org/guide/essentials/event-handling.html) — event modifiers, key modifiers, `.exact`, mouse button modifiers (diakses 2026-10-09)
+- [Conditional Rendering — Vue.js Guide](https://vuejs.org/guide/essentials/conditional) — `v-if` vs `v-show`, `v-if` dengan `v-for`, `<template>` grouping (diakses 2026-10-09)
+- [List Rendering — Vue.js Guide](https://vuejs.org/guide/essentials/list) — `key`, in-place patch, filtering/sorting via computed, deteksi perubahan array (diakses 2026-10-09)
+- [Class and Style Bindings — Vue.js Guide](https://vuejs.org/guide/essentials/class-and-style) — binding class/style pada `v-bind` (diakses 2026-10-09)
+- [Security — Vue.js Guide](https://vuejs.org/guide/best-practices/security) — XSS, HTML/URL/style/JS injection (diakses 2026-10-09)
+- [Production Deployment — Vue.js Guide](https://vuejs.org/guide/best-practices/production-deployment) — dev warnings dibuang di production build (diakses 2026-10-09)
+- [Auto-imports — Nuxt Docs 4.x](https://nuxt.com/docs/4.x/guide/concepts/auto-imports) — components/composables auto-import, `#imports` (diakses 2026-10-09)
+- [plugins — Nuxt Docs 4.x](https://nuxt.com/docs/4.x/directory-structure/app/plugins) — registrasi custom directive, `.client`/`.server`, `getSSRProps` (diakses 2026-10-09)
+
+## Related
+
+- [[template-syntax]] — anatomi directive: argument, dynamic argument, modifiers, class/style binding
+- [[custom-directives]] — membuat directive sendiri, hooks, SSR & Nuxt
+- [[event-handling]] — `v-on` (event/key/mouse modifiers) secara mendalam
+- [[component-v-model]] — `v-model` pada component: prop + emit, `defineModel()`
+- [[slots]] — `v-slot` / `#` sebagai directive
+- [[vue-template-fundamentals]] — dasar penulisan template
+- [[template-compilation]] — bagaimana directive dikompilasi
+- [[fallthrough-attributes]] — attribute yang jatuh ke root component
+- [[async-components]] — `<Suspense>` untuk async render di SSR
+- [[askvue-vue-roadmap]] — posisi #21–#40 dari 82 topik

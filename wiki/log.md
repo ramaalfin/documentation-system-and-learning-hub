@@ -124,3 +124,45 @@ Expanded concepts/template-directives.md dengan konten komprehensif:
 - 10 built-in directives: v-bind, v-on, v-if/v-else-if/v-else, v-show, v-for, v-model, v-slot, v-pre, v-once, v-memo
 - Detailed explanation, behavior notes, code examples, use cases
 - Complete quick reference table, directive priority, best practices
+
+## [2026-10-08] ingest | 4 proyek CV (GetJob, Fiberzone, HeyHao Web, HeyHao App)
+Processed raw/fe-hiring-platform.md, raw/fiberzone.md, raw/heyhao-web.md, raw/heyhao-app.md. Created 4 source pages (sources/) and 4 project pages (projects/): getjob-hiring-platform, fiberzone, heyhao-web, heyhao-app. Updated entity rama-alfin (pengalaman kerja + proyek unggulan dikoreksi berdasarkan verifikasi kode: "50+ screens" → 21 layar, klaim latency/Lighthouse ditandai unverified). Updated index with 8 new entries. Raw files moved to archives/.
+
+## [2026-10-08] career | Update CV_FE (stage 3)
+Created wiki/career/CV_FE_Rama_Alfin.md as source of truth, rebuilt from verified project ingest: renamed "Hiring Management System" → "GetJob — Multi-Role Hiring Platform", rewrote Varnion/HeyHao/Fiberzone bullets with verified metrics (307 commit/54%, 21 screens not 50+, 99 Jest cases), removed unverified claims (Lighthouse 95+, coverage 35%→85%, <50ms latency, −45% query, full-stack backend claims). Generated PDF (3 pages) via scripts/build-cv.sh to ~/Documents/me/CV_FE_Rama_Alfin.pdf; previous version backed up as CV_FE_Rama_Alfin_prev-2026-10-08.pdf. Marked sources/cv-rama-alfin.md as superseded.
+
+## [2026-10-08] career | CV_FE → Bahasa Indonesia
+Menerjemahkan seluruh isi wiki/career/CV_FE_Rama_Alfin.md ke Bahasa Indonesia (heading, ringkasan, pengalaman kerja, keahlian, pengalaman proyek, pendidikan, bahasa). Istilah teknis tetap Bahasa Inggris. Catatan Akurasi dan anchor build script tidak berubah. PDF belum di-rebuild.
+
+## [2026-10-08] ingest | Bangunindo: NMS Akses Internet & PMT/BHT PMS AI
+Processed archives/NMS-presentasi-speaker-notes.md & archives/BHT-speaker-notes.md (salinan dari bangunindo/docs/legal/presentation). Created 2 source pages + 2 project pages (projects/nms-akses-internet.md, projects/pmt-bht-pms-ai.md). Verified via git: 325 commit NMS (Mei–Okt 2026), 281 commit BHT (Agu–Okt 2026); stack sebenarnya Vue/Nuxt — koreksi klaim slide "React, Next.js". Updated entity rama-alfin (pengalaman Bangunindo + 3 proyek), index (4 entri).
+
+## [2026-10-08] career | CV_FE + Bangunindo (stage 3)
+Added Professional Experience "Frontend Engineer · PT Bangunindo Teknusa Jaya (Jun 2026 – Sekarang)" + 3 project entries (NMS, PMT/BHT, NDH ongoing), updated summary & skills (Nuxt/Vue/Vuetify/Pinia). Rebuilt PDF — now 4 pages.
+
+## [2026-10-08] ingest | Varnion Bali Company Profile
+Processed archives/PORTFOLIO_CV_NOTES.md (dari repo varnion/company-profile-bali). Created source page (sources/portfolio-cv-notes.md) and project page (projects/varnion-bali-company-profile.md): halaman /product end-to-end, AOS + Framer Motion, font Causten self-hosted, 19 perubahan kode non-merge / +3.122 baris (Agu 2025). Added project entry to CV (pengalaman proyek, di bawah Fiberzone) + 2 index entries.
+
+## [2026-10-08] maintenance | CV_FE_Rama_Alfin.md
+Hapus pengalaman proyek NDH 2026 (entri proyek + bullet ongoing di pengalaman kerja) dan semua kalimat terkait metrik kode/baris (LOC, jumlah baris, perubahan kode) di seluruh CV. PDF di-rebuild.
+
+## [2026-10-08] maintenance | CV_FE_Rama_Alfin.md
+Pengalaman Proyek dipecah jadi "Proyek Perusahaan" (NMS, PMT/BHT — diberi catatan sistem internal, Varnion Bali, Fiberzone) dan "Proyek Pribadi" (GetJob, HeyHao Web, HeyHao Mobile); semua narasi kata "file" dihapus (kecuali diubah jadi deskripsi). PDF di-rebuild.
+
+## [2026-10-08] projects | Portfolio Web (my-portfolio)
+Sinkronkan portfolio web (Documents/work/my_project/my-portfolio) dengan CV: experiences.ts dirombak (tambah PT Bangunindo, koreksi periode Varnion Jun 2025–Mei 2026, Mahardika, INDI), projects.ts ditulis ulang 7 proyek (NMS, PMT/BHT, Fiberzone, Varnion Bali, GetJob, HeyHao Web, HeyHao Mobile) berdasarkan wiki — klaim tak terverifikasi dihapus (Lighthouse 95+, load time −35%, 50+ screens, latency <50ms, backend Prisma/Resend, 10x queries, happy clients 10+). `npm run build` sukses.
+
+## [2026-10-09] learning | AskVue × Vue Roadmap
+Fetch roadmap.sh/vue (82 topik dari repo GitHub roadmap.sh). Created wiki/learning/askvue-vue-roadmap.md: matriks 82 topik → status (71 implement, 4 gap: options-api/cypress/vitepress/create-vue, 5 baca-saja, 2 dicoret), diselaraskan dengan 12 halaman wiki/concepts. Keputusan proyek: AskVue (Nuxt 4 + Composition API, API publik Pollinations/Rick and Morty GraphQL/Wikipedia/ReqRes).
+
+## [2026-10-09] learning | Dual-loop rencana AskVue
+Restruktur wiki/learning/askvue-vue-roadmap.md: tambah pola kerja "Teori ↔ Praktik" (5 langkah siklus: topik → baca → halaman concepts → kode AskVue → test → sinkron) dan rencana 6 tahap dengan tabel per tahap (topik roadmap → halaman concepts target → tugas proyek → verifikasi). Ditautkan dari vuejs-fundamentals.
+
+## [2026-10-09] projects | AskVue
+Linked wiki dengan repo eksternal Documents/work/my_project/askvue (Nuxt 4 starter: app/, content/, components Counter+Alert, Nuxt Content v3, belum ada commit). Created wiki/projects/askvue.md (path repo, kondisi, goals, 6 milestone → matriks roadmap, struktur target). Registered path di AGENTS.md bagian Linked Repositories; ditautkan dari index.md dan askvue-vue-roadmap.
+
+## [2026-10-09] learning | Tahap 1 teori — 7 halaman concepts + urutan baca
+Konvensi kedalaman concepts dicatat di conventions.md (wajib lengkap per dokumentasi resmi Vue/Nuxt). Created wiki/concepts/{slots,provide-inject,async-components,reactivity-fundamentals,lifecycle-hooks,event-handling,global-properties}.md (623–813 baris/halaman, semua dengan blok Urutan baca + sumber docs). Extended template-directives.md (+343 baris: v-text, v-html, v-cloak, modifier lengkap; fix contoh .sync Vue 2). Penanda roadmap-order ditambahkan ke 10 halaman concepts lama; daftar nominal 1–82 ditambahkan di askvue-vue-roadmap.md. Index concepts diperbarui (19 halaman). Teori Tahap 1 (topik 1–40) selesai; praktik AskVue menyusul.
+
+## [2026-10-09] learning | Audit + perbaikan kedalaman 12 halaman concepts lama
+Audit standar kedalaman: 12/12 gagal (semua tanpa Sumber docs, Pitfall, catatan Nuxt). Perbaikan via 4 agent paralel — semua halaman kini memenuhi standar: sources berisi URL docs resmi, bagian Sumber, Pitfall/Solusi, Perbandingan, Quick Reference, Best Practices, catatan Nuxt/SSR, catatan TypeScript. Line count: custom-directives 154→762, component-registration 158→857, single-file-components 213→1027, error-handling 231→716 (+ roadmap-order #73), template-compilation 242→520 (pembagian kerja dengan vue-template-fundamentals 891→1130), component-events 257→596, fallthrough-attributes 281→721, template-syntax 313→784, component-v-model 342→768, props 348→737, template-directives 868→1211. Total concepts: 9.3k → 15k+ baris. Koreksi klaim basi (boolean casting, .sync, key kebab-case, flag patch, teks campur Mandarin).

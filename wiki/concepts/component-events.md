@@ -2,19 +2,33 @@
 title: "Component Events"
 type: concept
 created: 2026-09-17
-updated: 2026-09-17
+updated: 2026-10-09
 tags: [vue, vue3, components, events, emit, validation]
 sources:
   - "../../raw/Components Basics.md"
   - "../../raw/Component Events.md"
+  - https://vuejs.org/guide/components/events
+  - https://vuejs.org/api/sfc-script-setup
+  - https://vuejs.org/guide/typescript/composition-api
+  - https://vuejs.org/guide/components/attrs
+  - https://vuejs.org/guide/scaling-up/ssr
+  - https://nuxt.com/docs/4.x/guide/concepts/typescript
+  - https://nuxt.com/docs/4.x/guide/concepts/auto-imports
+  - https://nuxt.com/docs/4.x/directory-structure/app/components
+roadmap-order: [6, 7]
+roadmap-topic: [events, event-handling]
 related:
   - "../sources/component-basics-listening-to-events.md"
   - "../sources/component-events.md"
   - "../concepts/props.md"
   - "../learning/vuejs-fundamentals.md"
+  - "../learning/askvue-vue-roadmap.md"
 ---
 
 ## Component Events
+
+> **Urutan baca**: #6, #7 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A.
+> Sebelumnya: #5 binding-events → [[event-handling]] · Berikutnya: #8 input-bindings → [[template-syntax]] · Peta: [[askvue-vue-roadmap]]
 
 Custom events adalah mekanisme komunikasi **child-to-parent** di Vue. Child component emit event, parent component listen dan merespons.
 
@@ -186,6 +200,282 @@ function submitForm(email, password) {
 <ChildComponent @some-event.once="callback" />
 ```
 
+Modifier `.once` bekerja untuk component event (bukan hanya DOM event). Modifier lain seperti `.stop`/`.prevent` hanya bermakna pada event native.
+
+## TypeScript: `defineEmits<T>`
+
+### Call Signature Style
+
+```vue
+<script setup lang="ts">
+const emit = defineEmits<{
+  (e: 'change', id: number): void
+  (e: 'update', value: string): void
+}>()
+
+emit('change', 123)
+emit('change', 'abc') // ❌ TS error: string tidak cocok untuk id: number
+emit('unknown', 1)    // ❌ TS error: event tidak dikenal
+</script>
+```
+
+### Named Tuple Syntax (Vue 3.3+)
+
+```vue
+<script setup lang="ts">
+const emit = defineEmits<{
+  change: [id: number]
+  update: [value: string]
+  'clear-all': [] // event tanpa payload
+}>()
+
+emit('change', 1)
+emit('clear-all')
+</script>
+```
+
+Kunci object = **nama event** (boleh kebab-case), nilai = **tuple parameter**. Ini sintaks paling ringkas dan tetap memberi autocomplete nama event + jumlah/argumen payload.
+
+### Opsi Runtime Berbasis TypeScript (Validasi Payload)
+
+```vue
+<script setup lang="ts">
+const emit = defineEmits({
+  submit(payload: { email: string, password: string }) {
+    return Boolean(payload.email && payload.password)
+  }
+})
+</script>
+```
+
+### Runtime XOR Type — Tidak Boleh Dua-duanya
+
+```vue
+<script setup lang="ts">
+// ❌ Compile error: cannot accept both type and non-type arguments
+const emit = defineEmits<{ (e: 'change'): void }>(['change'])
+
+// ✅ pilih salah satu
+const emit = defineEmits(['change'])
+</script>
+```
+
+Sama seperti `defineProps`: satu macro hanya menerima runtime declaration **atau** type declaration.
+
+### Tanpa `<script setup>`
+
+```ts
+import { defineComponent } from 'vue'
+
+export default defineComponent({
+  emits: ['change'],
+  setup(props, { emit }) {
+    emit('change') // type check + auto-completion dari `emits` option
+  }
+})
+```
+
+### Typing Event Handler di Parent
+
+```vue
+<script setup lang="ts">
+function handleChange(event: Event) {
+  // tanpa annotasi → implicit any (error saat strict / noImplicitAny)
+  const target = event.target as HTMLInputElement
+  console.log(target.value)
+}
+</script>
+
+<template>
+  <input type="text" @change="handleChange" />
+</template>
+```
+
+Untuk event component, payload sudah ter-type dari `defineEmits<T>` child — handler cukup meneruskan parameter:
+
+```vue
+<script setup lang="ts">
+function onChange(id: number) {
+  console.log(id) // id: number — di-infer dari emits child bila child mengekspos tipe
+}
+</script>
+
+<template>
+  <MyComponent @change="onChange" />
+</template>
+```
+
+## Pitfall / Kesalahan Umum
+
+### 1. Mendengarkan event dengan casing yang salah
+
+```vue
+<script setup>
+// Child
+defineEmits(['someEvent'])
+</script>
+
+<template>
+  <!-- ✅ SFC: kebab-case listener untuk camelCase emit — case transformation otomatis -->
+  <ChildComponent @some-event="onSomeEvent" />
+
+  <!-- ✅ juga jalan di SFC, tapi tidak konsisten -->
+  <ChildComponent @someEvent="onSomeEvent" />
+</template>
+```
+
+```html
+<!-- ❌ in-DOM template: browser menurunkan huruf besar attribute jadi huruf kecil,
+     @someEvent berubah jadi @someevent dan tidak cocok -->
+<child-component @someEvent="onSomeEvent"></child-component>
+
+<!-- ✅ selalu kebab-case -->
+<child-component @some-event="onSomeEvent"></child-component>
+```
+
+Vue menyediakan transformasi casing otomatis antara nama emit dan listener (sama seperti props), tetapi konvensinya kebab-case di template — terutama wajib di in-DOM template.
+
+### 2. Mutate props child, bukan emit event
+
+```vue
+<script setup>
+const props = defineProps(['count'])
+
+// ❌ WARNING: props readonly + data flow rusak
+function increment() {
+  props.count++
+}
+</script>
+```
+
+```vue
+<script setup>
+const props = defineProps(['count'])
+const emit = defineEmits(['update-count'])
+
+// ✅ child meminta perubahan, parent yang memutasi state-nya
+function increment() {
+  emit('update-count', props.count + 1)
+}
+</script>
+```
+
+### 3. Nama event native bentrok dengan emit yang dideclare
+
+```vue
+<script setup>
+// declare 'click' sebagai component event
+defineEmits(['click'])
+</script>
+
+<template>
+  <!-- Sekarang @click HANYA mendengar component click dari emit('click'),
+       native click dari <button> di dalam child TIDAK sampai ke parent -->
+  <button @click="localClick">Click</button>
+</template>
+```
+
+```vue
+<!-- Parent -->
+<Child @click="onChildClick" /> <!-- hanya component-emitted click -->
+```
+
+Sebaliknya bila `click` **tidak** dideclare, listener jatuh ke root element (fallthrough) dan ikut menangkap native click — sering menghasilkan pemanggilan ganda atau trigger tak terduga dari event yang di-dispatch pihak ketiga. Karena itu semua event sebaiknya dideclare di `emits`.
+
+### 4. Emit tanpa listener di parent (one-way data flow yang terputus)
+
+```vue
+<!-- ❌ Event hilang diam-diam: Vue TIDAK memberi warning
+     bila tidak ada listener untuk event yang di-emit child -->
+<Child />
+
+<!-- ✅ parent listen -->
+<Child @save="onSave" />
+```
+
+Events adalah bagian dari kontrak API komponen: deklarasikan di `emits` (dokumentasi + type), dan dokumentasikan event mana yang harus di-listen konsumen.
+
+### 5. Event tidak bubble melewati komponen perantara (termasuk slot)
+
+```vue
+<!-- Parent — ✅ listener menempel langsung ke DataList,
+     di mana pun Wrapper menaruh slot content-nya -->
+<Wrapper>
+  <DataList @load="onLoad" />
+</Wrapper>
+```
+
+```vue
+<!-- Parent — ❌ Wrapper tidak meng-emit 'load' sendiri,
+     event dari DataList (slot content) TIDAK "naik" ke sini -->
+<Wrapper @load="onLoad" />
+```
+
+```vue
+<!-- ✅ Wrapper harus re-emit secara eksplisit (bila DataList memang
+     bagian dari template Wrapper, bukan slot content parent) -->
+<!-- Wrapper.vue -->
+<script setup>
+const emit = defineEmits(['load'])
+function forward(payload) {
+  emit('load', payload) // re-emit ke parent
+}
+</script>
+```
+
+Aturan: listener hanya mengikuti **satu hubungan parent-child langsung**; untuk sibling, gunakan [[provide-inject]] atau state global (Pinia). Slot content tetap punya scope parent (lihat [[slots]]), tetapi itu tidak membuat event yang di-emit komponen di dalamnya bubble melewati wrapper.
+
+### 6. Native event listener fallthrough
+
+```vue
+<script setup>
+// ❌ 'click' tidak dideclare di emits
+</script>
+
+<template>
+  <!-- Listener parent jatuh ke root element ini (native click) DAN masih
+       mendengar emit('click') → handler parent bisa terpanggil dua kali -->
+  <div @click="handleClick">…</div>
+</template>
+```
+
+```vue
+<script setup>
+// ✅ declare agar Vue mengeluarkan listener dari fallthrough attributes
+defineEmits(['click'])
+</script>
+```
+
+- Listener yang tidak dideclare di `emits` masuk ke `$attrs` dan, pada komponen single-root, diwariskan ke root element (lihat [[fallthrough-attributes]]).
+- `$attrs.onClick` berupa function; `foo-bar` di `$attrs` mempertahankan casing aslinya (`$attrs['foo-bar']`).
+- `inheritAttrs: false` + `v-bind="$attrs"` diperlukan bila attribute/listener harus diterapkan ke elemen tertentu, bukan root.
+
+### 7. `$emit` tidak ada di `<script setup>` dan `defineEmits` tidak boleh di dalam function
+
+```vue
+<script setup>
+// ❌ $emit hanya tersedia di template / this.$emit (Options API)
+function handler() {
+  $emit('submit')
+}
+
+// ❌ defineEmits harus langsung di top-level <script setup>
+function handler() {
+  const emit = defineEmits(['submit'])
+}
+</script>
+```
+
+```vue
+<script setup>
+// ✅
+const emit = defineEmits(['submit'])
+function handler() {
+  emit('submit')
+}
+</script>
+```
+
 ## Penting: Events Tidak Bubble
 
 Berbeda dengan native DOM events, component events **TIDAK bubble**.
@@ -219,6 +509,29 @@ defineEmits(['click'])
 
 Jika TIDAK dideclare di `emits`, click akan menangkap **both** native dan component events.
 
+## Catatan Nuxt: Emit di Nuxt & SSR
+
+### Emit di Komponen Nuxt
+
+```vue
+<!-- app/pages/index.vue — AppSearch auto-import, tanpa import statement -->
+<template>
+  <AppSearch @search="onSearch" />
+</template>
+```
+
+- Komponen di `app/components/` di-auto-import; `defineEmits` adalah compiler macro (tanpa import), `ref`/`computed` di-auto-import oleh Nuxt.
+- `defineEmits<T>` ikut ter-check saat `npx nuxt typecheck` (vue-tsc) — lihat [TypeScript](https://nuxt.com/docs/4.x/guide/concepts/typescript).
+- Event `.once` dan modifier bekerja sama; `<LazyMyComponent @hydrated="…" />` tersedia pada komponen delayed-hydration.
+
+### SSR Caveats
+
+- **Component event berjalan normal di server**: listener hanyalah function prop, jadi `emit()` selama render/setup di server akan **memanggil handler parent di server**. Jangan letakkan akses `window`/DOM di handler yang bisa terpanggil saat SSR.
+- **Event native baru ada setelah hydration**: `@click`/`@input` pada elemen DOM tidak akan pernah terjadi di server; interaksi baru terjadi setelah Vue meng-*attach* listener di browser. Jangan mengasumsikan listener sudah terpasang sebelum hydration selesai.
+- **Payload event tidak di-serialize** ke halaman (event hidup sepenuhnya di runtime, bukan bagian payload Nuxt) — mengirim object kompleks lewat event aman, selama object itu juga tidak dipakai untuk render di server.
+- Lifecycle `onMounted` (di mana listener native sering dipasang/diuji) **tidak dipanggil saat SSR** (lihat [[lifecycle-hooks]]).
+- Komponen `.client` baru dirender setelah mount; komponen lazy hydration memancarkan `@hydrated` — event listener pada komponen tersebut baru relevan setelah hydration.
+
 ## Perbandingan: Props vs Events
 
 ```
@@ -230,6 +543,18 @@ Deklarasi: defineProps   Deklarasi: defineEmits
 Readonly di child        Emit dari child
 ```
 
+### Props vs Events vs v-model vs Provide
+
+| Aspek | Props | Events | `v-model` | provide/inject |
+|---|---|---|---|---|
+| Arah | Parent → child | Child → parent | Dua arah (prop + event) | Lintas level (turun) |
+| Mekanisme | `defineProps` | `defineEmits` | `modelValue` + `update:modelValue` (atau `defineModel`) | `provide()` / `inject()` |
+| Jumlah langkah | 1 (data turun) | 1 (notifikasi naik) | Gabungan keduanya | Tanpa prop drilling |
+| Deklarasi wajib? | Ya | Ya (kalau tidak, fallthrough) | Opsional (`defineModel` auto-declare) | Key (idealnya `InjectionKey`) |
+| Kasus pakai | Parameter/data | Notifikasi, callback parent | Form input, komponen input | Theme, auth, config global |
+| Alternatif terkait | [[slots]] untuk template | [[component-v-model]] untuk 2-way | [[props]] + emits di balik layar | [[global-properties]] / Pinia |
+| Warning bila salah | Readonly mutation | Listener tidak ada → senyap | Desync bila default | Key tidak ada → `undefined` |
+
 ## Quick Reference
 
 | Aksi | Syntax |
@@ -240,12 +565,32 @@ Readonly di child        Emit dari child
 | Listen sekali | `@event-name.once="handler"` |
 | Declare events | `defineEmits(['event1', 'event2'])` |
 | Declare + validate | `defineEmits({ submit: validator })` |
-| TypeScript | `defineEmits<{ (e: 'change', id: number): void }>()` |
+| TypeScript (call signature) | `defineEmits<{ (e: 'change', id: number): void }>()` |
+| TypeScript (named tuple, 3.3+) | `defineEmits<{ change: [id: number] }>()` |
+| Event tanpa payload (TS) | `defineEmits<{ 'clear-all': [] }>()` |
+| Akses emit di script | `const emit = defineEmits([...])` |
+| Options API | `this.$emit('event')` + `emits: [...]` |
+| Non-`<script setup>` | `setup(props, { emit })` / `defineComponent` |
 
 ## Best Practices
 
 1. **Declare semua events** — Pakai `defineEmits()` atau `emits` option agar code lebih dokumentatif
-2. **Gunakan kebab-case untuk listener** — `@my-event` bukan `@myEvent`
+2. **Gunakan kebab-case untuk listener** — `@my-event` bukan `@myEvent` (wajib di in-DOM template)
 3. **Validate event payload** — Gunakan object syntax untuk memastikan data yang dikirim benar
 4. **Hindari event bus** — Gunakan props + events untuk parent-child, atau Pinia untuk global state
 5. **Emit data, bukan DOM event** — Kirim data yang dibutuhkan parent, bukan raw DOM event
+6. **Re-emit di komponen perantara** — component event tidak bubble; wrapper harus `emit()` ulang bila parent perlu mendengar
+7. **Pakai named tuple syntax untuk `defineEmits<T>`** — lebih ringkas dan tetap type-safe untuk payload
+8. **Jangan letakkan side effect ber-DOM di handler** — handler bisa terpanggil saat SSR
+9. **Hindari nama event native (`click`, `input`) di `emits`** kecuali memang menggantikan perilaku native — untuk komponen pembungkus biasanya namai `select`, `change-custom`, dll.
+
+## Sumber
+
+- https://vuejs.org/guide/components/events — emit/listen, event arguments, declaring emitted events, events validation, no-bubbling, case transformation, native event di `emits`
+- https://vuejs.org/api/sfc-script-setup — `defineEmits`, type-only emits declaration (call signature + named tuple), larangan runtime + type bersamaan
+- https://vuejs.org/guide/typescript/composition-api — typing component emits, inferensi `emit` via `defineComponent`, typing event handler
+- https://vuejs.org/guide/components/attrs — fallthrough listener, `v-on` listener inheritance, `$attrs.onClick`, `inheritAttrs`
+- https://vuejs.org/guide/scaling-up/ssr — hydration, lifecycle saat SSR, cross-request state pollution
+- https://nuxt.com/docs/4.x/guide/concepts/typescript — `nuxt typecheck` dengan vue-tsc
+- https://nuxt.com/docs/4.x/guide/concepts/auto-imports — Vue APIs & komponen auto-import, `#imports`
+- https://nuxt.com/docs/4.x/directory-structure/app/components — auto-import komponen, `Lazy` prefix, event `@hydrated` pada delayed hydration

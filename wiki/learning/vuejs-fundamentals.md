@@ -13,6 +13,7 @@ related:
   - "../concepts/template-compilation.md"
   - "../projects/vue-portfolio.md"
   - "../career/frontend-developer.md"
+  - "../learning/askvue-vue-roadmap.md"
 ---
 # Vue.js Fundamentals
 
@@ -79,6 +80,7 @@ Vue 3 menggunakan pendekatan declarative untuk DOM-to-data binding. Template com
 
 ## Related
 
+- [[askvue-vue-roadmap]] - Matriks 82 topik roadmap.sh × proyek AskVue (dual-loop teori↔praktik)
 - [[vue-templates]] - Source materi
 - [[vue-portfolio]] - Proyek praktik
 - [[frontend-developer]] - Tujuan karir

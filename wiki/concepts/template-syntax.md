@@ -2,20 +2,40 @@
 title: "Template Syntax"
 type: concept
 created: 2026-09-17
-updated: 2026-09-17
-tags: [vue, vue3, templates, syntax, interpolation, binding, directives]
-sources: [../../raw/Vue Templates.md]
+updated: 2026-10-09
+tags: [vue, vue3, templates, syntax, interpolation, binding, directives, class-and-style, typescript, nuxt]
+sources:
+  - ../../raw/Vue Templates.md
+  - https://vuejs.org/guide/essentials/template-syntax
+  - https://vuejs.org/guide/essentials/class-and-style
+  - https://vuejs.org/api/built-in-directives
+  - https://vuejs.org/guide/best-practices/security
+  - https://vuejs.org/guide/typescript/overview
+  - https://vuejs.org/guide/typescript/options-api
+  - https://nuxt.com/docs/4.x/guide/concepts/auto-imports
+roadmap-order: [1, 8]
+roadmap-topic: [templates, input-bindings]
 related:
   - "../sources/vue-templates.md"
   - "vue-template-fundamentals.md"
   - "template-directives.md"
   - "template-compilation.md"
+  - "custom-directives.md"
+  - "single-file-components.md"
+  - "fallthrough-attributes.md"
+  - "global-properties.md"
   - "../learning/vuejs-fundamentals.md"
+  - "../learning/askvue-vue-roadmap.md"
 ---
 
 ## Template Syntax
 
+> **Urutan baca**: #1, #8 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A.
+> Sebelumnya: — (awal) · Berikutnya: #2 components → [[component-registration]] · Peta: [[askvue-vue-roadmap]]
+
 Vue menggunakan HTML-based template syntax untuk declaratively bind rendered DOM ke component data. Semua template Vue adalah valid HTML yang bisa di-parse oleh browser.
+
+Di balik layar, Vue mengompilasi template menjadi JavaScript yang highly-optimized. Digabung dengan reactivity system, Vue bisa menentukan jumlah component minimal yang harus di-re-render dan jumlah DOM manipulations minimal saat app state berubah. Karena itu template mendapat **compile-time optimizations** (hoisting, patch flags) yang tidak dimiliki render function mentah — lihat [[template-compilation]].
 
 ## 1. Text Interpolation
 
@@ -90,6 +110,17 @@ const rawHtml = ref('<span style="color: red">Red text</span>')
 
 `v-html` bisa menyebabkan **XSS attacks**. Hanya gunakan untuk trusted content, **jangan** untuk user-generated content.
 
+Perlindungan bawaan Vue (dari [Security — Vue.js Guide](https://vuejs.org/guide/best-practices/security)):
+
+- Konten di text interpolation dan dynamic attribute bindings **di-escape otomatis** memakai API browser native (`textContent`, `setAttribute`) — `<script>` menjadi `&lt;script&gt;`, jadi script injection dicegah.
+- `v-html` adalah lubang yang disengaja: HTML di-insert mentah tanpa escaping. Render function equivalent: `h('div', { innerHTML: ... })` / `<div innerHTML={...}>` di JSX — sama berbahayanya.
+- Bahaya lain yang mirip: **URL injection** (`:href="userProvidedUrl"` dengan `javascript:`) — sanitasi URL harus di backend sebelum disimpan ke database; **style injection** (`:style="userProvidedStyles"` → clickjacking) — batasi ke object syntax per properti yang aman; **JavaScript injection** (binding user input ke `onclick`, `onfocus`, dll) — jangan lakukan.
+- Vue **mencegah** render `<style>{{ userProvidedStyles }}</style>` di dalam template.
+- Rule No.1: **jangan pernah pakai konten tidak terpercaya sebagai template** (`template: '<div>' + userProvidedString + '</div>'`) — template dikompilasi jadi JavaScript, eksekusinya setara arbitrary code execution.
+- Di SSR, output `v-html` ikut ter-serialize ke halaman — payload XSS bisa terparsing bahkan sebelum runtime jalan.
+
+Detail soal directive `v-html` ada di [[template-directives]].
+
 ## 3. Attribute Binding (`v-bind`)
 
 Mustache **TIDAK** bisa digunakan di HTML attributes. Gunakan `v-bind`:
@@ -154,6 +185,27 @@ true      → attribute rendered
 ""        → attribute rendered (empty string)
 ```
 
+### Modifiers `v-bind` (dari API Built-in Directives)
+
+| Modifier | Fungsi |
+|----------|--------|
+| `.camel` | Konversi nama attribute kebab-case → camelCase (untuk in-DOM template, mis. `viewBox` pada SVG) |
+| `.prop` | Paksa binding di-set sebagai **DOM property**, bukan attribute (Vue default memakai operator `in`: jika key ada sebagai property, dipakai sebagai property) |
+| `.attr` | Paksa binding di-set sebagai DOM attribute |
+| `.` | Shorthand dari `.prop` — `<div :someProperty.prop="obj">` ≡ `<div .someProperty="obj">` |
+
+```vue
+<template>
+  <!-- in-DOM template: browser menurunkan huruf besar, jadi camelCase butuh .camel -->
+  <svg :view-box.camel="viewBox"></svg>
+
+  <!-- memaksa sebagai property (relevan untuk custom elements) -->
+  <my-element :some-property.prop="obj"></my-element>
+</template>
+```
+
+`.camel` tidak diperlukan bila template di-precompile lewat build step (SFC). Binding ke component prop tetap harus mengikuti prop yang dideclare di child — lihat [[props]] dan [[fallthrough-attributes]] (`v-bind="$props"`, `v-bind="$attrs"`).
+
 ## 4. JavaScript Expressions
 
 Vue mendukung **full JavaScript expressions** di semua data bindings:
@@ -189,6 +241,8 @@ Template expressions **sandboxed** — hanya bisa akses globals terbatas:
 ❌ Tidak tersedia: window, document, console
    (kecuali ditambahkan ke app.config.globalProperties)
 ```
+
+Daftar globals dibatasi oleh *globals allow list* di source Vue (`globalsAllowList.ts`). Untuk menambah global (mis. `$http` dari plugin), daftarkan lewat `app.config.globalProperties` — tipenya diperluas dengan module augmentation `ComponentCustomProperties`, lihat [[global-properties]].
 
 ## 5. Directives
 
@@ -266,6 +320,8 @@ Postfix dengan `.` untuk special behavior:
 </template>
 ```
 
+Semua varian directive built-in (termasuk `v-model`, `v-if`, `v-for`, `v-show`) dibahas lengkap di [[template-directives]]; cara menulis directive sendiri di [[custom-directives]].
+
 ## Directive Syntax Diagram
 
 ```
@@ -282,6 +338,390 @@ Contoh:
 :[attr]="val"         → v-bind + dynamic argument + val
 ```
 
+## 6. Class and Style Binding
+
+`class` dan `style` adalah attribute **istimewa**: selain string, expression-nya boleh berupa **object** atau **array** (hasil normalisasi di-merge ke atribut yang sama). Tanpa fitur ini, menyusun class dinamis harus lewat string concatenation yang rawan salah.
+
+### 6.1 String (Cara Biasa)
+
+```vue
+<template>
+  <div :class="'badge-' + type"></div>
+  <div :style="'color: ' + activeColor + '; font-size: ' + size + 'px'"></div>
+</template>
+```
+
+Valid, tapi tidak disarankan untuk kasus non-trivial — pakai object/array syntax di bawah.
+
+### 6.2 Class — Object Syntax
+
+```vue
+<script setup>
+import { ref, reactive, computed } from 'vue'
+
+const isActive = ref(true)
+const hasError = ref(false)
+
+// object statis (bisa juga reactive)
+const classObject = reactive({
+  active: true,
+  'text-danger': false
+})
+
+// pola paling umum: computed yang mengembalikan object
+const error = ref(null)
+const computedClassObject = computed(() => ({
+  active: isActive.value && !error.value,
+  'text-danger': error.value && error.value.type === 'fatal'
+}))
+</script>
+
+<template>
+  <!-- inline object: truthiness isActive menentukan keberadaan class 'active' -->
+  <div class="static" :class="{ active: isActive, 'text-danger': hasError }"></div>
+  <!-- render awal: <div class="static active">
+       bila hasError → true: class="static active text-danger" -->
+
+  <!-- object dari variable -->
+  <div :class="classObject"></div>
+
+  <!-- object dari computed -->
+  <div :class="computedClassObject"></div>
+</template>
+```
+
+Kunci object boleh apa pun, termasuk yang mengandung spasi/tanda hubung — tulis dengan quotes: `:class="{ 'text-danger': hasError }"`. Key dengan titik (mis. tailwind `hover:text-blue-500`) juga wajib quotes.
+
+### 6.3 Class — Array Syntax
+
+```vue
+<script setup>
+import { ref } from 'vue'
+const activeClass = ref('active')
+const errorClass = ref('text-danger')
+const isActive = ref(true)
+</script>
+
+<template>
+  <!-- daftar class -->
+  <div :class="[activeClass, errorClass]"></div>
+  <!-- render: class="active text-danger" -->
+
+  <!-- kondisi pakai ternary -->
+  <div :class="[isActive ? activeClass : '', errorClass]"></div>
+
+  <!-- object syntax di dalam array (lebih ringkas untuk banyak kondisi) -->
+  <div :class="[{ [activeClass]: isActive }, errorClass]"></div>
+</template>
+```
+
+### 6.4 Class — Component & Fallthrough Merge
+
+- `class` (statis maupun `:class`) pada component dengan **single root element** di-merge ke root element tersebut:
+
+```vue
+<!-- child: <p class="foo bar">Hi!</p> -->
+<MyComponent class="baz boo" />
+<MyComponent :class="{ active: isActive }" />
+<!-- hasil: <p class="foo bar baz boo">…</p> / <p class="foo bar active">…</p> -->
+```
+
+- Component dengan **multiple root element**: class tidak otomatis sampai ke mana pun. Pilih elemen penerima lewat `$attrs.class`:
+
+```vue
+<!-- child template -->
+<p :class="$attrs.class">Hi!</p>
+<span>This is a child component</span>
+```
+
+Detail mekanisme attribute inheritance: [[fallthrough-attributes]].
+
+### 6.5 Style — Object Syntax
+
+```vue
+<script setup>
+import { ref, reactive } from 'vue'
+const activeColor = ref('red')
+const fontSize = ref(30)
+
+const styleObject = reactive({
+  color: 'red',
+  fontSize: '30px'
+})
+</script>
+
+<template>
+  <!-- camelCase (disarankan) -->
+  <div :style="{ color: activeColor, fontSize: fontSize + 'px' }"></div>
+
+  <!-- kebab-case juga diterima -->
+  <div :style="{ 'font-size': fontSize + 'px' }"></div>
+
+  <!-- bind object style langsung (template lebih bersih) -->
+  <div :style="styleObject"></div>
+
+  <!-- :style bisa digabung dengan style statis — di-merge -->
+  <h1 style="color: red" :style="'font-size: 1em'">hello</h1>
+  <!-- hasil: style="color: red; font-size: 1em;" -->
+</template>
+```
+
+Nilai `null` / `undefined` pada key style berarti **menghapus** properti style tersebut (berbeda dengan string style, yang diganti total).
+
+### 6.6 Style — Array Syntax
+
+```vue
+<template>
+  <!-- object-array di-merge ke element yang sama -->
+  <div :style="[baseStyles, overridingStyles]"></div>
+</template>
+```
+
+Urutan merge: object paling kanan menang bila ada key kembar.
+
+### 6.7 CSS Custom Properties (`--var`)
+
+Vue 3 menulis key yang diawali `--` memakai `style.setProperty()`, jadi **custom properties bisa langsung di-bind lewat `:style`** (pada Vue 2 hal ini tidak bekerja):
+
+```vue
+<script setup>
+import { ref } from 'vue'
+const color = ref('#42b883')
+const size = ref('16px')
+</script>
+
+<template>
+  <div :style="{ '--main-color': color, '--main-size': size + 'px' }">
+    <!-- di CSS: color: var(--main-color); font-size: var(--main-size); -->
+  </div>
+
+  <!-- CSS var lain di tempat lain di style yang sama -->
+  <button :style="{ '--brand': brandColor, color: '#fff' }">Go</button>
+</template>
+```
+
+Catatan:
+
+- Nama custom property **harus** ditulis kebab-case persis seperti di CSS (`--main-color`), bukan camelCase.
+- Nilai boleh memakai akhiran `!important` — Vue memecah value itu dan memanggil `setProperty(name, value, 'important')`.
+- Saat SSR, helper `useCssVars` ikut meng-apply CSS vars ke element yang dirender server supaya cocok saat hydration. Interaksi `v-show` dengan `display` di `:style` juga ditangani runtime: saat element sedang disembunyikan, `display: none` dari `v-show` lebih diutamakan.
+
+### 6.8 Auto-prefixing
+
+Saat kamu menulis properti CSS yang butuh vendor prefix, Vue menambahkan prefix secara otomatis dengan **mengecek di runtime** properti mana yang didukung browser (daftar yang dicoba: `Webkit`, `Moz`, `ms`, lalu nama asli; hasilnya di-cache):
+
+```vue
+<template>
+  <!-- tulis tanpa prefix: -->
+  <div :style="{ transition: 'all .3s', userSelect: 'none' }"></div>
+</template>
+```
+
+```text
+Properti yang sudah didukung tanpa prefix → dipakai apa adanya (mis. transition)
+Properti yang butuh prefix → dicoba berurutan:
+  nama asli → WebkitX → MozX → msX (hasilnya di-cache per nama)
+```
+
+Kamu tidak perlu menulis `-webkit-transition` manual.
+
+### 6.9 Multiple Values per Properti
+
+Satu properti boleh diberi array nilai (prefixed) — browser akan memakai **nilai terakhir yang didukung**:
+
+```vue
+<template>
+  <div :style="{ display: ['-webkit-box', '-ms-flexbox', 'flex'] }"></div>
+  <!-- browser modern → display: flex -->
+</template>
+```
+
+## 7. Catatan TypeScript
+
+- **Type-check template**: Vite dev server hanya melakukan transpilation, **bukan type-check**. Untuk memeriksa ekspresi template jalankan [`vue-tsc`](https://github.com/vuejs/language-tools) (wrapper `tsc` untuk SFC) di CI/atau `vite-plugin-checker` di dev. Volar (`@vue/language-tools`) mengecek ekspresi `{{ }}`, argument `:prop`, dan handler `@event` terhadap tipe `setup()` / `defineProps` / `defineEmits`.
+- **Globals di template**: property global (`this.$http` dsb.) diperluas lewat module augmentation:
+
+```ts
+// types/plugins.d.ts
+export {} // wajib agar file dianggap module
+
+declare module 'vue' {
+  interface ComponentCustomProperties {
+    $http: typeof axios
+    $translate: (key: string) => string
+  }
+}
+```
+
+  (lihat [[global-properties]]).
+
+- **Same-name shorthand** (`<div :id>`) bekerja dengan tipe yang di-infer Volar sama seperti `:id="id"`; tersedia sejak **Vue 3.4**.
+- **`v-bind="objectOfAttrs"`** — key object tidak di-check statis terhadap atribut element; bila butuh type safety per atribut, bind eksplisit satu per satu.
+- **`class` / `style` object** cukup ditulis sebagai object literal biasa; Volar memeriksa bahwa value-nya string/string[]/number.
+
+## 8. Catatan Nuxt / SSR
+
+Di Nuxt, sebagian besar import di template **tidak perlu ditulis**:
+
+- **Components**: semua file di `app/components/` (atau `~/components`) di-auto-import — cukup `<MyCard />` tanpa `import`.
+- **Composables & Vue APIs**: `ref`, `computed`, `useFetch`, `useState`, dsb. di-auto-import oleh Nuxt; `ref(1)` bisa langsung dipakai di `<script setup>` dan template tanpa `import { ref } from 'vue'`.
+- Import eksplisit tetap mungkin lewat alias `#imports`: `import { computed, ref } from '#imports'`.
+- Matikan dengan `imports.autoImport: false` di `nuxt.config` (import manual via `#imports` tetap bisa), atau `imports.scan: false` untuk menonaktifkan scan folder sendiri sambil mempertahankan API framework.
+- **Auto-imported components/composables hanya dipakai yang terpakai di production code** (bukan deklarasi global yang membengkak bundle).
+- Caveat dari dokumen Nuxt: ref/computed yang bukan top-level di template **tidak otomatis di-unwrap** (aturan unwrap Vue untuk non-top-level refs) — bungkus dalam `computed` bila perlu.
+- Directive built-in (`v-if`, `v-bind`, `v-model`, …) selalu tersedia — itu bagian dari runtime Vue, bukan hasil auto-import; auto-import Nuxt hanya menyangkut components/composables/functions. Catatan SSR per directive: [[template-directives]].
+- Template Nuxt sudah di-compile saat build → `v-cloak` (yang hanya berguna pada no-build-step setup) biasanya tidak diperlukan.
+
+## Pitfall / Kesalahan Umum
+
+### 1. Mustache di dalam HTML attribute
+
+```vue
+<!-- ❌ Salah: attribute-nya literal, tidak di-compile -->
+<div id="{{ dynamicId }}"></div>
+
+<!-- ✅ Fix: v-bind -->
+<div :id="dynamicId"></div>
+```
+
+### 2. `v-html` untuk konten user (XSS)
+
+```vue
+<!-- ❌ Salah: <img src=x onerror="..."> dari user langsung dieksekusi -->
+<div v-html="userComment"></div>
+
+<!-- ✅ Fix: text interpolation, atau sanitasi dulu -->
+<div>{{ userComment }}</div>
+<div v-html="DOMPurify.sanitize(userComment)"></div>
+```
+
+### 3. Statement di dalam expression
+
+```vue
+<!-- ❌ Salah: statement & flow control tidak valid -->
+{{ var a = 1 }}
+{{ if (ok) { return message } }}
+<p @click="const x = 1; alert(x)">…</p>
+
+<!-- ✅ Fix: expression / ternary / method -->
+{{ ok ? message : fallback }}
+```
+
+> Test cepat: kalau bisa diletakkan setelah `return`, itu expression. Untuk banyak statement, pindahkan ke method.
+
+### 4. Dynamic argument melanggar batasan sintaks/nilai
+
+```vue
+<!-- ❌ Salah: spasi & quote tidak valid di nama attribute → compiler warning -->
+<a :['foo' + bar]="value">…</a>
+
+<!-- ❌ Salah: nilai non-string (kecuali null) → runtime warning -->
+<a :[42]="value">…</a>
+
+<!-- ❌ Salah di in-DOM template: browser menurunkan huruf besar
+      :[someAttr] → :[someattr]; property 'someAttr' tidak ditemukan -->
+<a :[someAttr]="value">…</a>
+
+<!-- ✅ Fix: pakai computed property untuk ekspresi kompleks,
+      dan pastikan nilai dynamic arg berupa string (null = hapus binding) -->
+<a :[resolvedAttr]="value">…</a>
+```
+
+SFC tidak terkena penurunan huruf besar; batasan ini hanya untuk in-DOM template.
+
+### 5. Class/style tidak sampai karena fallthrough multi-root
+
+```vue
+<!-- ❌ Salah: component punya 2 root element → class jatuh tanpa tujuan -->
+<MyComp class="highlight" />
+
+<!-- ✅ Fix: pilih elemen penerima secara eksplisit (di child) -->
+<template>
+  <p :class="$attrs.class">first</p>
+  <span>second</span>
+</template>
+```
+
+Single root aman — class otomatis di-merge. Detail: [[fallthrough-attributes]].
+
+### 6. Same-name shorthand dipakai di Vue < 3.4
+
+```vue
+<!-- ❌ Vue < 3.4: same-name shorthand belum ada; :id tanpa value
+      di-compile sebagai binding tanpa expression (nilainya null),
+      jadi attribute tidak ter-binding ke `id` — bukan same-name shorthand -->
+<div :id></div>
+
+<!-- ✅ Fix (versi lama): tulis eksplisit -->
+<div :id="id"></div>
+```
+
+Fitur ini baru ada di **Vue 3.4+**. Di Nuxt, cek versi `vue` di lockfile sebelum memakainya.
+
+### 7. Mengakses `window` / `document` / `console` dari template
+
+```vue
+<!-- ❌ Salah: globals di luar allow list tidak terdefinisi di template -->
+<p>{{ window.innerWidth }}</p>
+
+<!-- ✅ Fix: hitung di script (setup), tampilkan hasilnya -->
+<script setup>
+import { ref, onMounted } from 'vue'
+const width = ref(0)
+onMounted(() => { width.value = window.innerWidth })
+</script>
+
+<template>
+  <p>{{ width }}</p>
+</template>
+```
+
+Bila memang butuh global untuk semua template (mis. `$http`), daftarkan ke `app.config.globalProperties` + augmentasi `ComponentCustomProperties` — [[global-properties]].
+
+### 8. Side effect di dalam binding expression
+
+```vue
+<!-- ❌ Salah: fungsi di expression dipanggil SETIAP component update -->
+<p>{{ trackAnalytics(page) }}</p>
+
+<!-- ✅ Fix: jalankan di watcher/lifecycle, tampilkan nilai murni -->
+<script setup>
+watch(page, (p) => trackAnalytics(p), { immediate: true })
+</script>
+```
+
+## Perbandingan
+
+### Teks: interpolation vs `v-text` vs `v-html`
+
+| Cara | Mekanisme | Escape HTML | Risiko XSS | Fleksibilitas |
+|------|-----------|-------------|------------|---------------|
+| `{{ }}` | Text interpolation (di-compile ke text node) | Ya | Aman | Bisa dicampur teks statis |
+| `v-text` | Set `textContent`, menimpa seluruh children | Ya (jadi text) | Aman | Hanya satu teks tunggal |
+| `v-html` | Set `innerHTML` | **Tidak** | Tinggi bila tidak trusted | Bisa markup, tapi sintaks Vue tidak di-compile |
+
+(Rincian: [[template-directives]] bagian `v-text` / `v-html`.)
+
+### `v-bind` bertanda vs object vs same-name shorthand
+
+| Fitur | Syntax | Contoh | Kapan pakai |
+|-------|--------|--------|-------------|
+| `v-bind` + argument | `:attr="value"` / `v-bind:attr="value"` | `:href="url"` | Default; satu attribute dinamis |
+| `v-bind` object | `v-bind="objectOfAttrs"` | `v-bind="{ id, class, style }"` | Banyak attribute sekaligus (mis. `$attrs`, `$props`) |
+| Same-name shorthand | `:attr` (tanpa value) | `<div :id>` | Value punya nama sama dengan attribute (Vue 3.4+) |
+| Modifiers | `:prop.prop` / `.attr` / `.camel` | `:value.prop` | Paksa DOM property / attribute / camelCase |
+
+### Template vs Render Function
+
+| Aspek | Template | Render function / JSX |
+|-------|----------|-----------------------|
+| Sintaks | HTML-based, declaratif | JavaScript imperatif (`h()` / JSX) |
+| Optimasi | Compile-time: static hoisting, patch flags, tree-shaking VNode | Tidak dapat compile-time optimization |
+| Fleksibilitas | Terbatas pada fitur directive | Full power JS (programmatic, dynamic structure) |
+| Type-check | Di-check Volar (`vue-tsc`) | Di-check `tsc` biasa |
+| Kapan pakai | 99% kasus; component UI | Library tingkat rendah, tree yang sangat dinamis |
+| Referensi | [[template-compilation]] | [[template-compilation]] bagian render function |
+
 ## Quick Reference
 
 | Feature | Syntax | Contoh |
@@ -291,11 +731,18 @@ Contoh:
 | Attribute Binding | `:` | `:href="url"` |
 | Boolean Attribute | `:` | `:disabled="isDisabled"` |
 | Multiple Attributes | `v-bind` | `v-bind="objectOfAttrs"` |
+| Same-name Shorthand | `:attr` | `<div :id>` |
+| Force DOM property | `.prop` (shorthand `.`) | `:value.prop="x"` |
+| CamelCase attribute | `.camel` | `:view-box.camel="v"` |
+| Class — object | `:class` | `:class="{ active: isActive }"` |
+| Class — array | `:class` | `:class="[a, b]"` |
+| Style — object/array | `:style` | `:style="[base, override]"` |
+| CSS custom property | `:style` | `:style="{ '--brand': color }"` |
+| Vendor prefix | otomatis | `:style="{ userSelect: 'none' }"` |
 | Event Handling | `@` | `@click="handler"` |
 | Conditional | `v-if` | `v-if="seen"` |
 | Dynamic Argument | `[expr]` | `:[attr]="value"` |
 | Modifiers | `.modifier` | `@submit.prevent` |
-| Same-name Shorthand | `:attr` | `<div :id>` |
 
 ## Best Practices
 
@@ -305,3 +752,33 @@ Contoh:
 4. **Boolean attributes** — `:disabled="condition"` bukan `disabled="{{condition}}"`
 5. **Dynamic arguments** — Gunakan computed property untuk complex expressions
 6. **Modifiers** — Manfaatkan built-in modifiers seperti `.prevent`, `.stop`, `.once`
+7. **Class dinamis pakai object/array** — hindari concatenation; group kondisi lewat `computed` yang mengembalikan object
+8. **Style pakai object & kebab/camelCase** — merge via array `[base, override]`; jangan sisipkan `;` di akhir value (Vue memberi warning di dev)
+9. **CSS variable untuk theming** — `:style="{ '--brand': color }"` alih-alih merender `<style>` dari data user
+10. **Component: sadari aturan merge class** — single root di-merge otomatis; multi-root harus `$attrs.class` eksplisit
+11. **Di Nuxt, jangan tulis import yang tidak perlu** — components/composables auto-imported; pakai `#imports` hanya bila butuh eksplisit
+12. **Type-check template di CI** — `vue-tsc --noEmit` (Vite tidak type-check saat dev)
+
+## Sumber
+
+- [Template Syntax — Vue.js Guide](https://vuejs.org/guide/essentials/template-syntax) — interpolation, attribute binding, expressions, directives (diakses 2026-10-09)
+- [Class and Style Bindings — Vue.js Guide](https://vuejs.org/guide/essentials/class-and-style) — object/array syntax, components, auto-prefixing, multiple values (diakses 2026-10-09)
+- [Built-in Directives — Vue.js API](https://vuejs.org/api/built-in-directives) — `v-bind` modifiers `.camel`/`.prop`/`.attr` (diakses 2026-10-09)
+- [Security — Vue.js Guide](https://vuejs.org/guide/best-practices/security) — escaping otomatis, `v-html`, URL/style/JS injection (diakses 2026-10-09)
+- [TypeScript Overview — Vue.js Guide](https://vuejs.org/guide/typescript/overview) — `vue-tsc`, Volar (diakses 2026-10-09)
+- [TypeScript with Options API — Vue.js Guide](https://vuejs.org/guide/typescript/options-api) — augmentasi `ComponentCustomProperties` (diakses 2026-10-09)
+- [Auto-imports — Nuxt Docs 4.x](https://nuxt.com/docs/4.x/guide/concepts/auto-imports) — components/composables auto-import, `#imports` (diakses 2026-10-09)
+- `../../raw/Vue Templates.md` — sumber ingested lokal
+
+## Related
+
+- [[vue-template-fundamentals]] — dasar penulisan template
+- [[template-directives]] — referensi lengkap built-in directives
+- [[template-compilation]] — dari template ke render function
+- [[custom-directives]] — membuat directive sendiri
+- [[fallthrough-attributes]] — `class`/`style` jatuh ke root component
+- [[props]] — binding prop vs attribute
+- [[single-file-components]] — tempat `<template>` ditulis
+- [[global-properties]] — menambah globals untuk template
+- [[component-registration]] — registrasi component yang di-bind
+- [[askvue-vue-roadmap]] — posisi #1 dan #8 dari 82 topik

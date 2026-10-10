@@ -1,0 +1,224 @@
+---
+title: "Frontend Developer Career Path"
+type: career
+created: 2026-10-08
+updated: 2026-10-08
+tags: [career, frontend-engineer, react, nextjs, typescript, ai-native]
+sources: [../../raw/CV_Rama_Alfin.md]
+related:
+  - "../entities/rama-alfin.md"
+  - "../sources/cv-rama-alfin.md"
+status: active
+priority: high
+---
+
+## Frontend Developer Career Path
+
+**Target:** Senior Frontend Engineer (2026-2027)
+**Current Level:** Mid-Level Frontend Engineer (2+ years)
+
+---
+
+## CV Improvement Plan
+
+### Phase 1: Fix Structure & Format (Immediate)
+
+**Issues to Fix:**
+- [ ] Remove duplicate job entries (PT Varnion & PT Mahardika)
+- [ ] Standardize date format (Mon YYYY – Mon YYYY)
+- [ ] Add missing context to bullet points
+- [ ] Reorganize sections for better flow
+
+**Target CV Structure:**
+```markdown
+# Rama Alfin Baehaqi
+Frontend Engineer | React · Next.js · TypeScript · AI-Augmented Development
+
+## Professional Summary
+[Updated with AI-native skills & modern patterns]
+
+## Technical Skills
+[Reorganized by category, added AI & Modern Stack]
+
+## Professional Experience
+[Fixed duplicates, consistent dates]
+
+## Key Projects
+[Consolidated, highlight 2-3 best with metrics]
+
+## Education
+[Kept, GPA 4.00 is strong]
+
+## Certifications & Learning
+[Add if available]
+```
+
+### Phase 2: Update Tech Stack Narrative (1-2 weeks)
+
+**Current Stack (keep but update framing):**
+- React.js → React 18/19
+- Next.js (Pages Router) → Next.js 14/15 (App Router)
+- TypeScript → TypeScript 5.x
+
+**New Skills to Add:**
+
+#### 1. AI-Native Development (Critical for 2026)
+```yaml
+AI Tools:
+  - GitHub Copilot (AI pair programming)
+  - Cursor (AI-first code editor)
+  - Claude Code (AI CLI tool)
+  - Vercel AI SDK (AI chatbot integration)
+  
+Prompt Engineering:
+  - Effective prompting for code generation
+  - AI-assisted code review
+  - AI-powered testing strategies
+```
+
+**Why:** Companies in 2026 expect frontend engineers to leverage AI for 10x productivity. This is the #1 differentiator.
+
+#### 2. Modern Rendering Patterns
+```yaml
+React 19:
+  - Server Components (RSC)
+  - Server Actions & Mutations
+  - use() hook for async data
+  
+Next.js 15:
+  - App Router (default)
+  - Partial Prerendering (PPR)
+  - Streaming SSR
+  - Server Actions
+```
+
+**Why:** Next.js App Router with RSC is the default architecture in 2026. CV still mentions "Pages Router" — needs update.
+
+#### 3. Frontend Observability
+```yaml
+Monitoring:
+  - Vercel Analytics (Web Vitals)
+  - Sentry (Error tracking & replay)
+  - LogRocket (Session replay)
+  
+Feature Management:
+  - Feature flags (LaunchDarkly, Vercel Edge Config)
+  - A/B testing
+  - Gradual rollouts
+```
+
+**Why:** Modern frontend is not just about "build" but also "monitor & iterate."
+
+#### 4. Architecture & DX
+```yaml
+Monorepo:
+  - Turborepo
+  - Nx
+  
+Design Systems:
+  - Storybook
+  - Chromatic (visual regression)
+  
+Build Tools:
+  - Turbopack (replaces Webpack)
+  - Vite
+  - Biome (replaces ESLint + Prettier)
+```
+
+### Phase 3: Add Testing Strategy (2-3 weeks)
+
+**Current:** Vitest + React Testing Library
+
+**Expand to:**
+```yaml
+Testing Pyramid:
+  - Unit: Vitest + React Testing Library (have)
+  - Integration: Testing Library (have)
+  - E2E: Playwright (ADD - industry standard 2026)
+  - Visual Regression: Chromatic, Percy (ADD)
+  - Performance: Lighthouse CI (ADD)
+  - Accessibility: axe-core, pa11y (ADD)
+```
+
+**Why:** Playwright has replaced Cypress as the industry standard for E2E testing in 2026.
+
+### Phase 4: Security Deep-Dive (Ongoing)
+
+**Current:** XSS/CSRF/CSP, JWT, Helmet.js
+
+**Expand to:**
+```yaml
+Security (2026):
+  - OWASP Top 10 for Frontend
+  - CSP (Content Security Policy) implementation
+  - Subresource Integrity (SRI)
+  - Dependency scanning (Snyk, Socket)
+  - Supply chain security
+```
+
+---
+
+## Competitive Positioning
+
+### What Makes a "Highly Sought After" Frontend Engineer in 2026:
+
+| Skill Area | Current | Target | Gap |
+|------------|---------|--------|-----|
+| React/Next.js | ✅ Strong | ✅ Strong | Add RSC |
+| TypeScript | ✅ Strong | ✅ Strong | - |
+| AI-Native Dev | ❌ Missing | 🔴 Critical | HIGH |
+| Observability | ❌ Missing | 🟡 Important | MEDIUM |
+| E2E Testing | ❌ Missing | 🟡 Important | MEDIUM |
+| Monorepo | ❌ Missing | 🟢 Nice-to-have | LOW |
+
+### Unique Value Proposition (After Updates):
+
+> "Frontend Engineer who combines **React/Next.js expertise** with **AI-augmented development** and **production observability** — delivering not just features, but **measurable business impact** with **10x developer productivity**."
+
+---
+
+## Action Items
+
+### Immediate (This Week)
+- [ ] Fix CV structure (duplicates, dates, formatting)
+- [ ] Update Professional Summary with AI-native mention
+- [ ] Reorganize Technical Skills section
+
+### Short-term (2-4 weeks)
+- [ ] Update Next.js narrative to App Router + RSC
+- [ ] Add AI-Native Development skills section
+- [ ] Add Observability & Monitoring section
+- [ ] Expand Testing section with Playwright
+
+### Medium-term (1-3 months)
+- [ ] Build 1 project with App Router + RSC
+- [ ] Integrate AI tools into daily workflow
+- [ ] Learn Playwright and add to projects
+- [ ] Set up Sentry/Vercel Analytics in a project
+
+---
+
+## Resources
+
+### Learning Paths
+- [[vuejs-fundamentals]] — Current learning (expand skillset)
+- React Server Components — Next.js documentation
+- AI-Native Development — GitHub Copilot, Cursor tutorials
+
+### References
+- [Next.js 15 Documentation](https://nextjs.org/docs)
+- [React 19 Release Notes](https://react.dev/blog)
+- [Playwright Documentation](https://playwright.dev)
+- [Vercel AI SDK](https://sdk.vercel.ai)
+
+---
+
+## Progress Tracking
+
+| Date | Milestone | Status |
+|------|-----------|--------|
+| 2026-10-08 | CV Analysis Complete | ✅ Done |
+| 2026-10-08 | Improvement Plan Created | ✅ Done |
+| - | CV Structure Fixed | ⏳ Pending |
+| - | Tech Stack Updated | ⏳ Pending |
+| - | AI-Native Skills Added | ⏳ Pending |

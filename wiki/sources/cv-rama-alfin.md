@@ -12,7 +12,13 @@ related:
 
 ## CV — Rama Alfin Baehaqi
 
-**File:** `raw/CV_Rama_Alfin.md`
+> **⚠️ Superseded (2026-10-08):** Halaman ini merangkum CV lama. Versi terkini yang sudah
+> diverifikasi ada di [`wiki/career/CV_FE_Rama_Alfin.md`](../career/CV_FE_Rama_Alfin.md)
+> dan di-build ke `~/Documents/me/CV_FE_Rama_Alfin.pdf` via `scripts/build-cv.sh`.
+> Beberapa klaim di bawah (Lighthouse 95+, coverage 35%→85%, <50ms latency, 50+ screens)
+> sudah dikoreksi berdasarkan ingest repo proyek.
+
+**File:** `archives/CV_Rama_Alfin.md`
 **Updated:** 2026-09-17
 
 ### Summary

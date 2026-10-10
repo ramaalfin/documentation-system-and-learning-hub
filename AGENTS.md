@@ -39,6 +39,21 @@ Three layers:
 └── AGENTS.md                   # This file
 ```
 
+## Linked Repositories
+
+External code repos this wiki tracks. Read them for ingest/status; never commit
+to them from here — code changes happen in the repo, wiki only records state.
+
+| Project | Path | Wiki page |
+|---|---|---|
+| AskVue (Nuxt 4, kendaraan belajar Vue) | `/Users/apple/Documents/work/my_project/askvue` | `wiki/projects/askvue.md` |
+| my-portfolio (portfolio web) | `/Users/apple/Documents/work/my_project/my-portfolio` | (dicatat di log) |
+
+Other projects live under `/Users/apple/Documents/work/my_project/`
+(`AR-Interior-AI`, `be-hiring-platform`, `fe-hiring-platform`, `bwa`, `nuxt-docs`,
+`silabus`, `vue`, …) — add a row + wiki page when one becomes relevant.
+
+
 ## Workflows
 
 ### Ingest

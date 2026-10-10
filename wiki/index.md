@@ -2,7 +2,7 @@
 title: Wiki Index
 type: index
 created: 2026-09-13
-updated: 2026-09-17 (last expanded: Directives)
+updated: 2026-10-09 (Tahap 1 teori: 7 halaman concepts baru + urutan baca 1–82)
 tags: [index, navigation]
 ---
 
@@ -24,6 +24,13 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 - [[component-v-model]] - Component v-model: Two-way binding, defineModel(), arguments, multiple bindings, modifiers (2026-09-17)
 - [[fallthrough-attributes]] - Fallthrough Attributes: Attribute inheritance, $attrs, disable inheritance, multi-root handling (2026-09-17)
 - [[cv-rama-alfin]] - CV Rama Alfin Baehaqi: Frontend Engineer, 2+ years experience (2026-09-17)
+- [[fe-hiring-platform]] - Bahan ingest GetJob Hiring Platform: 3 dashboard, RBAC, Kanban ATS, gesture capture (2026-10-08)
+- [[fiberzone]] - Bahan ingest Fiberzone (Varnion): ISP checkout flow, OCR, 307 commit (2026-10-08)
+- [[heyhao-web]] - Bahan ingest HeyHao Web Dashboard: React 19 + Socket.IO paid community (2026-10-08)
+- [[heyhao-app]] - Bahan ingest HeyHao Mobile App: React Native, 21 layar, 99 test case (2026-10-08)
+- [[nms-presentasi-speaker-notes]] - Bahan ingest NMS Akses Internet: 10 siklus, 30 modul, 325 commit (2026-10-08)
+- [[bht-speaker-notes]] - Bahan ingest PMT/BHT PMS AI: 16 modul, migrasi Nuxt 4, 281 commit (2026-10-08)
+- [[portfolio-cv-notes]] - Bahan ingest Varnion Bali Company Profile: halaman /product, ±3.100 baris (2026-10-08)
 
 ## Entities
 
@@ -39,6 +46,9 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 - [[component-events]] - Component events: emit, listen, declare, validate, non-bubbling behavior
 - [[component-v-model]] - Component v-model: defineModel(), two-way binding, arguments, modifiers
 - [[fallthrough-attributes]] - Attribute inheritance: $attrs, fallthrough, disable inheritance, multi-root
+- [[slots]] - Slots: named/scoped slots, slot props, fallback content, dynamic slot names, Nuxt layouts (2026-10-09)
+- [[provide-inject]] - Provide/inject: InjectionKey, app-level provide, Nuxt plugin provide, vs props (2026-10-09)
+- [[async-components]] - Async components: defineAsyncComponent, Suspense, lazy loading di Nuxt (2026-10-09)
 
 ### 2. Templates
 
@@ -48,12 +58,22 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 
 ### 3. Directives
 
-- [[template-directives]] - Built-in directives: v-if, v-for, v-on, v-model, v-show + modifiers
+- [[template-directives]] - Built-in directives: v-if, v-for, v-on, v-model, v-show, v-text, v-html, v-cloak + modifiers lengkap (2026-10-09)
 - [[custom-directives]] - Custom directives: lifecycle hooks, binding args, DOM behaviors, memory cleanup
 
-### 4. App Configurations
+### 4. Reactivity & Lifecycle
+
+- [[reactivity-fundamentals]] - ref/reactive, computed, watch/watchEffect, shallow/readonly, pitfall reactivity (2026-10-09)
+- [[lifecycle-hooks]] - Lifecycle: semua hook Composition & Options API, diagram SSR→client, hook Nuxt (2026-10-09)
+
+### 5. Events
+
+- [[event-handling]] - Event handling: inline & method handler, $event, modifiers lengkap, Vue 3 tanpa .native (2026-10-09)
+
+### 6. App Configurations
 
 - [[error-handling]] - Error handling di Vue: global handlers, component-level boundaries, async error capture
+- [[global-properties]] - app.config.globalProperties vs provide/inject vs plugin vs app.config Nuxt (2026-10-09)
 
 ## Analyses
 
@@ -62,14 +82,25 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 ## Learning
 
 - [[vuejs-fundamentals]] - Jalur belajar Vue.js dari dasar hingga mahir
+- [[askvue-vue-roadmap]] - Matriks 82 topik roadmap.sh Vue → proyek AskVue (Nuxt 4) (2026-10-09)
 
 ## Career
 
-_No career goals documented yet._
+- [[CV_FE_Rama_Alfin]] — Source of truth CV Frontend (di-build ke PDF via scripts/build-cv.sh)
+- [[frontend-developer]] - Tujuan karir frontend developer
 
 ## Projects
 
+- [[askvue]] - AskVue: platform belajar AI (Nuxt 4) — kendaraan praktik jalur Vue, di Documents/work/my_project/askvue (Active)
+- [[nms-akses-internet]] - Monitoring jaringan internet nasional: 10 siklus bisnis, 30 modul frontend (Active)
+- [[pmt-bht-pms-ai]] - Manajemen pembangunan site BAKTI: 16 modul, migrasi Nuxt 3 → 4 (Active)
+- [[ndh-2026-summary]] - NDH 2026: data governance Telkomsel — UI slicing, ongoing
 - [[vue-portfolio]] - Portfolio website menggunakan Vue.js 3
+- [[getjob-hiring-platform]] - GetJob: platform rekrutmen multi-peran, Next.js 14 (Completed)
+- [[fiberzone]] - Fiberzone (Varnion): website ISP dengan alur langganan end-to-end (Completed)
+- [[varnion-bali-company-profile]] - Company profile Varnion Bali: halaman produk, animasi, font self-hosted (Completed)
+- [[heyhao-web]] - HeyHao Web Dashboard: chat real-time & revenue untuk komunitas berbayar (Completed)
+- [[heyhao-app]] - HeyHao Mobile App: React Native lintas platform (Completed)
 
 ## Journal
 

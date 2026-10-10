@@ -2,7 +2,7 @@
 title: NDH 2026 - Network Data Hub Summary
 type: source
 created: 2026-09-27
-updated: 2026-09-27
+updated: 2026-09-28
 tags: [ndh, data-governance, telkomsel, bangunindo, project-summary]
 sources: [Proposal NDH 2026.pdf, Pra Kom NDH 2026.pdf]
 status: active
@@ -16,11 +16,30 @@ priority: high
 
 ---
 
-## 1. Project Overview
+## 1. Project Overview (baca)
 
-NDH (Network Data Hub) adalah platform **data governance** untuk Telkomsel yang berevolusi dari IT Governance Platform (2025) menjadi **Semantic Data Intelligence Foundation** (2026).
+NDH (Network Data Hub) adalah platform **data governance** untuk Telkomsel — sebuah pusat kendali untuk mengelola, memahami, dan memanfaatkan seluruh aset data di ekosistem network. 
 
-### Evolusi
+### Apa itu Data Governance?
+
+Bayangkan sebuah perpustakaan raksasa. Tanpa sistem, buku-buku berserakan, tidak ada katalog, tidak tahu siapa penulisnya, tidak tahu buku mana yang masih dipinjam. **Data governance** adalah sistem perpustakaan itu — mulai dari cara buku didaftarkan, siapa yang bertanggung jawab, bagaimana cara meminjam, hingga bagaimana cara menemukan buku yang tepat.
+
+Dalam konteks Telkomsel, "buku" adalah data (pulsa, kuota, pelanggan, jaringan), dan NDH adalah "sistem perpustakaan" yang memastikan data itu terkelola dengan baik.
+
+### Mengapa NDH Penting? (baca)
+
+Tanpa NDH:
+- Tim A dan Tim B bisa punya angka yang berbeda untuk metrik yang sama (misal: Churn Rate)
+- Data engineer harus mendaftarkan lineage (jejak data) satu per satu secara manual
+- Kalau ada error di dashboard, baru diketahui setelah user komplain
+- Business user harus minta tolong data analyst untuk setiap query
+
+Dengan NDH:
+- Satu sumber kebenaran (Single Source of Truth) untuk semua metrik
+- Lineage terbentuk otomatis dari pipeline yang berjalan
+- Business user bisa eksplorasi data sendiri tanpa SQL
+
+### Evolusi NDH
 
 ```
 NDH 2025 (Foundation)              NDH 2026 (Intelligence)
@@ -33,523 +52,449 @@ Governance Foundation        →     Self-Service Exploration
 
 ### Target Outcomes
 
-| Outcome | Artinya |
-|---------|---------|
-| **Trusted** | Data akurat, konsisten, dapat diandalkan |
-| **Traceable** | Jejak data lengkap dari sumber hingga konsumsi |
-| **Understandable** | Konteks data jelas untuk semua role |
-| **Actionable** | Data siap digunakan untuk keputusan bisnis |
+| Outcome | Artinya | Contoh |
+|---------|---------|--------|
+| **Trusted** | Data akurat, konsisten, dapat diandalkan | Dashboard menampilkan angka yang benar |
+| **Traceable** | Jejak data lengkap dari sumber hingga konsumsi | Tahu dari mana data ini berasal |
+| **Understandable** | Konteks data jelas untuk semua role | Business user paham arti setiap kolom |
+| **Actionable** | Data siap digunakan untuk keputusan bisnis | Langsung bisa diambil tindakan |
 
 ---
 
-## 2. Problem Statement
+## 2. Istilah Teknis (Glossary)
 
-### Pain Points
+Sebelum masuk ke detail, berikut istilah-istilah yang sering muncul:
+
+| Istilah | Penjelasan Singkat | Analogi |
+|---------|-------------------|---------|
+| **Lineage** | Jejak perjalanan data — dari mana asalnya, ke mana mengalir, transformasi apa yang dialami | Peta perjalanan paket dari gudang ke rumah |
+| **Metadata** | Data tentang data — nama tabel, tipe kolom, siapa pemiliknya, kapan terakhir diupdate | Label pada botol (isi, tanggal kadaluarsa, pabrik) |
+| **Data Catalog** | Daftar semua aset data yang ada di organisasi | Katalog barang di gudang |
+| **Semantic Layer** | Terjemahan istilah teknis ke bahasa bisnis — misal kolom `churn_flag` menjadi "Pelanggan Berhenti" | Kamus Indonesia-Inggris untuk data |
+| **Node** | Unit terkecil dalam graph lineage — bisa berupa tabel, kolom, pipeline, atau datasource | Titik di peta yang terhubung dengan garis |
+| **Edge** | Hubungan antar node — misal: tabel A → tabel B (data mengalir dari A ke B) | Garis penghubung antar titik di peta |
+| **NiFi** | Apache NiFi — tool untuk mengelola aliran data (ETL pipeline) | Pipa air yang mengalirkan data dari satu tempat ke tempat lain |
+| **ETL** | Extract, Transform, Load — proses mengambil data, mengolahnya, lalu menyimpannya | Pabrik yang mengolah bahan mentah menjadi produk jadi |
+| **Pipeline** | Serangkaian proses yang mengalirkan data dari source ke destination | Rute perjalanan dari kota A ke kota B |
+| **DAG** | Directed Acyclic Graph — struktur data yang hubungannya satu arah dan tidak ada siklus | Pohon cabang — cabang tidak kembali ke akar |
+| **OpenLineage** | Standar terbuka untuk mengirim metadata lineage dari pipeline ke platform governance | Bahasa universal agar semua pipeline bisa "berbicara" dengan NDH |
+| **Blast Radius** | Jangkauan dampak ketika ada perubahan atau error pada data | Efek domino — satu data rusak, dashboard mana saja yang terpengaruh |
+| **Semantic Layer** | Lapisan yang menerjemahkan struktur teknis (tabel/kolom) ke istilah bisnis | Menu restoran — user tidak perlu tahu cara masak, cukup pilih menu |
+| **Data Contract** | Perjanjian formal tentang bagaimana data harus dikelola dan dikonsumsi | Kontrak sewa — ada hak dan kewajiban antara provider dan consumer |
+| **Steward** | Orang yang bertanggung jawab menjaga kualitas dan konsistensi data | Pustakawan yang menjaga perpustakaan tetap teratur |
+
+---
+
+## 3. Problem & Scope per Phase
+
+### Phase 1: Foundation (Bulan 1-3)
+
+> *"Bangun fondasi — hubungkan, temukan, dan jejak data"*
+
+#### Problem
 
 | # | Problem | Dampak |
 |---|---------|--------|
 | 1 | Lineage masih manual, tidak mengikuti perubahan pipeline | Data out-of-date, susah audit |
-| 2 | Informasi teknis dan dokumentasi bisnis terpisah | User non-teknis bingung |
-| 3 | Tidak ada mekanisme impact analysis | Baru sadar data rusak setelah komplain |
-| 4 | Data silos per divisi | Query berulang, tribal knowledge |
-| 5 | Tidak ada self-service exploration | Semua request ke Data Engineer |
+| 2 | Tidak ada mekanisme impact analysis | Baru sadar data rusak setelah komplain |
+| 3 | Metadata belum lengkap dan tidak terstruktur | Sulit menemukan data yang tepat |
 
-### Current vs Target
+#### Solusi (Scope of Work)
 
-```
-BEFORE (2025)                         AFTER (2026)
-─────────────                         ────────────
-Lineage manual                    →   Auto lineage via OpenLineage
-Tidak tahu kualitas data          →   Data quality scoring otomatis
-Dashboard error baru ketahuan     →   Proactive blast radius alerting
-Insight terisolasi                →   Cross-department correlation (AI)
-User harus paham SQL              →   Self-service drag-and-drop
-```
+| # | Scope | Apa yang Dikerjakan |
+|---|-------|---------------------|
+| 01 | **Automated Mapping** | Bangun Legacy Bridge untuk integrasi sistem lama (Quincy, Melody), buat API & Webhook connector, implementasi aturan Data Contract Policy, bangun modul Metadata Scanner & Crawler otomatis |
+| 02 | **Field-Level Lineage** | Bangun SQL Parser untuk Postgres & ClickHouse, buat Manual Stitching (drag-and-drop UI) untuk logika transformasi kompleks, implementasi Metadata Completeness Tagging |
+| 03 | **Impact Analysis & Alerting** | Bangun Monitoring & Audit Trail, buat Alerting Flow (Email & Telegram Bot), inisiasi Simulation Engine untuk simulasi dampak risiko |
+
+#### FE Relevance
+
+Dari sisi Frontend, Phase 1 membutuhkan:
+- **Registration Form** — multi-step wizard untuk mendaftarkan pipeline
+- **Agent Status Dashboard** — real-time monitoring status crawling
+- **Lineage Visualization** — graph untuk menampilkan hubungan antar data
+- **Alerting UI** — tampilan notifikasi dan konfigurasi alert
 
 ---
 
-## 3. Solution Architecture
+### Phase 2: Action & Insight (Bulan 4-6)
 
-### 4 Layer Architecture
+> *"Percepat eksplorasi — buat data lebih mudah dipahami dan digunakan"*
+
+#### Problem
+
+| # | Problem | Dampak |
+|---|---------|--------|
+| 4 | Informasi teknis dan dokumentasi bisnis terpisah | User non-teknis bingung |
+| 5 | Tidak ada self-service exploration | Semua request ke Data Engineer |
+| 6 | Lineage rendering belum optimal untuk data kompleks | UI lag, user frustrasi |
+
+#### Solusi (Scope of Work)
+
+| # | Scope | Apa yang Dikerjakan |
+|---|-------|---------------------|
+| 04 | **Transformation Docs** | Bangun Centralized Registry untuk dokumentasi transformasi, integrasi Business Rules ke dalam sistem lineage |
+| 05 | **High-Perf Rendering** | Implementasi SVG/HTML5 Canvas untuk rendering cepat, Lazy Loading untuk data besar, maksimal 9 lapisan koneksi |
+| 06 | **Data Exploration** | Bangun Multi-Database Unified Framework, buat Dynamic Query Interface (SQL + GUI),Develop Exploration Workspace & Save Engine, bangun Use Case Categorization Engine |
+
+#### FE Relevance
+
+Dari sisi Frontend, Phase 2 membutuhkan:
+- **Graph Canvas** — rendering lineage dengan SVG/HTML5 Canvas, zoom/pan/scroll
+- **Query Editor** — SQL editor + GUI builder untuk business user
+- **Exploration Workspace** — sandbox untuk eksplorasi data lintas database
+- **Use Case Manager** — UI untuk menyimpan dan mengkategorikan hasil eksplorasi
+
+---
+
+### Phase 3: Intelligence & Governance (Bulan 7-9)
+
+> *"Aktifkan intelligence — data bisa bertindak sendiri"*
+
+#### Problem
+
+| # | Problem | Dampak |
+|---|---------|--------|
+| 7 | Tidak ada korelasi otomatis antar departemen | Insight terisolasi |
+| 8 | User tidak paham istilah teknis | Kesalahan interpretasi data |
+| 9 | Platform belum teradopsi secara optimal | Fitur sudah jadi tapi tidak dipakai |
+
+#### Solusi (Scope of Work)
+
+| # | Scope | Apa yang Dikerjakan |
+|---|-------|---------------------|
+| 07 | **Governed Lineage** | Implementasi Health Monitoring, buat Semantic Lineage dan Business Lineage |
+| 08 | **Semantic Layer** | Bangun AI Auto Deskripsi Metadata, Centralized Metrics Definitions, Virtual Business Data Model, integrasi IBM Security Verify |
+| 09 | **Application Adoption** | Update dokumentasi, sosialisasi ke user, sharing session, knowledge transfer |
+
+#### FE Relevance
+
+Dari sisi Frontend, Phase 3 membutuhkan:
+- **Semantic Layer UI** — interface untuk manage business glossary dan metrics
+- **AI Assistant** — chatbot untuk query data dengan bahasa natural
+- **Dashboard Kesehatan** — monitoring lineage health dan SLA
+- **Adoption Dashboard** — track penggunaan platform oleh user
+
+---
+
+## 4. Layer Architecture
+
+### Overview
+
+Arsitektur NDH terdiri dari 4 layer, dari data mentah hingga insight cerdas:
 
 ```
 ┌─────────────────────────────────────────────────────────┐
 │                    AI LAYER                              │
-│  AI Assistant │ AI Processing │ AI Insights              │
-│  NL Query     │ Analysis      │ Recommendations          │
+│         "Otak" yang memahami dan merekomendasikan        │
 ├─────────────────────────────────────────────────────────┤
 │                    CORE LAYER                            │
-│  Frontend │ Backend │ Database │ Semantic Layer           │
-│  UI       │ Logic   │ Metadata │ Business Terms          │
+│         "Jantung" — tempat semua data dan logika         │
 ├─────────────────────────────────────────────────────────┤
 │                 EXTRACTION LAYER                         │
-│  Scheduler │ Worker │ Crawler │ Agents                   │
-│  Job Mgmt  │ Data   │ Meta   │ Connected to              │
-│            │ Proc   │ Disc   │ Data Tools                │
+│         "Tangan" — mengambil data dari berbagai sumber   │
 ├─────────────────────────────────────────────────────────┤
 │                   SOURCES LAYER                          │
-│  Databases │ Pipelines │ Legacy Apps │ BI Tools           │
-│  Postgres  │ NiFi      │ Quincy      │ Tableau            │
-│  ClickHouse│ Kafka     │ Melody      │ Power BI           │
+│         "Sumber" — tempat data asli berada               │
 └─────────────────────────────────────────────────────────┘
 ```
 
-### 4 Capability Pillars
+### Layer 1: Sources (Sumber Data)
 
-| # | Pillar | Deliverables |
-|---|--------|-------------|
-| 1 | **Advanced Data Lineage** | Automated mapping, field-level lineage, impact analysis, audit trail |
-| 2 | **Governed & Operationalized Lineage** | Health monitoring, SLA tracking, semantic mapping, compliance |
-| 3 | **Semantic Layer Enablement** | Business glossary, centralized metrics, AI auto-descriptions |
-| 4 | **Exploration & Use Case** | Self-service sandbox, dynamic query, use case management |
+Ini adalah tempat data asli berada — database, pipeline ETL, aplikasi legacy, dan tools BI.
+
+**Contoh di Telkomsel:**
+- **Database**: Postgres, ClickHouse
+- **Pipeline**: Apache NiFi, Kafka
+- **Legacy Apps**: Quincy, Melody
+- **BI Tools**: Tableau, Power BI
+
+**Yang perlu diwaspadai:** Setiap sumber data punya format dan cara akses yang berbeda. NDH harus bisa "berbicara" dengan semua sumber ini.
+
+### Layer 2: Extraction (Pengambilan Data)
+
+Layer ini bertugas mengambil metadata dari Sources dan memprosesnya.
+
+**Komponen:**
+- **Scheduler** — menjadwalkan kapan crawling dilakukan
+- **Worker** — memproses data yang sudah diambil
+- **Crawler** — mengambil metadata dari sumber data
+- **Agents** — koneksi langsung ke tools (NiFi agent, dbt agent, dll)
+
+**Yang perlu diwaspadai:** NiFi punya arsitektur yang kompleks (deep nesting, process group di dalam process group). Crawling harus hati-hati agar tidak timeout.
+
+### Layer 3: Core (Inti Aplikasi)
+
+Ini adalah jantung NDH — tempat semua metadata disimpan, diproses, dan ditampilkan.
+
+**Komponen:**
+- **Frontend** — UI yang kamu pakai (ini bagianmu!)
+- **Backend** — logika bisnis, API
+- **Database** — penyimpanan metadata (PostgreSQL + JSONB)
+- **Semantic Layer** — penerjemah istilah teknis ke bahasa bisnis
+
+**Yang perlu diwaspadai:** Frontend harus bisa menampilkan graph lineage yang kompleks dengan performa baik. Gunakan lazy loading dan virtual scroll.
+
+### Layer 4: AI (Kecerdasan Buatan)
+
+Layer ini menambahkan "otak" ke NDH — mulai dari auto-generate deskripsi hingga korelasi lintas departemen.
+
+**Komponen:**
+- **AI Assistant** — natural language query
+- **AI Processing** — analisis dan enrichmen metadata
+- **AI Insights** — rekomendasi dan deteksi anomali
+
+**Yang perlu diwaspadai:** AI tidak selalu benar. Perlu mekanisme "human-in-the-loop" untuk verifikasi.
+
+### Interaksi Antar Layer
+
+```
+Sources → Extraction → Core → AI
+              │          │       │
+              │          │       └── Rekomendasi, korelasi, anomaly
+              │          └── Metadata tersimpan, lineage terbentuk
+              └── Metadata diambil dari berbagai sumber
+```
+
+**Untuk Frontend Engineer:** Kamu bekerja di **Core Layer** (Frontend) tapi perlu memahami semua layer karena UI-mu akan menampilkan data dari semua layer.
 
 ---
 
-## 4. Scope of Work
+## 5. Technical Deep Dive (Simplified)
 
-### Phase 1: Foundation (Bulan 1-3)
+### Bagaimana Lineage Terbentuk?
 
-| # | Scope | Detail |
-|---|-------|--------|
-| 01 | **Automated Mapping** | Legacy Bridge, API & Webhook connector, Data Contract Policy, Metadata Scanner & Crawler |
-| 02 | **Field-Level Lineage** | SQL Parser (Postgres & ClickHouse), Manual Stitching, Metadata Completeness Tagging |
-| 03 | **Impact Analysis & Alerting** | Monitoring & Audit Trail, Alerting Flow (Email/Telegram), Simulation Engine (Initial) |
+```
+1. Pipeline berjalan (misal: Airflow job)
+       │
+       ▼
+2. Pipeline mengirim event ke NDH (OpenLineage format)
+       │
+       ▼
+3. NDH menerima event, menyimpan sebagai node dan edge
+       │
+       ▼
+4. Frontend menampilkan graph lineage
+```
 
-### Phase 2: Action & Insight (Bulan 4-6)
+**Analogi:** Seperti GPS yang melacak perjalanan paket. Setiap kali paket berpindah gudang, GPS mengirim update. NDH melakukan hal yang sama untuk data.
 
-| # | Scope | Detail |
-|---|-------|--------|
-| 04 | **Transformation Docs** | Centralized Registry, Business Rules Integration |
-| 05 | **High-Perf Rendering** | SVG/HTML5 Canvas, Lazy Loading, max 9 lapisan |
-| 06 | **Data Exploration** | Multi-DB Framework, Dynamic Query Interface, Use Case Categorization |
+### Apa itu Graph DAG?
 
-### Phase 3: Intelligence & Governance (Bulan 7-9)
+```
+Tabel A ────► Tabel B ────► Tabel C
+  │                              │
+  └──────────► Tabel D ◄─────────┘
+```
 
-| # | Scope | Detail |
-|---|-------|--------|
-| 07 | **Governed Lineage** | Health Monitoring, Semantic Lineage, Business Lineage |
-| 08 | **Semantic Layer** | AI Auto Deskripsi, Centralized Metrics, Virtual Business Data Model, IBM Security Verify |
-| 09 | **Application Adoption** | Documentation, Socialisasi, Sharing Session, Knowledge Transfer |
+- **Node** = Titik (tabel, kolom, pipeline)
+- **Edge** = Garis penghubung (arah data mengalir)
+- **DAG** = Arah garis tidak ada siklus (A→B→C, bukan A→B→A)
+
+**Mengapa DAG?** Karena data mengalir satu arah — dari source ke destination. Tidak mungkin data dari A ke B lalu kembali ke A (itu akan membuat data ganda).
+
+### Bagaimana NiFi Crawling Bekerja?
+
+NiFi punya struktur yang kompleks:
+
+```
+Process Group Level 1
+├── Process Group Level 2
+│   ├── Processor A
+│   ├── Processor B
+│   └── Process Group Level 3
+│       ├── Processor C
+│       └── Processor D
+└── Processor E
+```
+
+**Crawling Algorithm:**
+1. **Hierarchical Discovery** — DFS (Depth-First Search) untuk menemukan semua node di semua level
+2. **Port Stitching** — Hubungkan node antar level
+3. **Pipeline Isolation** — Pisahkan pipeline yang saling terhubung
+4. **Classification** — Tentukan mana source, target, dan proses
+
+**Untuk Frontend:** Kamu tidak perlu implement algoritma ini (backend yang kerja), tapi perlu memahami bahwa data yang ditampilkan bisa sangat kompleks dan berlapis.
+
+### Bagaimana Semantic Layer Bekerja?
+
+```
+Tanpa Semantic Layer:
+├── User: "Berapa Churn Rate bulan lalu?"
+├── Analyst: Buka SQL editor, tulis query manual
+└── Hasil: Angka bisa beda tergantung query
+
+Dengan Semantic Layer:
+├── User: Klik "Churn Rate" di dashboard
+├── System: Ambil rumus dari Semantic Layer
+└── Hasil: Angka konsisten di semua dashboard
+```
+
+**Mengapa Penting?** Karena tanpa Semantic Layer, setiap orang bisa menulis query yang berbeda untuk metrik yang sama. Dengan Semantic Layer, rumusnya sudah ditentukan dan terpusat.
 
 ---
 
-## 5. MVP Breakdown
+## 6. Tugas Rama (FE Analysis)
 
-### MVP 1 — TRUST
-> *"Data dapat dipercaya karena kualitas dan ownership-nya jelas"*
+Dua fitur utama yang menjadi tanggung jawab Frontend:
 
-- AI Metadata Description (auto-generate + human-in-the-loop)
-- Audit Trail & Riwayat Perubahan
-- Metadata Scanner & Data Contract Policy
-- **Outcome**: Metadata lebih kaya, risiko perubahan terdeteksi lebih dini
+### 6.1 Registration Data Contract Policy
 
-### MVP 2 — TRACE
-> *"Lineage otomatis, real-time, dan presisi hingga level kolom"*
+#### Apa ini?
 
-- Granular Field-Level Lineage & SQL Parser
-- AI Column Correlation
-- High-Performance Lineage Rendering (SVG/HTML5 Canvas)
-- Basic AI Impact Analysis
-- **Outcome**: Lineage akurat, early insight terhadap perubahan data
+Flow di mana pipeline/ETL/tools didaftarkan ke NDH. User mengisi informasi pipeline, agent mencoba crawling otomatis, dan jika gagal, user bisa daftar manual via API/Webhook.
 
-### MVP 3 — EXPLORE
-> *"Self-service exploration tanpa menunggu Data Engineer"*
-
-- Multi-Database Unified Framework & Sandbox
-- Dynamic Query Interface (SQL + GUI)
-- AI Query Assistant & Optimizer
-- Exploration Workspace & Save Engine
-- **Outcome**: Eksplorasi data lebih cepat, efisien, dan terdokumentasi
-
-### MVP 4 — ACT
-> *"Deteksi dini, pahami dampak, bertindak dengan percaya diri"*
-
-- Operational Lineage Health Monitoring
-- Visual Blast Radius & Impact Analysis
-- Smart Risk Prioritization Scoring (AI)
-- Smart Proactive Alerting (Email & Telegram Bot)
-- **Outcome**: Response lebih cepat, risiko lebih terkontrol
-
-### MVP 5 — INTELLIGENCE
-> *"Insight strategis yang saling terhubung lintas domain"*
-
-- AI Data Correlation Engine
-- Drag-and-Drop Virtual Data Modeler
-- High-Speed Retrieval & Data Caching
-- Semantic Consumption Bridge (API plug-and-play)
-- **Outcome**: Insight strategis lintas domain, self-service tanpa SQL
-
-### AI Capabilities Summary
-
-| MVP | AI Feature | Outcome |
-|-----|-----------|---------|
-| 1 | AI Metadata Description | Metadata kaya dengan human-in-the-loop |
-| 2 | Anomaly Detection + Column Correlation | Lineage akurat + early insight |
-| 3 | AI Query Optimization | Eksplorasi mudah dan efisien |
-| 4 | Smart Impact Analysis + Blast Radius | Response cepat, risiko terkontrol |
-| 5 | Correlation Engine + RAG | Insight strategis lintas domain |
-
----
-
-## 6. Technical Deep Dive
-
-### Graph DAG Schema
-
-Evolusi dari legacy relational ke **Directed Acyclic Graph**:
-
-```sql
--- Unified Entity Node Registry
-lineage_node {
-    node_id        BIGINT PK
-    node_type      ENUM (CATALOG_TABLE, CATALOG_COLUMN, DATASOURCE, PIPELINE)
-    entity_type    VARCHAR(50)  -- catalog, datasource, nifi, dbt
-    entity_id      VARCHAR(255)
-    metadata       JSONB
-}
-
--- Unified Directed Relationship Store
-lineage_edge {
-    id              BIGINT PK
-    granularity     ENUM (TABLE_LEVEL, COLUMN_LEVEL)
-    source_node_id  FK → lineage_node
-    target_node_id  FK → lineage_node
-}
-```
-
-**Key Design Decisions:**
-- Bidirectional traversal (upstream & downstream)
-- Dual-granularity (table + column) dalam satu edge table
-- Decoupled entities — node bisa exist tanpa edge
-- OpenLineage standard untuk integrasi Airflow, dbt, Spark
-
-### OpenLineage Integration
+#### Flow
 
 ```
-Producer (Airflow/dbt/Spark)
-        │
-        ▼
-POST /api/v1/lineage-events
-        │
-        ▼
-NDH Processing:
-1. Filter: RUNNING/OTHER → ignore
-2. Upsert lineage_node (job + datasets)
-3. Upsert lineage_run (by run_id)
-4. Insert lineage_run_dataset (INPUT/OUTPUT)
-5. Upsert lineage_edge (dataset→job→dataset)
+User isi form → Agent crawling → [Berhasil] → Kontrak ditandatangani
+                                → [Gagal]   → Daftar manual via API/Webhook
 ```
 
-### NiFi Crawling Algorithm
+#### Yang Harus Dibangun (FE)
 
-```
-Stage 1: Hierarchical Discovery (DFS)
-    └── Scan seluruh node di berbagai level Process Group
+| Component | Fungsi |
+|-----------|--------|
+| **Registration Form** | Multi-step wizard — input nama pipeline, tipe, connection string, credential |
+| **Agent Status Dashboard** | Real-time status crawling via WebSocket/SSE |
+| **Contract Summary** | Review kontrak sebelum ditandatangani |
+| **API/Webhook Template** | Tampilkan template API + akses Webhook |
+| **Policy Config UI** | Konfigurasi aturan Data Contract Policy |
 
-Stage 2: Port Stitching
-    └── Petaan seluruh node dalam satu level, hapus kompleksitas multilevel
-
-Stage 3: Pipeline Isolation (WCC)
-    └── Weakly Connected Components untuk isolasi pipeline
-
-Stage 4: Extraction & Classification
-    └── IsSource, IsTarget, IsProcess berdasarkan rumus topologi
-```
-
-### Semantic Layer
-
-```
-Technical Data                    Semantic Layer                 Business Consumption
-─────────────                    ──────────────                 ────────────────────
-Tables/Column           →   AI Auto Deskripsi           →   BI Dashboard
-Pipelines               →   Virtual Business Data Model  →   Application
-Lineage                 →   Centralized Metrics          →   Self-Service Analytics
-Data Assets             →   Consumption Bridge           →   AI Model
-```
-
-**FAQ:**
-- *Mengapa butuh Semantic Layer kalau sudah ada Data Catalog?* → Data Catalog bersifat pasif (deskripsi), Semantic Layer aktif (rumus tertanam dalam sistem)
-- *Apakah menambah beban kerja?* → Justru memangkas biaya maintenance dashboard karena logika bisnis terpusat
-
----
-
-## 7. Infrastructure
-
-### Server Specification
-
-```
-Existing:
-├── Mesin 1: pv-ndmstbs1-snd60-22 (10.37.159.33)
-│   └── 60 Core, 252GB RAM, 1TB SSD
-└── Mesin 2: pv-ndmstbs1-snd60-23 (10.37.159.34)
-    └── 60 Core, 252GB RAM, 1TB SSD
-
-Proposed (Baru):
-├── Mesin 3: 30 Core, 128GB RAM, 500GB SSD — Crawler Agent
-└── Mesin 4: 30 Core, 128GB RAM, 500GB SSD — Crawler Agent
-
-Staging:
-└── 8 Core, 32GB RAM, 100GB — NDH Staging Environment
-```
-
-### Deployment Architecture
-
-```
-Mesin 1 & 2 (Existing)          Mesin 3 & 4 (Baru)
-─────────────────────          ──────────────────
-Frontend                       Crawler Agent 1
-Backend (API & Worker)         Crawler Agent 2
-Database
-```
-
----
-
-## 8. Risk & Mitigation
-
-| # | Risk | Mitigation |
-|---|------|-----------|
-| 1 | **Legacy Integration** — Bergantung pada cooperation external | Frequent follow-up dengan stakeholder |
-| 2 | **Infrastructure Capacity** — NiFi mencapai resource limit | Priority batch crawling, distribusi load |
-| 3 | **Outdated Database** — ClickHouse belum support field-level lineage | Integration via API/Webhook |
-| 4 | **Inaccurate AI** — Deskripsi AI mungkin tidak akurat | Sprint review dengan domain expert |
-
----
-
-## 9. Project Support Needs dari Telkomsel
-
-| Need | Detail |
-|------|--------|
-| **VM Provisioning** | 2 VM baru untuk crawler agents |
-| **Staging Upgrade** | Update spesifikasi staging NDH |
-| **AI Toolset** | Akses Gen AI & LLM platforms Telkomsel |
-| **Legacy Bridge** | Sample data dari sistem Quincy & Melody |
-| **Data Support** | Data untuk integration testing |
-
----
-
-## 10. [FE] Analysis: Registration Data Contract Policy
-
-### Context
-
-Registration Data Contract Policy adalah bagian dari **Phase 1 — Automated Mapping**. Ini adalah flow di mana pipeline/ETL/tools didaftarkan ke NDH melalui mekanisme kontrak data.
-
-### Contract Data Ingestion Flow
-
-```
-START
-  │
-  ├── Input Informasi Pipeline, ETL, atau tools lainnya
-  │
-  ├── Agent melakukan Crawling Akses ke Tools tsb.
-  │
-  ├───[Agent Gagal]──► Menawarkan implementasi API atau Webhook
-  │                        │
-  │                        ├── Penyerahan template API
-  │                        ├── Pemberian akses Webhook
-  │                        └── Webhook
-  │
-  └───[Agent Berhasil]──► Penjaminan komitmen implementasi
-                              │
-                              ├── Final Check: Kepatuhan TnC
-                              └── Kontrak Data Ingestion
-                                    │
-                                    └── END
-```
-
-### FE Implementation Analysis
-
-**Apa yang harus dibangun di Frontend?**
-
-| Component | Fungsi | Tech Consideration |
-|-----------|--------|-------------------|
-| **Registration Form** | Input informasi pipeline/ETL/tools | Multi-step form, validation |
-| **Agent Status Dashboard** | Monitor status crawling (berhasil/gagal) | Real-time status, WebSocket |
-| **API/Webhook Template Page** | Tampilkan template API & Webhook config | Copy-to-clipboard, code highlight |
-| **Contract Status Tracker** | Track status kontrak dari input → end | Progress indicator, timeline |
-| **Policy Configuration UI** | Konfigurasi aturan Data Contract Policy | Toggle, rule builder |
-
-### UX Flow
-
-```
-User (Data Engineer)
-    │
-    ├── 1. Buka Registration Page
-    │
-    ├── 2. Input Info Pipeline
-    │   ├── Nama Pipeline
-    │   ├── Tipe (NiFi/Airflow/dbt/Custom)
-    │   ├── Connection String
-    │   └── Credential (encrypted)
-    │
-    ├── 3. Agent Crawling
-    │   ├── Status: "Menghubungkan ke tools..."
-    │   ├── Status: "Crawling metadata..."
-    │   └── Status: "Selesai" / "Gagal"
-    │
-    ├── 4a. [Berhasil] → Tampilkan contract summary
-    │   └── User review & sign kontrak
-    │
-    └── 4b. [Gagal] → Tawarkan alternatif
-        ├── Manual API Registration
-        └── Webhook Setup
-```
-
-### FE Challenges
+#### FE Challenges
 
 | Challenge | Solusi |
 |-----------|--------|
-| **Multi-step form yang kompleks** | Wizard pattern dengan progress indicator |
-| **Real-time status crawling** | WebSocket/SSE untuk live update |
-| **Error handling Agent gagal** | Fallback UI ke manual registration |
-| **Security credential** | Jangan store plaintext, gunakan vault/encryption |
-| **Contract state management** | State machine (draft → pending → active → expired) |
+| Multi-step form kompleks | Wizard pattern dengan progress indicator |
+| Real-time status | WebSocket/SSE untuk live update |
+| Agent gagal | Fallback UI ke manual registration |
+| Credential security | Jangan store plaintext, gunakan vault |
+| Contract state | State machine (draft → pending → active) |
 
-### Component Architecture
+#### Component Structure
 
 ```
-pages/
-├── registration/
-│   ├── index.vue              # Registration form
-│   ├── [id]/
-│   │   ├── status.vue         # Agent status dashboard
-│   │   ├── contract.vue       # Contract summary & review
-│   │   └── webhook.vue        # Webhook configuration
-│   └── components/
-│       ├── PipelineForm.vue   # Multi-step form
-│       ├── AgentStatus.vue    # Real-time status
-│       ├── ContractCard.vue   # Contract display
-│       └── PolicyConfig.vue   # Policy rules UI
+pages/registration/
+├── index.vue              # Registration form
+├── [id]/
+│   ├── status.vue         # Agent status dashboard
+│   ├── contract.vue       # Contract summary
+│   └── webhook.vue        # Webhook configuration
+└── components/
+    ├── PipelineForm.vue
+    ├── AgentStatus.vue
+    ├── ContractCard.vue
+    └── PolicyConfig.vue
 ```
 
 ---
 
-## 11. [FE] Analysis: Basic Simulation Engine (SOW 3)
+### 6.2 Basic Simulation Engine
 
-### Context
+#### Apa ini?
 
-Basic Simulation Engine adalah bagian dari **Phase 1 — Impact Analysis & Operational Alerting**. Ini adalah fitur untuk mensimulasikan dampak risiko sebelum perubahan data dilakukan.
+Fitur untuk mensimulasikan dampak risiko sebelum perubahan data dilakukan. Misal: "Apa yang terjadi jika kolom X dihapus?" — sistem akan menampilkan semua aset yang terdampak.
 
-### Impact Analysis Flow
-
-```
-Monitoring & Audit Trail
-    │
-    ├── Detect Change
-    │   └── Schema change, data anomaly, pipeline failure
-    │
-    ├── Log Activities
-    │   └── Catat semua perubahan secara historis
-    │
-    ├── Track Lineage
-    │   └── Telusuri dependency upstream & downstream
-    │
-    ├── Alerting Flow
-    │   ├── Rule-based Trigger
-    │   ├── Notification Workflow
-    │   └── Integration (Email / Telegram Bot)
-    │
-    └── Impact Simulation (Initial)
-        ├── Analyze Impact
-        ├── Identify Affected Assets
-        └── Simulate Risk
-```
-
-### FE Implementation Analysis
-
-**Apa yang harus dibangun di Frontend?**
-
-| Component | Fungsi | Tech Consideration |
-|-----------|--------|-------------------|
-| **Simulation Dashboard** | Visualisasi blast radius & impact | Canvas/Graph visualization |
-| **What-If Scenario Builder** | Input simulasi perubahan | Form + parameter configuration |
-| **Impact Result Viewer** | Tampilkan hasil simulasi | Table + graph + severity indicator |
-| **Affected Assets List** | Daftar aset yang terdampak | Sortable table, filter, export |
-| **Risk Score Display** | Tampilkan skor risiko (Critical/High/Low) | Color-coded badges, progress bar |
-
-### UX Flow
+#### Flow
 
 ```
-User (Data Engineer / Steward)
-    │
-    ├── 1. Buka Simulation Page
-    │
-    ├── 2. Pilih Skenario
-    │   ├── "Apa yang terjadi jika tabel X dihapus?"
-    │   ├── "Apa yang terjadi jika kolom Y berubah tipe?"
-    │   └── "Apa yang terjadi jika pipeline Z di-stop?"
-    │
-    ├── 3. Konfigurasi Parameter
-    │   ├── Target: Tabel/Kolom/Pipeline
-    │   ├── Action: Drop/Modify/Stop
-    │   └── Scope: Immediate / All downstream
-    │
-    ├── 4. Run Simulation
-    │   └── Loading: "Menganalisis dampak..."
-    │
-    └── 5. Lihat Hasil
-        ├── Blast Radius Map (visual graph)
-        ├── Affected Assets Table
-        ├── Risk Score (Critical/95, High/70, Low/20)
-        └── Recommendation ("Adjust null constraints...")
+User pilih skenario → Konfigurasi parameter → Run simulation
+                                                    │
+                                                    ▼
+                                            Lihat hasil:
+                                            ├── Blast Radius Map
+                                            ├── Affected Assets
+                                            ├── Risk Score
+                                            └── Recommendation
 ```
 
-### FE Challenges
+#### Yang Harus Dibangun (FE)
+
+| Component | Fungsi |
+|-----------|--------|
+| **Simulation Dashboard** | Visualisasi blast radius & impact |
+| **What-If Builder** | Form untuk konfigurasi skenario simulasi |
+| **Impact Result Viewer** | Tabel + graph + severity indicator |
+| **Risk Score Card** | Skor risiko (Critical/High/Low) dengan color coding |
+| **Affected Assets List** | Daftar aset terdampak, sortable & filterable |
+
+#### FE Challenges
 
 | Challenge | Solusi |
 |-----------|--------|
-| **Graph visualization kompleks** | D3.js / vis.js / sigma.js untuk blast radius |
-| **Real-time simulation** | Async processing dengan loading state |
-| **Large dependency graph** | Lazy loading, pagination, virtual scroll |
-| **What-if scenario modeling** | State machine untuk simulasi |
-| **Risk scoring UI** | Color-coded components, accessible |
+| Graph visualization kompleks | D3.js / vis.js / sigma.js |
+| Real-time simulation | Async processing dengan loading state |
+| Large dependency graph | Lazy loading, pagination, virtual scroll |
+| What-if scenario | State machine untuk simulasi flow |
+| Risk scoring UI | Color-coded components, accessible |
 
-### Component Architecture
-
-```
-pages/
-├── simulation/
-│   ├── index.vue                 # Simulation dashboard
-│   ├── [scenario]/
-│   │   ├── configure.vue         # Scenario configuration
-│   │   ├── results.vue           # Simulation results
-│   │   └── blast-radius.vue      # Visual blast radius
-│   └── components/
-│       ├── BlastRadiusGraph.vue  # D3.js/vis.js graph
-│       ├── WhatIfBuilder.vue     # Scenario builder form
-│       ├── ImpactTable.vue       # Affected assets table
-│       ├── RiskScoreCard.vue     # Risk score display
-│       └── SimulationTimeline.vue # Timeline perubahan
-```
-
-### Tech Stack for Simulation
+#### Component Structure
 
 ```
-Graph Visualization:
-├── D3.js — Flexible, manual control
-├── vis.js — Network graph, easier API
-├── sigma.js — Performance untuk large graph
-└── Apache ECharts — Rich charts + graph
-
-State Management:
-├── Pinia — Vue 3 state management
-└── State machine pattern untuk simulasi flow
-
-Real-time:
-├── WebSocket — Live status updates
-└── Server-Sent Events (SSE) — Simpler alternative
+pages/simulation/
+├── index.vue                 # Simulation dashboard
+├── [scenario]/
+│   ├── configure.vue         # Scenario configuration
+│   ├── results.vue           # Simulation results
+│   └── blast-radius.vue      # Visual blast radius
+└── components/
+    ├── BlastRadiusGraph.vue
+    ├── WhatIfBuilder.vue
+    ├── ImpactTable.vue
+    ├── RiskScoreCard.vue
+    └── SimulationTimeline.vue
 ```
+
+---
+
+### 6.3 Analisa: Phase 1 atau Phase 3?
+
+#### Registration Data Contract Policy
+
+**Status di document:** Phase 1 — Automated Mapping (SOW 01)
+
+**Analisa:**
+- ✅ **Masuk Phase 1** — ini benar karena Registration adalah fondasi. Tanpa pipeline terdaftar, tidak ada data yang bisa di-lineage. Ini harus dibangun duluan.
+
+#### Basic Simulation Engine
+
+**Status di document:** Phase 1 — Impact Analysis & Alerting (SOW 03)
+
+**Analisa:**
+- ⚠️ **Seharusnya Phase 2 atau 3** — berikut argumennya:
+
+**Mengapa bukan Phase 1?**
+1. Simulation Engine membutuhkan **lineage yang sudah matang** — tanpa lineage lengkap, simulasi tidak akurat
+2. Fitur ini **bukan fondasi** — ini adalah fitur lanjutan yang bergantung pada data dari Phase 1
+3. **Complexity tinggi** — blast radius visualization + risk scoring membutuhkan waktu implementasi yang signifikan
+
+**Seharusnya:**
+- **Monitoring & Audit Trail** → Phase 1 ✅ (ini memang fondasi)
+- **Alerting Flow** → Phase 1 ✅ (notifikasi dasar perlu ada di awal)
+- **Simulation Engine** → **Phase 2** (setelah lineage matang)
+- **Blast Radius + Risk Scoring** → **Phase 3** (fitur intelligent, butuh AI)
+
+**Kesimpulan:**
+> Registration Data Contract Policy **masuk Phase 1** — sudah tepat.
+> Basic Simulation Engine **seharusnya Phase 2/3** — document menempatkan di Phase 1, tapi secara teknis membutuhkan lineage yang sudah matang terlebih dahulu.
 
 ---
 
 ## Summary
 
-NDH 2026 adalah proyek **enterprise-scale data governance** untuk Telkomsel dengan scope yang sangat luas. Dari perspektif Frontend Engineer, tantangan utamanya adalah:
+NDH 2026 adalah proyek **enterprise-scale data governance** untuk Telkomsel. Dari perspektif Frontend Engineer:
 
-1. **Registration Data Contract Policy** — Multi-step wizard, real-time agent status, contract state management
-2. **Simulation Engine** — Complex graph visualization, what-if scenario modeling, risk scoring UI
+1. **Phase 1** — Registration form, agent status dashboard, lineage visualization basic
+2. **Phase 2** — Graph canvas (SVG/HTML5), query editor, exploration workspace
+3. **Phase 3** — Semantic layer UI, AI assistant, adoption dashboard
 
-Kedua fitur ini membutuhkan kombinasi **form handling**, **real-time updates**, dan **advanced visualization** — technically challenging tapi very interesting untuk di-build.
+Tugas utama Rama:
+- **Registration Data Contract Policy** (Phase 1) — multi-step wizard, real-time status, contract management
+- **Simulation Engine** (seharusnya Phase 2/3) — blast radius visualization, what-if scenario, risk scoring
+
+Kedua fitur membutuhkan **form handling**, **real-time updates**, dan **advanced graph visualization**.
 
 ---
 
-*Last updated: 2026-09-27*
+*Last updated: 2026-09-28*
 *Sources: Proposal NDH 2026, Pra Kom NDH 2026*
