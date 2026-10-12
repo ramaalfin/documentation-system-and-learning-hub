@@ -419,7 +419,7 @@ Toggle visibility element dengan mengubah CSS `display`.
 
 ---
 
-### 5. `v-for` — List Rendering
+### 5. `v-for` — List Rendering (rendering-list)
 
 Membuat element berulang berdasarkan array, object, atau range.
 

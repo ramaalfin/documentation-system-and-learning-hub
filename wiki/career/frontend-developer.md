@@ -2,7 +2,7 @@
 title: "Frontend Developer Career Path"
 type: career
 created: 2026-10-08
-updated: 2026-10-08
+updated: 2026-10-10
 tags: [career, frontend-engineer, react, nextjs, typescript, ai-native]
 sources: [../../raw/CV_Rama_Alfin.md]
 related:
@@ -159,6 +159,24 @@ Security (2026):
 ---
 
 ## Competitive Positioning
+
+### Shift 2026: Frontend di era AI (dari sumber video)
+
+Argumen dari [[front-end-development-is-dead]] sejalan dengan plan ini dan
+memperkuat prioritas "AI-Native Development":
+
+- **Peran berevolusi**, tidak hilang: dari pure coder →
+  [[developer-as-ai-orchestrator]] (spek → agent → review ketat, billing per
+  outcome bukan per jam).
+- **Audiens kini 50/50 manusia + agent** → pelajari [[agent-first-ui]]
+  (semantic HTML, JSON-LD, API-first/MCP, WCAG — a11y = nilai ganda).
+- **Yang tetap menang:** aksesibilitas/komplianci (WCAG, regulasi EU/US),
+  brand standout, tugas kompleks multi-domain, stabilitas produksi.
+- **Yang turun:** UI generik yang bisa digenerate v0/Lovable, junior execution
+  murni, billing jam kerja.
+
+Implikasi langsung ke action items: Playwright & a11y testing (axe-core) bukan
+sekadar "nice-to-have" — keduanya bagian dari gap agent-first & komplianci.
 
 ### What Makes a "Highly Sought After" Frontend Engineer in 2026:
 

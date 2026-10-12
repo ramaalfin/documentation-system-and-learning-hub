@@ -2,7 +2,7 @@
 title: Wiki Log
 type: log
 created: 2026-09-13
-updated: 2026-09-13
+updated: 2026-10-10
 tags: [log, chronology]
 ---
 
@@ -166,3 +166,9 @@ Konvensi kedalaman concepts dicatat di conventions.md (wajib lengkap per dokumen
 
 ## [2026-10-09] learning | Audit + perbaikan kedalaman 12 halaman concepts lama
 Audit standar kedalaman: 12/12 gagal (semua tanpa Sumber docs, Pitfall, catatan Nuxt). Perbaikan via 4 agent paralel — semua halaman kini memenuhi standar: sources berisi URL docs resmi, bagian Sumber, Pitfall/Solusi, Perbandingan, Quick Reference, Best Practices, catatan Nuxt/SSR, catatan TypeScript. Line count: custom-directives 154→762, component-registration 158→857, single-file-components 213→1027, error-handling 231→716 (+ roadmap-order #73), template-compilation 242→520 (pembagian kerja dengan vue-template-fundamentals 891→1130), component-events 257→596, fallthrough-attributes 281→721, template-syntax 313→784, component-v-model 342→768, props 348→737, template-directives 868→1211. Total concepts: 9.3k → 15k+ baris. Koreksi klaim basi (boolean casting, .sync, key kebab-case, flag patch, teks campur Mandarin).
+
+## [2026-10-09] projects | AskVue — praktik Tahap 1
+Di repo Documents/work/my_project/askvue: pasang Tailwind v4 (@tailwindcss/vite), Vitest 5 + Vue Testing Library 8 + jsdom, marked + DOMPurify. Dibuat app/pages/chat.vue (sidebar topik v-show + search debounce watch 250ms, ringkasan sesi computed, riwayat localStorage onMounted + watch deep persist, v-lazy), ChatBubble.vue (props tipe + emit copy), ChatInput.vue (defineModel + Enter/Shift+Enter), MarkdownAnswer.vue (marked + DOMPurify sanitasi client-side), LayoutCard.vue (named + scoped slot), plugins/lazy.ts (directive IntersectionObserver). Verifikasi: 14/14 test lulus, npm run build sukses, SSR /chat / /about 200. Gotcha: literal </script> di string SFC memutus blok script (di-escape <\/script>). Sisa: defineAsyncComponent + Suspense. Project page + roadmap progress log diupdate.
+
+## [2026-10-10] ingest | Front-End Development is dead. Here's what to do next
+Processed raw/"Front-End Development is dead. Here's what to do next.md" (video transcript, Dominik Gronkiewicz, 2026-06-23). Created source page (sources/front-end-development-is-dead.md), entity (entities/dominik-gronkiewicz.md), dan 2 concept pages: concepts/agent-first-ui.md (desain untuk audiens manusia + AI agent: semantic HTML, JSON-LD, API-first/MCP, idempotency, WCAG) dan concepts/developer-as-ai-orchestrator.md (spek → agent → review, outcome billing, perbandingan pure coder vs orchestrator). Updated career/frontend-developer.md (section "Shift 2026"), index (4 entri + section "7. AI & Career"), 4 pages saling terhubung. Catatan kritis: angka "50% bot" & "gaji puncak 2022" ditandai unverified. Raw file dipindah ke archives/.

@@ -2,7 +2,7 @@
 title: Wiki Index
 type: index
 created: 2026-09-13
-updated: 2026-10-09 (Tahap 1 teori: 7 halaman concepts baru + urutan baca 1–82)
+updated: 2026-10-10 (Ingest "Front-End Development is dead": source, entity, 2 concepts)
 tags: [index, navigation]
 ---
 
@@ -31,10 +31,12 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 - [[nms-presentasi-speaker-notes]] - Bahan ingest NMS Akses Internet: 10 siklus, 30 modul, 325 commit (2026-10-08)
 - [[bht-speaker-notes]] - Bahan ingest PMT/BHT PMS AI: 16 modul, migrasi Nuxt 4, 281 commit (2026-10-08)
 - [[portfolio-cv-notes]] - Bahan ingest Varnion Bali Company Profile: halaman /product, ±3.100 baris (2026-10-08)
+- [[front-end-development-is-dead]] - Video: front-end "mati" → peran jadi AI orchestrator + agent-first UI (2026-10-10)
 
 ## Entities
 
 - [[rama-alfin]] - Rama Alfin Baehaqi — Frontend Engineer (React, Next.js, TypeScript)
+- [[dominik-gronkiewicz]] - Content creator front-end/AI; penulis argumen "front-end is dead"
 
 ## Concepts
 
@@ -74,6 +76,11 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 
 - [[error-handling]] - Error handling di Vue: global handlers, component-level boundaries, async error capture
 - [[global-properties]] - app.config.globalProperties vs provide/inject vs plugin vs app.config Nuxt (2026-10-09)
+
+### 7. AI & Career (industry)
+
+- [[agent-first-ui]] - Agent-first UI: desain interface untuk audiens manusia + AI agent (2026-10-10)
+- [[developer-as-ai-orchestrator]] - Developer sebagai AI orchestrator: spek → agent → review, outcome billing (2026-10-10)
 
 ## Analyses
 

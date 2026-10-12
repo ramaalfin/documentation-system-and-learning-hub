@@ -64,28 +64,28 @@ Setiap halaman concepts juga punya penanda `roadmap-order:` + blok "Urutan baca"
 
 ### A. Fundamentals (1–20) — seluruhnya sudah ada halaman
 
-| # | Topik | Halaman wiki |
-|---|---|---|
-| 1 | templates | [[template-syntax]] · [[vue-template-fundamentals]] · [[template-compilation]] |
-| 2 | components | [[component-registration]] · [[single-file-components]] |
-| 3 | conditional-rendering | [[template-directives]] |
-| 4 | rendering-lists | [[template-directives]] |
-| 5 | binding-events | [[template-syntax]] · [[event-handling]] |
-| 6 | events | [[component-events]] |
-| 7 | event-handling | [[event-handling]] |
-| 8 | input-bindings | [[template-syntax]] · [[component-v-model]] |
-| 9 | computed-properties | [[reactivity-fundamentals]] |
-| 10 | watchers | [[reactivity-fundamentals]] |
-| 11 | lifecycle-hooks | [[lifecycle-hooks]] |
-| 12 | single-file-components | [[single-file-components]] |
-| 13 | attribute-inheritance | [[fallthrough-attributes]] |
-| 14 | component-registration | [[component-registration]] |
-| 15 | props | [[props]] |
-| 16 | slots | [[slots]] |
-| 17 | provide--inject | [[provide-inject]] |
-| 18 | inline--method-handlers | [[event-handling]] |
-| 19 | global-properties | [[global-properties]] |
-| 20 | async-components | [[async-components]] |
+| #   | Topik                   | Halaman wiki                                                                   |
+| --- | ----------------------- | ------------------------------------------------------------------------------ |
+| 1   | templates               | [[template-syntax]] · [[vue-template-fundamentals]] · [[template-compilation]] |
+| 2   | components              | [[component-registration]] · [[single-file-components]]                        |
+| 3   | conditional-rendering   | [[template-directives]]                                                        |
+| 4   | rendering-lists         | [[template-directives]]                                                        |
+| 5   | binding-events          | [[template-syntax]] · [[event-handling]]                                       |
+| 6   | events                  | [[component-events]]                                                           |
+| 7   | event-handling          | [[event-handling]]                                                             |
+| 8   | input-bindings          | [[template-syntax]] · [[component-v-model]]                                    |
+| 9   | computed-properties     | [[reactivity-fundamentals]]                                                    |
+| 10  | watchers                | [[reactivity-fundamentals]]                                                    |
+| 11  | lifecycle-hooks         | [[lifecycle-hooks]]                                                            |
+| 12  | single-file-components  | [[single-file-components]]                                                     |
+| 13  | attribute-inheritance   | [[fallthrough-attributes]]                                                     |
+| 14  | component-registration  | [[component-registration]]                                                     |
+| 15  | props                   | [[props]]                                                                      |
+| 16  | slots                   | [[slots]]                                                                      |
+| 17  | provide--inject         | [[provide-inject]]                                                             |
+| 18  | inline--method-handlers | [[event-handling]]                                                             |
+| 19  | global-properties       | [[global-properties]]                                                          |
+| 20  | async-components        | [[async-components]]                                                           |
 
 ### B. Template & Directives (21–40) — sudah ada halaman
 
@@ -281,8 +281,8 @@ konsep tanpa dipraktikkan di AskVue.**
 | directives + v-* + modifiers + custom-directives                                           | sudah ada: `[[template-directives]]` (diperdalam: v-text, v-html, v-cloak, modifier lengkap), `[[custom-directives]]` | `v-html` markdown + DOMPurify, `v-lazy`, `@keydown.enter` kirim pesan                   |
 
 **Verifikasi Tahap 1**: unit test `ChatBubble` & `MarkdownAnswer` (Vitest + VTL) lulus.
-**Status teori 2026-10-09**: seluruh halaman concepts Tahap 1 tersedia (1–40 tercakup).
-Praktik AskVue belum dimulai (repo masih scaffold Nuxt Content starter).
+**Status 2026-10-09**: teori (topik 1–40) dan praktik Tahap 1 selesai — 14/14 unit test
+lulus, build + SSR bersih. Sisa: `defineAsyncComponent` + `<Suspense>` (editor markdown).
 
 ### Tahap 2 — Data & Forms (minggu 3–4) · grup C + D
 
@@ -350,7 +350,21 @@ Praktik AskVue belum dimulai (repo masih scaffold Nuxt Content starter).
   (event/key/mouse/.exact), contoh `.sync` Vue 2 yang basi diperbaiki
 - Penanda urutan baca `roadmap-order:` + blok "Urutan baca" di semua halaman concepts (1–40 tercakup);
   daftar nominal 1–82 ada di bagian **Urutan Baca (1–82)** halaman ini
-- Praktik AskVue belum dimulai — langkah berikutnya: scaffold Tailwind + `/chat` + `ChatBubble`
+
+### 2026-10-09 (Tahap 1 — praktik selesai)
+Repo `Documents/work/my_project/askvue`:
+
+| Baris rencana Tahap 1 | Implementasi | Topik roadmap terpasang |
+|---|---|---|
+| Scaffold Nuxt 4 + Tailwind; `/chat` bubble list | Tailwind v4 via `@tailwindcss/vite`, `app/pages/chat.vue` (sidebar topik `v-show`, list `v-for` + key, empty state `v-if/v-else`) | 1–4, tailwind-css, routing |
+| `ChatBubble` (props tipe + emit `@copy`) | `app/components/ChatBubble.vue` + tombol Salin + indikator streaming | 6, 15, 20 |
+| `LayoutCard` slot, `defineAsyncComponent` + `<Suspense>` | `LayoutCard.vue` (#header/#footer + default slot scoped). `defineAsyncComponent`/`<Suspense>` **belum** (butuh modul editor markdown — dijadwalkan Tahap 1 lanjutan/Tahap 2) | 16, 17, 20 (sebagian) |
+| `computed` ringkasan, `watch` debounce, `onMounted` riwayat | `sessionSummary` computed; debounce pencarian topik 250 ms; riwayat localStorage di `onMounted` + persist via `watch deep` | 9, 10, 11, 18, 19 |
+| `v-html` + DOMPurify, `v-lazy`, `@keydown.enter` | `MarkdownAnswer.vue` (marked + DOMPurify, sanitasi client-side), `plugins/lazy.ts` direktif `v-lazy` (IntersectionObserver), `ChatInput.vue` Enter kirim / Shift+Enter newline | 31, 40, 28, 37 |
+
+**Verifikasi**: `npm test` → **14/14 lulus** (ChatBubble 8, MarkdownAnswer 6);
+`npm run build` sukses (8.7 d); SSR `/chat`, `/`, `/about` → 200 tanpa error.
+Sisa Tahap 1: `defineAsyncComponent` + `<Suspense>` untuk editor markdown.
 
 
 ## Related

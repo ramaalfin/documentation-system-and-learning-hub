@@ -39,44 +39,55 @@ Rick and Morty GraphQL · Wikipedia REST · ReqRes (auth JWT) · Nominatim OSM.
 
 ## Kondisi Saat Ini (2026-10-09)
 
-Status: **scaffold Nuxt Content starter** — belum ada kode fitur AskVue.
+Status: **Tahap 1 (teori + praktik) selesai** — halaman `/chat` berjalan, 14 unit test lulus,
+`npm run build` sukses, SSR `/chat` 200 OK. Repo belum di-commit.
 
 ```
 askvue/
 ├── app/
 │   ├── app.vue                 # NuxtRouteAnnouncer + NuxtPage
-│   ├── pages/[...slug].vue     # catch-all: queryCollection → ContentRenderer
-│   └── components/
-│       ├── Counter.vue         # demo (ref + emit-free, scoped style)
-│       └── Alert.vue           # demo (props + slot)
-├── content/                    # index.md, about.md (Nuxt Content v3)
-├── content.config.ts           # collection `content`, type page, source `**`
-├── nuxt.config.ts              # modules: @nuxt/content
-└── package.json                # nuxt ^4.6.0, vue ^3.5.43, @nuxt/content ^3.16.1, better-sqlite3
+│   ├── assets/main.css         # @import "tailwindcss" + gaya .md-body (markdown output)
+│   ├── pages/
+│   │   ├── chat.vue            # Tahap 1: bubble list, sidebar topik, ringkasan sesi
+│   │   └── [...slug].vue       # catch-all Nuxt Content (starter)
+│   ├── components/
+│   │   ├── ChatBubble.vue      # props role/content/streaming/createdAt, emit `copy`
+│   │   ├── ChatInput.vue       # defineModel + @keydown.enter (shift+enter = newline)
+│   │   ├── MarkdownAnswer.vue  # marked + DOMPurify → v-html (sanitasi client-only)
+│   │   ├── LayoutCard.vue      # named slot #header/#footer + default slot scoped
+│   │   ├── Counter.vue / Alert.vue  # demo Nuxt Content (dipakai content/*.md)
+│   └── plugins/lazy.ts         # direktif v-lazy (IntersectionObserver, universal)
+├── tests/unit/                 # ChatBubble.spec.ts, MarkdownAnswer.spec.ts (14 test)
+├── vitest.config.ts            # jsdom, plugin-vue, alias ~ → app/
+├── content/ + content.config.ts
+├── nuxt.config.ts              # @nuxt/content + css main.css + vite plugin tailwindcss
+└── package.json                # nuxt ^4.6, vue ^3.5.43, marked, dompurify, tailwindcss ^4.3,
+                                # vitest ^5, @testing-library/vue ^8, jsdom
 ```
 
-Belum terpasang: Tailwind, Pinia, Vitest, Playwright, VueUse, streaming chat.
+Belum ada: Pinia, Playwright, VueUse, streaming Pollinations (Tahap 2+).
 
 ## Goals
 
-- [ ] Scaffold ulang sesuai Tahap 1: Tailwind v4 + halaman `/chat` + bubble list
-- [ ] Streaming jawaban dari Pollinations (`fetch` + `ReadableStream`)
-- [ ] Tutup 4 gap roadmap: `options-api`, `cypress`, `vitepress`, `create-vue`
+- [x] Scaffold Tahap 1: Tailwind v4 + halaman `/chat` + bubble list (2026-10-09)
+- [x] Unit test Vitest + Vue Testing Library untuk `ChatBubble` & `MarkdownAnswer` — 14/14 lulus
+- [ ] Streaming jawaban dari Pollinations (`fetch` + `ReadableStream`) — Tahap 2
+- [ ] Tutup 4 gap roadmap: `options-api`, `cypress`, `vitepress`, `create-vue` — Tahap 5
 - [ ] 75 topik `implement` selesai (lihat matriks)
-- [ ] Test Vitest + Vue Testing Library lulus, coverage composable/store ≥80%
+- [ ] Coverage composable/store ≥80% (saat ini baru komponen presentasional)
 
 ## Milestones
 
 Ikuti rencana 6 tahap di [[askvue-vue-roadmap]]:
 
-| Tahap | Fokus | Verifikasi |
-|---|---|---|
-| 1 (minggu 1–2) | Fondasi & template: `ChatBubble`, `LayoutCard`, `MarkdownAnswer` | Unit test VTL lulus |
-| 2 (minggu 3–4) | Data & forms: streaming, axios interceptor JWT, Vue Query, Apollo | Test interceptor + validasi form |
-| 3 (minggu 5) | State, routing, SSR: Pinia `chat/user/settings`, `/chat` `/topik/[slug]` | E2E Playwright login → chat |
-| 4 (minggu 6) | Kualitas: `v-memo`, error handler → toast, Lighthouse CI | Coverage ≥80% |
-| 5 (minggu 7) | Tutup 4 gap (Options API modul admin, Cypress, `/docs`, playground create-vue) | Gap = 0 |
-| 6 | Rekap matriks + sinkron `[[vuejs-fundamentals]]` | 75 implement selesai |
+| Tahap | Fokus | Verifikasi | Status |
+|---|---|---|---|
+| 1 (minggu 1–2) | Fondasi & template: `ChatBubble`, `LayoutCard`, `MarkdownAnswer` | Unit test VTL lulus | **Selesai (2026-10-09)** — 14/14 test, build + SSR lulus |
+| 2 (minggu 3–4) | Data & forms: streaming, axios interceptor JWT, Vue Query, Apollo | Test interceptor + validasi form | Belum |
+| 3 (minggu 5) | State, routing, SSR: Pinia `chat/user/settings`, `/chat` `/topik/[slug]` | E2E Playwright login → chat | Belum |
+| 4 (minggu 6) | Kualitas: `v-memo`, error handler → toast, Lighthouse CI | Coverage ≥80% | Belum |
+| 5 (minggu 7) | Tutup 4 gap (Options API modul admin, Cypress, `/docs`, playground create-vue) | Gap = 0 | Belum |
+| 6 | Rekap matriks + sinkron `[[vuejs-fundamentals]]` | 75 implement selesai | Belum |
 
 ## Struktur Target
 
@@ -96,9 +107,10 @@ tests/            # Vitest unit + Playwright E2E
 
 - Nuxt 4 (Nitro, auto-import, server routes, middleware)
 - Vue 3 Composition API + `<script setup>`
-- Nuxt Content v3 (sudah aktif), Tailwind CSS v4 (belum)
-- Pinia, VueUse, TanStack Vue Query, Apollo, vee-validate + Zod
-- Vitest, Vue Testing Library, Playwright, Cypress (1 spec)
+- Nuxt Content v3 (aktif), **Tailwind CSS v4** via `@tailwindcss/vite` + `@import 'tailwindcss'`
+- marked (markdown → HTML) + **DOMPurify** (sanitasi sebelum `v-html`)
+- Pinia, VueUse, TanStack Vue Query, Apollo, vee-validate + Zod *(Tahap 2+)*
+- **Vitest 5 + Vue Testing Library 8 + jsdom** (sudah), Playwright, Cypress (Tahap 4–5)
 - Pollinations.ai, Rick and Morty GraphQL, Wikipedia REST, ReqRes, Nominatim
 
 ## Sinkron dengan Wiki
@@ -106,7 +118,7 @@ tests/            # Vitest unit + Playwright E2E
 | Dari wiki | Ke AskVue |
 |---|---|
 | [[askvue-vue-roadmap]] | Matriks 82 topik → tugas per tahap |
-| `wiki/concepts/*` (12 halaman) | Teori tiap topik `implement` |
+| `wiki/concepts/*` (19 halaman) | Teori tiap topik `implement` |
 | [[vuejs-fundamentals]] | Progress skill di-update setiap tahap selesai |
 
 Aturan dual-loop: **tidak menambah kode fitur tanpa halaman konsep, dan tidak
@@ -114,7 +126,24 @@ menulis konsep tanpa dipraktikkan di AskVue.**
 
 ## Lessons Learned
 
-_Akan diupdate selama proyek berjalan_
+1. **Literal `</script>` di dalam string SFC memutus blok `<script setup>`** —
+   errornya menyesatkan ("Element is missing end tag" menunjuk baris di tengah
+   script). Fix: tulis `<\/script>` (escape) atau bangun string dari potongan.
+   Penerapan: [[single-file-components]], [[template-compilation]].
+2. **Sanitasi markdown di client saja (`onMounted`)** — `DOMPurify` butuh
+   `window`; dengan render setelah mount, SSR tidak pernah memuat HTML mentah
+   dari konten eksternal dan tidak memicu hydration mismatch (server & client
+   sama-sama mulai dari placeholder). Penerapan: [[error-handling]] (pemrosesan
+   konten tidak aman), `v-html` di [[template-directives]].
+3. **Direktif yang dipakai di template wajib terdaftar saat SSR** —
+   `plugins/lazy.client.ts` membuat direktif tak ter-resolve saat render server.
+   Solusi: daftarkan universal (`plugins/lazy.ts`), biarkan hook-nya
+   `IntersectionObserver`-guarded untuk client. Penerapan: [[custom-directives]].
+4. **Tailwind v4 tidak memakai module Nuxt** — cukup `vite.plugins: [tailwindcss()]`
+   dan `@import 'tailwindcss'` di CSS; `nuxt.config` menambah `css: ['~/assets/main.css']`.
+5. **Vitest + VTL**: `globals: true` agar auto-cleanup jalan; `render()` mengembalikan
+   `emitted()` dan `rerender()`. Test MarkdownAnswer harus `await findByTestId`
+   karena HTML dihitung di `onMounted` (bukan sinkron saat mount).
 
 ## Related
 
