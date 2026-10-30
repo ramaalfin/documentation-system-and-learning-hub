@@ -7,7 +7,7 @@ tags: [vue, vue3, props, validation, one-way-data-flow, source]
 related:
   - "../concepts/props.md"
   - "../sources/component-basics-passing-props.md"
-  - "../learning/vuejs-fundamentals.md"
+  - "../learning/askvue-vue-roadmap.md"
 ---
 
 ## Props (Vue.js Guide)

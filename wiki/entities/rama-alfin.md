@@ -13,7 +13,7 @@ sources:
 related:
   - "../sources/cv-rama-alfin.md"
   - "../career/frontend-developer.md"
-  - "../learning/vuejs-fundamentals.md"
+  - "../learning/askvue-vue-roadmap.md"
   - "../projects/vue-portfolio.md"
 ---
 

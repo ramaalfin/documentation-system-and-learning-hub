@@ -8,7 +8,7 @@ related:
   - "../concepts/fallthrough-attributes.md"
   - "../concepts/props.md"
   - "../concepts/component-events.md"
-  - "../learning/vuejs-fundamentals.md"
+  - "../learning/askvue-vue-roadmap.md"
 ---
 
 ## Fallthrough Attributes

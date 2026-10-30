@@ -2,7 +2,7 @@
 title: "Frontend Developer Career Path"
 type: career
 created: 2026-10-08
-updated: 2026-10-10
+updated: 2026-10-28
 tags: [career, frontend-engineer, react, nextjs, typescript, ai-native]
 sources: [../../raw/CV_Rama_Alfin.md]
 related:
@@ -178,6 +178,39 @@ memperkuat prioritas "AI-Native Development":
 Implikasi langsung ke action items: Playwright & a11y testing (axe-core) bukan
 sekadar "nice-to-have" — keduanya bagian dari gap agent-first & komplianci.
 
+### Rencana 2026–2027: Full-Stack End-to-End + Domain Positioning
+
+Dari [[ai-is-replacing-frontend-jobs]] (theSeniorDev): spesialisasi tunggal
+front-end makin rapuh; yang bertahan adalah engineer yang bisa **mengantar
+perubahan sampai production** dan paham **sektor bisnisnya**.
+
+**Tiga langkah (ringkas):**
+
+| Langkah | Aksi | Halaman |
+|---|---|---|
+| 1. Otomasi diri + verifikasi | E2E, CI gate, observability, agent untuk tiket & reproduksi bug | [[frontend-to-fullstack-transition]] |
+| 2. Full stack end-to-end | API, database, auth, CI/CD, cloud, observability — bidik peran 70% FE / 30% BE | [[frontend-to-fullstack-transition]] |
+| 3. Domain knowledge | Pilih sektor (telco/ISP sudah kuat), bukan stack | [[domain-knowledge-over-tech-stack]] |
+
+**Cabang peran yang relevan** ([[ai-era-engineering-roles]]): product engineer
+(paling natural), systems engineer (butuh lompatan ke distributed systems),
+design engineer (paling dekat ke kekuatan UI saat ini), FDE (butuh soft skill
+konsultan).
+
+**Target konkret 90 hari:**
+
+- [ ] Semua proyek aktif punya CI: typecheck + lint + unit + E2E
+- [ ] Satu tiket per bulan yang menyeberang ke backend (endpoint/migrasi sendiri)
+- [ ] Sentry/OTel terpasang di minimal satu proyek produksi
+- [ ] Resume diubah dari stack-first → *peran + domain + skala + dampak*
+- [ ] Siapkan 3 cerita STAR: insiden, trade-off, keputusan arsitektur
+- [ ] Pilih satu sektor utama (kandidat: telco/network ops, ISP subscription)
+
+**Posisi terhadap peran saat ini:** alih-alih "naik jadi Senior Frontend", jalur
+yang lebih realistis dan lebih tahan AI adalah **"front-end-heavy full stack di
+domain telco/ISP"** — perpanjangan pekerjaan yang sudah ada, bukan karier baru
+dari nol.
+
 ### What Makes a "Highly Sought After" Frontend Engineer in 2026:
 
 | Skill Area | Current | Target | Gap |
@@ -219,7 +252,7 @@ sekadar "nice-to-have" — keduanya bagian dari gap agent-first & komplianci.
 ## Resources
 
 ### Learning Paths
-- [[vuejs-fundamentals]] — Current learning (expand skillset)
+- [[askvue-vue-roadmap]] — Current learning (expand skillset)
 - React Server Components — Next.js documentation
 - AI-Native Development — GitHub Copilot, Cursor tutorials
 

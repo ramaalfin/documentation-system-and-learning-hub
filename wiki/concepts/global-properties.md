@@ -2,7 +2,7 @@
 title: "Global Properties"
 type: concept
 created: 2026-10-09
-updated: 2026-10-09
+updated: 2026-10-29
 tags: [vue, nuxt, global-properties, provide-inject, plugins, app-config, runtime-config, composables]
 sources:
   - https://vuejs.org/api/application.html
@@ -32,6 +32,14 @@ roadmap-topic: global-properties
 > **Urutan baca**: posisi **#19** dari 82 · bagian **A. Fundamentals** —
 > [[askvue-vue-roadmap]] · Sebelumnya: [[event-handling]] (#18) ·
 > Berikutnya: [[async-components]] (#20)
+
+**Kenapa `app.config.globalProperties` bukan tempat menyimpan apa saja?**
+Saat butuh sesuatu yang bisa dipakai semua komponen (misal utilitas analytics),
+ada godaan menaruhnya di globalProperties agar tidak perlu import. Tapi
+seperti menaruh semua alat dapur di meja: mudah dijangkau, tapi tidak jelas
+milik siapa dan mengotori ruang. Vue sendiri menyediakan jalur yang lebih rapi
+(composable + provide), dan halaman ini membandingkan keempatnya beserta
+alasan memilih salah satu.
 
 "Global properties" adalah sebutan untuk semua API yang mendaftarkan sesuatu pada
 **application instance** sehingga tersedia bagi (hampir) semua komponen, tanpa

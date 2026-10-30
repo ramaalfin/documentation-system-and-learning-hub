@@ -8,7 +8,7 @@ related:
   - "../concepts/component-v-model.md"
   - "../concepts/props.md"
   - "../concepts/component-events.md"
-  - "../learning/vuejs-fundamentals.md"
+  - "../learning/askvue-vue-roadmap.md"
 ---
 
 ## Component v-model

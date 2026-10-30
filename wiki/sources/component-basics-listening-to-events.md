@@ -7,7 +7,7 @@ tags: [vue, vue3, components, events, emit, source]
 related:
   - "../concepts/component-events.md"
   - "../sources/component-events.md"
-  - "../learning/vuejs-fundamentals.md"
+  - "../learning/askvue-vue-roadmap.md"
 ---
 
 ## Component Basics — Listening to Events

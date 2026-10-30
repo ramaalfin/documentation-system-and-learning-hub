@@ -42,7 +42,7 @@ Sumber → Konsep → Jalur Belajar → Proyek
 **Contoh dengan Vue Templates:**
 - Source: `raw/Vue Templates.md` ✓ sudah ada
 - Concepts: ✓ sudah ada 3 konsep
-- Learning: Buat `wiki/learning/vuejs-fundamentals.md`
+- Learning: Buat `wiki/learning/askvue-vue-roadmap.md`
 - Project: Hubungkan dengan proyek yang menggunakan Vue
 
 ## Checklist Efisiensi
@@ -76,7 +76,7 @@ Vue Templates (source)
     ↓
 vue-template-fundamentals (concept)
     ↓
-vuejs-fundamentals (learning)
+askvue-vue-roadmap (learning)
     ↓
 personal-portfolio (project)
     ↓
@@ -94,7 +94,7 @@ frontend-developer (career)
 
 ```bash
 # 1. Buat jalur belajar Vue
-./scripts/new-learning.sh "vuejs-fundamentals"
+./scripts/new-learning.sh "askvue-vue-roadmap"
 
 # 2. Buat proyek yang menggunakan Vue
 ./scripts/new-project.sh "vue-portfolio"

@@ -2,7 +2,7 @@
 title: "Component Registration"
 type: concept
 created: 2026-09-17
-updated: 2026-10-09
+updated: 2026-10-29
 tags: [vue, vue3, components, registration, global, local, nuxt, typescript]
 sources:
   - "../../raw/Component Registration.md"
@@ -22,7 +22,6 @@ related:
   - "../concepts/single-file-components.md"
   - "../concepts/fallthrough-attributes.md"
   - "../concepts/props.md"
-  - "../learning/vuejs-fundamentals.md"
   - "../learning/askvue-vue-roadmap.md"
 ---
 
@@ -30,6 +29,13 @@ related:
 
 > **Urutan baca**: #14 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A.
 > Sebelumnya: #13 → [[fallthrough-attributes]] · Berikutnya: #15 props → [[props]] · Peta: [[askvue-vue-roadmap]]
+
+**Kenapa komponen perlu "didftarkan" dulu sebelum dipakai?**
+Karena Vue harus tahu bahwa `<ChatBubble>` yang Anda tulis di template merujuk
+ke file yang mana. Di Nuxt, teman-teman akan senang: cukup menaruh file di
+folder yang benar, Vue yang mengurus pendaftarannya (auto-import). Tapi memahami
+cara manual (global vs lokal) tetap penting — saat auto-import tiba-tiba tidak
+jalan, Anda perlu tahu persis di mana sakitnya.
 
 Komponen Vue perlu didaftarkan agar Vue tahu dimana menemukan implementasinya saat digunakan di template. Ada dua cara pendaftaran: **global** dan **local**. Di Nuxt ada jalur ketiga: **auto-import** berbasis direktori (lihat bagian Nuxt di bawah).
 

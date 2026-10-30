@@ -9,7 +9,7 @@ related:
   - "../concepts/vue-template-fundamentals.md"
   - "../concepts/template-directives.md"
   - "../concepts/template-compilation.md"
-  - "../learning/vuejs-fundamentals.md"
+  - "../learning/askvue-vue-roadmap.md"
   - "../projects/vue-portfolio.md"
   - "../journal/2026-09-13.md"
 ---

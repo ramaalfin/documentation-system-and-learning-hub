@@ -7,7 +7,7 @@ tags: [vue, vue3, sfc, single-file-components, source]
 related:
   - "../concepts/single-file-components.md"
   - "../concepts/component-registration.md"
-  - "../learning/vuejs-fundamentals.md"
+  - "../learning/askvue-vue-roadmap.md"
 ---
 
 ## Single-File Components

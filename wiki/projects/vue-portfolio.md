@@ -7,7 +7,7 @@ tags: [vue, vue3, portfolio, frontend, project]
 status: planning
 priority: high
 related:
-  - "../learning/vuejs-fundamentals.md"
+  - "../learning/askvue-vue-roadmap.md"
   - "../sources/vue-templates.md"
   - "../concepts/vue-template-fundamentals.md"
   - "../career/frontend-developer.md"
@@ -95,6 +95,6 @@ _Akan diupdate selama proyek berjalan_
 
 ## Related
 
-- [[vuejs-fundamentals]] - Jalur belajar
+- [[askvue-vue-roadmap]] - Jalur belajar
 - [[vue-templates]] - Source materi
 - [[frontend-developer]] - Tujuan karir

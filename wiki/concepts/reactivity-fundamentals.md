@@ -2,7 +2,7 @@
 title: "Reactivity Fundamentals — Ref, Reactive, Computed, Watchers"
 type: concept
 created: 2026-10-09
-updated: 2026-10-09
+updated: 2026-10-29
 tags: [vue, reactivity, ref, reactive, computed, watchers, composition-api]
 sources:
   - https://vuejs.org/guide/essentials/reactivity-fundamentals.html
@@ -27,6 +27,15 @@ roadmap-topic: [computed-properties, watchers]
 ## Reactivity Fundamentals
 > **Urutan baca**: #9 computed-properties & #10 watchers dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A. Fundamentals.
 > Sebelumnya: #8 input-bindings → [[template-syntax]] · Berikutnya: #11 lifecycle-hooks → [[lifecycle-hooks]] · Peta: [[askvue-vue-roadmap]]
+
+**Kenapa tidak perlu `document.getElementById` lagi di Vue?**
+Dulu (gaya jQuery), kita menarik data lalu menulis ulang elemen DOM satu per satu
+— mudah lupa satu elemen, tampilan tidak sinkron. Di Vue cukup ubah si data;
+tampilan ikut sendiri. Nah, mesin yang membuat "ubah data → tampilan ikut" itu
+namanya **reaktivitas**. Halaman ini keempat pilarnya: `ref`, `reactive`,
+`computed`, `watch` — plus jawaban kenapa di `<script>` pakai `.value` tapi di
+template tidak.
+
 Reaktivitas membuat Vue tahu **kapan** state berubah dan **komponen mana** yang harus di-render ulang. Halaman ini referensi empat pilar Composition API: `ref()`, `reactive()`, `computed()`, `watch()`/`watchEffect()` — plus API lanjutan (`shallow*`, `toRef(s)`, `customRef`, `effectScope`) dan catatan SSR Nuxt (`useState`, hydration).
 ## A. Reactive State
 ### `ref()` — Cara Utama Mendeklarasikan State

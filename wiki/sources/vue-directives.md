@@ -7,7 +7,7 @@ tags: [vue, vue3, directives, source]
 related:
   - "../concepts/template-directives.md"
   - "../concepts/custom-directives.md"
-  - "../learning/vuejs-fundamentals.md"
+  - "../learning/askvue-vue-roadmap.md"
 ---
 
 ## Vue Directives

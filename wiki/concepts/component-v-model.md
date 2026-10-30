@@ -2,7 +2,7 @@
 title: "Component v-model"
 type: concept
 created: 2026-09-17
-updated: 2026-10-09
+updated: 2026-10-29
 tags: [vue, vue3, components, v-model, two-way-binding, modifiers]
 sources:
   - "../../raw/Component v-model.md"
@@ -19,7 +19,6 @@ related:
   - "../sources/component-v-model.md"
   - "../concepts/props.md"
   - "../concepts/component-events.md"
-  - "../learning/vuejs-fundamentals.md"
   - "../learning/askvue-vue-roadmap.md"
 ---
 
@@ -27,6 +26,14 @@ related:
 
 > **Urutan baca**: #8, #27 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A/B.
 > Sebelumnya: #7 event-handling → [[event-handling]] · Berikutnya: #9 computed-properties → [[reactivity-fundamentals]] · Peta: [[askvue-vue-roadmap]]
+
+**Kenapa `v-model` di komponen custom terasa seperti sulap?**
+Saat menulis `<InputCari v-model="kata">`, sebenarnya Vue mengubahnya jadi dua
+hal: prop `modelValue` yang dikirim turun, dan event `update:modelValue` yang
+dikirim balik — pola props+emit yang sudah dikenal, hanya distandarkan.
+Memahami "isi sulapnya" membuat teman-teman bisa membuat komponen form
+sendiri, bahkan dengan beberapa `v-model` sekaligus (mis. `v-model:nama` +
+`v-model:email`) tanpa menunggu library orang.
 
 `v-model` pada komponen memungkinkan **two-way binding** antara parent dan child. Sejak Vue 3.4, gunakan `defineModel()` macro untuk implementasi yang lebih simpel.
 

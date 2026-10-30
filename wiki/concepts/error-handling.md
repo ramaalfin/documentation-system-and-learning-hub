@@ -2,7 +2,7 @@
 title: "Error Handling di Vue"
 type: concept
 created: 2026-09-15
-updated: 2026-10-09
+updated: 2026-10-29
 tags: [vue, vue3, error-handling, warn, debugging, nuxt]
 sources:
   - ../../raw/Vue Error And Warn Handler.md
@@ -29,14 +29,22 @@ related:
   - "template-compilation.md"
   - "vue-template-fundamentals.md"
   - "slots.md"
-  - "../learning/vuejs-fundamentals.md"
   - "../learning/askvue-vue-roadmap.md"
 ---
 
 ## Error Handling di Vue
 
 > **Urutan baca**: #73 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian G. Performance & Quality (Tahap 4).
-> Sebelumnya: #72 debugging (belum ada halaman) · Berikutnya: #74 vitest (belum ada halaman) · Peta: [[askvue-vue-roadmap]]
+> Sebelumnya: #72 debugging → [[vue-debugging]] · Berikutnya: #74 vitest → [[vue-testing]] · Peta: [[askvue-vue-roadmap]]
+
+**Kenapa error di Vue perlu ditangani khusus?**
+Di aplikasi besar, error tidak bisa diandalkan muncul di console satu-satu
+— ada yang terjadi di async callback, ada yang di promise yang tidak di-await,
+ada yang di komponen dalam pohon dalam. Tanpa handler global, semuanya mengambang
+dan pengguna hanya melihat layar kosong. Vue menyediakan lapis demi lapis:
+`app.config.errorHandler` untuk seluruh aplikasi, `onErrorCaptured` per
+komponen, dan pola error boundary. Di AskVue semuanya dirangkai menjadi
+toast + log — lihat praktiknya di [[vue-debugging]].
 
 Vue menyediakan beberapa API untuk menangkap dan manage error di berbagai level: global (aplikasi), component, dan async operations. Prinsip desainnya berlapis: error ditangkap di komponen tempat ia terjadi → propagasi ke atas lewat `errorCaptured` hooks → terakhir sampai ke `app.config.errorHandler` global.
 

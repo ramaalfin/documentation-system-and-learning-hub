@@ -2,7 +2,7 @@
 title: "Provide / Inject"
 type: concept
 created: 2026-10-09
-updated: 2026-10-09
+updated: 2026-10-29
 tags: [vue, components, provide-inject, dependency-injection, app-provide, nuxt, plugins]
 sources:
   - https://vuejs.org/guide/components/provide-inject.html
@@ -33,6 +33,14 @@ roadmap-topic: provide--inject
 
 > **Urutan baca**: #17 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A. Fundamentals.
 > Sebelumnya: [[slots]] (#16) · Berikutnya: [[event-handling]] (#18) · Peta: [[askvue-vue-roadmap]]
+
+**Kenapa perlu provide/inject, bukan props biasa?**
+Bayangkan tema gelap harus sampai ke komponen di kedalaman level tujuh.
+Dengan props, Anda harus meneruskannya melewati enam komponen perantara yang
+sebenarnya tidak peduli dengan tema — tiap komponen menambah satu baris
+parameter yang tidak dipakai. Provide/inject memotong rantai itu: leluhur
+menyediakan (provide), cucu mana pun tinggal mengambil (inject), tanpa
+interupsi generasi di tengahnya.
 
 Provide/inject adalah mekanisme **dependency injection**: sebuah komponen menyediakan (**provide**) sebuah value dengan key tertentu, dan komponen mana pun di bawahnya — sekedal apa pun — boleh mengambil (**inject**) value itu tanpa melewati intermediate components. Ini solusi resmi untuk masalah **prop drilling**.
 

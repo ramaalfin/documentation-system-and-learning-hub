@@ -2,7 +2,7 @@
 title: "Component Events"
 type: concept
 created: 2026-09-17
-updated: 2026-10-09
+updated: 2026-10-29
 tags: [vue, vue3, components, events, emit, validation]
 sources:
   - "../../raw/Components Basics.md"
@@ -21,7 +21,6 @@ related:
   - "../sources/component-basics-listening-to-events.md"
   - "../sources/component-events.md"
   - "../concepts/props.md"
-  - "../learning/vuejs-fundamentals.md"
   - "../learning/askvue-vue-roadmap.md"
 ---
 
@@ -29,6 +28,14 @@ related:
 
 > **Urutan baca**: #6, #7 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A.
 > Sebelumnya: #5 binding-events → [[event-handling]] · Berikutnya: #8 input-bindings → [[template-syntax]] · Peta: [[askvue-vue-roadmap]]
+
+**Kenapa child tidak boleh mengubah data parent langsung?**
+Kalau 5 komponen bebas menimpa data satu sama lain, saat ada bug Anda harus
+menelusuri siapa yang mengubah apa — repot, dan persis masalah "tiap orang gaya
+sendiri" yang membuat framework diperlukan. Vue menerapkan disiplin **satu arah**:
+data turun lewat [[props]], "kabar" naik lewat emit. Child hanya *memberi tahu*
+("halo, tombol diklik, nih payload-nya"); keputusan tetap di tangan parent.
+Komponen jadi bisa dipindah ke proyek lain tanpa membawa kekacauan.
 
 Custom events adalah mekanisme komunikasi **child-to-parent** di Vue. Child component emit event, parent component listen dan merespons.
 

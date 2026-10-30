@@ -2,7 +2,7 @@
 title: "Event Handling"
 type: concept
 created: 2026-10-09
-updated: 2026-10-09
+updated: 2026-10-29
 tags: [vue, events, v-on, modifiers, keyboard, mouse, handlers, emits]
 sources:
   - https://vuejs.org/guide/essentials/event-handling.html
@@ -29,6 +29,14 @@ roadmap-topic: [binding-events, event-handling, inline--method-handlers]
 > `event-handling`, `inline--method-handlers`) · bagian A. Fundamentals —
 > [[askvue-vue-roadmap]] · Sebelumnya: #4 rendering-lists → [[template-directives]] ·
 > Berikutnya: #6 events → [[component-events]]
+
+**Kenapa event Vue tidak sama seperti `onclick` biasa?**
+Karena Vue menambahkan tata bahasa di atas DOM events: shorthand `@click`,
+handler method, modifiers seperti `.prevent` yang menggantikan
+`event.preventDefault()` manual. Tanpa memahami pola ini, membaca kode Vue
+akan terasa seperti membaca singkatan tanpa kunci. Halaman ini juga
+menjelaskan perubahan di Vue 3 (tak ada lagi `.native`) yang sering membuat
+kode Vue 2 error saat dimigrasikan.
 
 Vue mendengarkan DOM event lewat directive **`v-on`**, dengan shorthand `@`.
 Nilai dari `v-on` berupa salah satu dari dua hal:

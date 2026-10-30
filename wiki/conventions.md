@@ -46,6 +46,29 @@ Syarat minimum halaman concepts:
    sesuai roadmap.sh/vue (lihat bagian di bawah).
 9. Panjang wajar: **≥300 baris** — kalau kurang, materinya belum lengkap.
 
+## Gaya Narasi (sejak 2026-10-29)
+
+Halaman **learning** (dan jawaban query yang mengajari topik baru) ditulis
+mengikuti gaya narasi Programmer Zaman Now
+(`sources/tutorial-vuejs-dasar-pzn.md`, `entities/programmer-zaman-now.md`):
+
+1. **Pertanyaan motivasi dulu** — buka tiap topik dengan pertanyaan yang
+   mungkin ditanya pembaca ("Kenapa butuh framework?", "Kenapa istilahnya
+   komponen?") lalu jawab.
+2. **Konteks tim/produksi** — alasan teknis diturunkan ke skenario kerja nyata
+   (standarisasi 5 orang di satu tim, maintainability jangka panjang).
+3. **Analogi ke hal yang sudah dikenal** — komponen ≈ function reusable,
+   `{{ }}` terinspirasi Mustache.js.
+4. **Belajar sambil praktik** — perintah/proyek diberikan di awal, materi
+   menyusul di atas proyek hidup.
+5. **Trade-off eksplisit** — kelebihan + kekurangan disampaikan apa adanya.
+6. **Bahasa Indonesia kasual** — "teman-teman" boleh, istilah baru dijelaskan
+   sebelum dipakai, tanpa jargon mendadak.
+
+Catatan: halaman **concepts** TETAP mengikuti standar kedalaman teknis di
+atas (vuejs.org-style, ≥300 baris) — gaya narasi ini untuk penyampaian
+(motivasi, framing, analogi), bukan untuk mengurangi kedalaman teknis.
+
 ## Urutan Baca (roadmap.sh/vue)
 
 Topik diurutkan 1–82 mengikuti urutan visual `roadmap.sh/vue`. Nominasi urutan
@@ -61,7 +84,7 @@ ada di `wiki/learning/askvue-vue-roadmap.md` bagian "Urutan Baca (1–82)".
 - **Entities**: Full name (e.g., "Andrej Karpathy") or handle (e.g., "@karpathy")
 - **Concepts**: Descriptive names (e.g., "retrieval-augmented-generation")
 - **Tags**: Your preferred tag taxonomy
-- **Learning**: Skill/topic name (e.g., "vuejs-fundamentals")
+- **Learning**: Skill/topic name (e.g., "askvue-vue-roadmap")
 - **Career**: Goal/milestone name (e.g., "frontend-developer")
 - **Projects**: Project name (e.g., "personal-portfolio")
 - **Journal**: Date format (e.g., "2026-09-13")

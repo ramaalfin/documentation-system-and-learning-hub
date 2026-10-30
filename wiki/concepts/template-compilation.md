@@ -2,7 +2,7 @@
 title: "Vue Template Compilation"
 type: concept
 created: 2026-09-13
-updated: 2026-10-09
+updated: 2026-10-29
 tags: [vue, vue3, compiler, optimization, virtual-dom, ast, ssr, nuxt, vite]
 sources:
   - ../../raw/Vue Templates.md
@@ -31,6 +31,14 @@ related:
 
 > **Urutan baca**: #1 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A.
 > Sebelumnya: — (awal) · Berikutnya: #2 components → [[component-registration]] · Peta: [[askvue-vue-roadmap]]
+
+**Kenapa perlu tahu isi "dapur" template?**
+Saat teman-teman menulis `{{ judul }}`, Vue tidak membacanya tiap detik di
+browser — ia **mengompilasi** template jadi fungsi JavaScript yang dioptimasi
+di awal. Memahami proses ini menjelaskan banyak larangan aneh yang sering
+ditemui: kenapa nama properti harus unik, kenapa `v-if` + `v-for` di satu tag
+dilarang, dan kenapa Vue bisa secepat itu. Anggap ini buku resep: tidak wajib
+hafal, tapi tahu kenapa kuenya mengembang membuat Anda tidak asal menambah bahan.
 
 > **Pembagian kerja halaman**: Halaman ini adalah **overview praktis** — bagaimana kompilasi template di-trigger (build-time vs runtime), bagaimana Vite/Nuxt meng-wiring compiler-nya, kompilasi SSR, debug error compile, dan dampaknya ke performa. Untuk **internals mendalam** (AST node types 0–13, tokenizer, patch flag bitmask lengkap, block tree, generated helpers), baca [[vue-template-fundamentals]]. Kedua halaman saling melengkapi, tidak saling menggantikan.
 

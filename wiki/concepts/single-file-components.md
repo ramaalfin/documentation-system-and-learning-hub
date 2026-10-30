@@ -2,7 +2,7 @@
 title: "Single-File Components (SFC)"
 type: concept
 created: 2026-09-17
-updated: 2026-10-09
+updated: 2026-10-29
 tags: [vue, vue3, sfc, single-file-components, build, tooling, compiler, nuxt]
 sources:
   - "../../raw/Single-File Components.md"
@@ -24,7 +24,6 @@ related:
   - "../concepts/template-compilation.md"
   - "../concepts/fallthrough-attributes.md"
   - "../concepts/props.md"
-  - "../learning/vuejs-fundamentals.md"
   - "../learning/askvue-vue-roadmap.md"
 ---
 
@@ -32,6 +31,14 @@ related:
 
 > **Urutan baca**: #12 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A.
 > Sebelumnya: #11 lifecycle-hooks → [[lifecycle-hooks]] · Berikutnya: #13 attribute-inheritance → [[fallthrough-attributes]] · Peta: [[askvue-vue-roadmap]]
+
+**Kenapa komponen disimpan dalam satu file `.vue`, bukan HTML+JS+CSS terpisah?**
+Karena komponen = satu kesatuan yang tidak bisa dipisahkan: template, logika,
+dan tampilan saling bergantung. Kalau dipisah tiga file, mengubah satu komponen
+berarti membuka tiga file dan mengingat mana pasangan mana — persis masalah
+yang ingin dihindari saat tim beranggotakan banyak orang. File `.vue` menyerahkan
+pekerjaan menggabungkannya kepada komponpiler (Vite), sehingga manusia cukup
+fokus pada satu berkas per komponen.
 
 Single-File Components (SFC) adalah file format `.vue` yang memungkinkan kamu menggabungkan **template**, **logic**, dan **styling** dalam satu file. Ini adalah defining feature dari Vue.
 

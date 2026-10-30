@@ -6,7 +6,7 @@ updated: 2026-09-15
 tags: [vue, vue3, error-handling, warn, source]
 related:
   - "../concepts/error-handling.md"
-  - "../learning/vuejs-fundamentals.md"
+  - "../learning/askvue-vue-roadmap.md"
 ---
 
 ## Vue Error And Warn Handler

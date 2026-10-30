@@ -2,7 +2,7 @@
 title: "Custom Directives"
 type: concept
 created: 2026-09-15
-updated: 2026-10-09
+updated: 2026-10-29
 tags: [vue, vue3, custom-directives, lifecycle, hooks, ssr, nuxt, typescript]
 sources:
   - ../../raw/Vue Directives.md
@@ -23,7 +23,6 @@ related:
   - "fallthrough-attributes.md"
   - "single-file-components.md"
   - "event-handling.md"
-  - "../learning/vuejs-fundamentals.md"
   - "../learning/askvue-vue-roadmap.md"
 status: active
 priority: high
@@ -32,7 +31,15 @@ priority: high
 ## Custom Directives
 
 > **Urutan baca**: #40 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian B. Template & Directives.
-> Sebelumnya: #39 modifiers → [[template-directives]] · Berikutnya: #41 composition-api (belum ada halaman, Tahap 2) · Peta: [[askvue-vue-roadmap]]
+> Sebelumnya: #39 modifiers → [[template-directives]] · Berikutnya: #41 composition-api → [[composition-api]] (Tahap 2) · Peta: [[askvue-vue-roadmap]]
+
+**Kenapa butuh directive kustom, padahal v-* sudah banyak?**
+Karena terkadang perilaku yang diinginkan tidak punya built-in: gambar yang
+lazy-load saat mendekat viewport, tombol yang menyalin teks saat diklik,
+tooltip yang muncul di posisi khusus. Menulisnya sebagai directive (bukan
+composable) membuat perilaku itu bisa dipasang langsung di template seperti
+perilaku bawaan Vue — `<img v-lazy="url">` terbaca lebih jauh lebih jelas
+daripada memanggil fungsi composable di tiap komponen.
 
 Custom directives memungkinkan kamu membuat reusable DOM behaviors sendiri, menggunakan `v-` prefix yang bisa dipasang ke element seperti built-in directives.
 

@@ -2,7 +2,7 @@
 title: "Template Syntax"
 type: concept
 created: 2026-09-17
-updated: 2026-10-09
+updated: 2026-10-29
 tags: [vue, vue3, templates, syntax, interpolation, binding, directives, class-and-style, typescript, nuxt]
 sources:
   - ../../raw/Vue Templates.md
@@ -24,7 +24,6 @@ related:
   - "single-file-components.md"
   - "fallthrough-attributes.md"
   - "global-properties.md"
-  - "../learning/vuejs-fundamentals.md"
   - "../learning/askvue-vue-roadmap.md"
 ---
 
@@ -32,6 +31,14 @@ related:
 
 > **Urutan baca**: #1, #8 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A.
 > Sebelumnya: — (awal) · Berikutnya: #2 components → [[component-registration]] · Peta: [[askvue-vue-roadmap]]
+
+**Kenapa perlu template, tidak langsung tulis DOM seperti jQuery?**
+Bayangkan 5 orang di satu tim menulis update halaman dengan gaya masing-masing —
+ada yang `querySelector`, ada yang innerHTML — hasilnya sulit dirawat. Dengan
+template, teman-teman cukup mendeskripsikan *seperti apa* tampilannya bergantung
+data; Vue yang mengurus DOM-nya. Itulah standarisasi yang dibawa framework
+(lihat [[vue-progressive-framework]]). Template Vue tetap HTML valid —
+seperti HTML biasa, hanya saja ada `{{ }}` dan `v-*` sebagai jembatan data.
 
 Vue menggunakan HTML-based template syntax untuk declaratively bind rendered DOM ke component data. Semua template Vue adalah valid HTML yang bisa di-parse oleh browser.
 

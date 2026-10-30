@@ -2,7 +2,7 @@
 title: "Fallthrough Attributes (Attribute Inheritance)"
 type: concept
 created: 2026-09-17
-updated: 2026-10-09
+updated: 2026-10-29
 tags: [vue, vue3, components, attrs, fallthrough, attribute-inheritance, nuxt, typescript]
 sources:
   - "../../raw/Fallthrough Attributes.md"
@@ -22,7 +22,6 @@ related:
   - "../concepts/component-events.md"
   - "../concepts/slots.md"
   - "../concepts/component-registration.md"
-  - "../learning/vuejs-fundamentals.md"
   - "../learning/askvue-vue-roadmap.md"
 ---
 
@@ -30,6 +29,14 @@ related:
 
 > **Urutan baca**: #13 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A.
 > Sebelumnya: #12 → [[single-file-components]] · Berikutnya: #14 component-registration → [[component-registration]] · Peta: [[askvue-vue-roadmap]]
+
+**Kenapa `class` yang saya tulis di komponen tidak muncul?**
+Pertanyaan klasik pemula. Saat menulis `<ChatBubble class="biru">`, Vue
+mewariskan attribute itu ke elemen akar komponen secara otomatis — ini
+menyenangkan untuk kasus sederhana. Tapi kalau komponen punya banyak elemen
+akar, Vue bingung menaruhnya di mana, dan teman-teman harus mengarahkannya
+sendiri lewat `v-bind="$attrs"`. Halaman ini memperjelas aturan waris-mewaris
+ini agar tidak lagi menebak-nebak.
 
 Fallthrough attributes adalah attributes atau `v-on` listeners yang di-pass ke komponen tapi **tidak dideclare** sebagai props atau emits. Vue otomatis meneruskannya ke root element.
 

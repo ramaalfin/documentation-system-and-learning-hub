@@ -7,7 +7,7 @@ tags: [vue, vue3, components, props, basics, source]
 related:
   - "../concepts/props.md"
   - "../sources/props-vuejs.md"
-  - "../learning/vuejs-fundamentals.md"
+  - "../learning/askvue-vue-roadmap.md"
 ---
 
 ## Component Basics — Passing Props

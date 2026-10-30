@@ -2,7 +2,7 @@
 title: "Directives"
 type: concept
 created: 2026-09-13
-updated: 2026-10-09
+updated: 2026-10-29
 tags: [vue, vue3, directives, v-if, v-for, v-on, v-model, v-show, v-bind, v-text, v-html, v-slot, v-pre, v-cloak, v-once, v-memo, event-modifiers, key-modifiers, modifiers]
 sources:
   - "../../raw/Vue Templates.md"
@@ -26,7 +26,6 @@ related:
   - "event-handling.md"
   - "component-v-model.md"
   - "slots.md"
-  - "../learning/vuejs-fundamentals.md"
   - "../learning/askvue-vue-roadmap.md"
 status: active
 priority: high
@@ -38,6 +37,13 @@ roadmap-topic: [directives, v-bind, v-on, v-if, v-else, v-else-if, v-for, v-show
 
 > **Urutan baca**: #21–#40 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian B. Template & Directives.
 > Sebelumnya: #20 async-components → [[async-components]] · Berikutnya: #41 composition-api (Tahap 2) · Peta: [[askvue-vue-roadmap]]
+
+**Kenapa istilahnya "directive", bukan atribut biasa?**
+Atribut HTML biasa bersifat statis; Vue butuh cara untuk menyatakan *perilaku*
+yang mengikuti data: tampilkan kalau benar, ulangi kalau daftar panjang, pasang
+listener saat diklik. Semua yang diawali `v-` itu = instruksi untuk Vue, bukan
+untuk browser. Anggap seperti verb dalam kalimat template — `v-if` = "sembunyikan",
+`v-for` = "ulangi" — sekali paham polanya, membaca template orang lain jadi mudah.
 
 Directives adalah special attributes dengan prefix `v-` yang menghubungkan DOM behavior ke reactive data. Setiap directive bereaksi saat expression value berubah.
 

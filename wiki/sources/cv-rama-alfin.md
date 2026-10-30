@@ -7,7 +7,7 @@ tags: [cv, personal, frontend-engineer, resume]
 related:
   - "../entities/rama-alfin.md"
   - "../career/frontend-developer.md"
-  - "../learning/vuejs-fundamentals.md"
+  - "../learning/askvue-vue-roadmap.md"
 ---
 
 ## CV — Rama Alfin Baehaqi

@@ -2,7 +2,7 @@
 title: "Slots"
 type: concept
 created: 2026-10-09
-updated: 2026-10-09
+updated: 2026-10-29
 tags: [vue, components, slots, scoped-slots, v-slot, transclusion, nuxt]
 sources:
   - https://vuejs.org/guide/components/slots.html
@@ -32,6 +32,14 @@ roadmap-topic: slots
 
 > **Urutan baca**: #16 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A. Fundamentals.
 > Sebelumnya: [[props]] (#15) · Berikutnya: [[provide-inject]] (#17) · Peta: [[askvue-vue-roadmap]]
+
+**Kenapa butuh slots, bukan props teks saja?**
+Coba bayangkan tombol `<button>` bawaan HTML: isinya boleh teks, ikon, spinner,
+atau semua digabung — siapa pun bisa menaruh apa pun di dalamnya. Komponen custom
+dengan props teks saja tidak akan seekstensibel itu. Slots menyediakan "lubang
+konten" begitu: parent menaruh template apa pun di antara tag komponen, child
+meletakkan `<slot />` di posisi yang diinginkan. Analoginya: props mengirim
+*data*, slots mengirim *tulisan template*.
 
 Slots adalah mekanisme **content projection**: parent mengirim *fragment template* ke child, lalu child merender fragment itu di posisi yang sudah ditentukan melalui elemen `<slot>`. Kalau [[props]] mengirim **data** ke child, slots mengirim **template content** — parent menentukan *isi*, child menentukan *di mana*.
 

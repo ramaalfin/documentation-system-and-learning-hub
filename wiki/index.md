@@ -2,7 +2,7 @@
 title: Wiki Index
 type: index
 created: 2026-09-13
-updated: 2026-10-10 (Ingest "Front-End Development is dead": source, entity, 2 concepts)
+updated: 2026-10-28 (Ingest AI Is Replacing Frontend Jobs: 1 source, 1 entity, 3 concepts)
 tags: [index, navigation]
 ---
 
@@ -32,11 +32,19 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 - [[bht-speaker-notes]] - Bahan ingest PMT/BHT PMS AI: 16 modul, migrasi Nuxt 4, 281 commit (2026-10-08)
 - [[portfolio-cv-notes]] - Bahan ingest Varnion Bali Company Profile: halaman /product, ±3.100 baris (2026-10-08)
 - [[front-end-development-is-dead]] - Video: front-end "mati" → peran jadi AI orchestrator + agent-first UI (2026-10-10)
+- [[i-aced-technical-interviews-system-design-basics]] - Crash course system design: single server → scalable (LB, cache, DB, partitioning) (2026-10-12)
+- [[vue-js-explained-in-100-seconds]] - Video Fireship: inti Vue — komponen reaktif, template deklaratif, progressive framework (2026-10-14)
+- [[ai-is-replacing-frontend-jobs]] - Video theSeniorDev: 3 langkah bertahan (otomasi diri, full stack, domain) (2026-10-28)
+- [[tutorial-vuejs-dasar-pzn]] - Video PZN: kelas Vue.js dasar dari nol — motivasi framework, setup Vite, template → slots, gaya narasi "teman-teman" (2026-10-29)
 
 ## Entities
 
 - [[rama-alfin]] - Rama Alfin Baehaqi — Frontend Engineer (React, Next.js, TypeScript)
 - [[dominik-gronkiewicz]] - Content creator front-end/AI; penulis argumen "front-end is dead"
+- [[kikis-bytes]] - Kanal YouTube system design & interview prep
+- [[fireship]] - Brand konten developer: YouTube "100 Seconds", Bytes, kursus
+- [[theseniordev]] - Kanal YouTube + mentorship: transisi front-end → full stack di era AI (2026-10-28)
+- [[programmer-zaman-now]] - Kanal/kursus programming Indonesia (Eko Kurniawan); sumber gaya narasi wiki (2026-10-29)
 
 ## Concepts
 
@@ -81,6 +89,45 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 
 - [[agent-first-ui]] - Agent-first UI: desain interface untuk audiens manusia + AI agent (2026-10-10)
 - [[developer-as-ai-orchestrator]] - Developer sebagai AI orchestrator: spek → agent → review, outcome billing (2026-10-10)
+- [[frontend-to-fullstack-transition]] - Transisi FE → full stack: otomasi lapisan verifikasi, end-to-end ownership, replika backend, timeline 3–6 bulan (2026-10-28)
+- [[ai-era-engineering-roles]] - Peta peran design / product / forward deployed / systems engineer + skill & metriknya (2026-10-28)
+- [[domain-knowledge-over-tech-stack]] - Positioning berbasis sektor: nilai = stack × domain × bukti (2026-10-28)
+
+### 8. API, Data & Forms
+
+- [[composition-api]] - Composition API: setup(), this-loss, blok-fitur state→methods, composables, effectScope, async setup, TS, auto-import Nuxt (2026-10-09)
+- [[options-api-vs-composition]] - Options API lengkap vs Composition: merge strategy, migrasi incremental, kapan Options API tetap tepat; gap #42, praktik Tahap 5 (2026-10-09)
+- [[data-fetching-patterns]] - API styles (REST/GraphQL/RPC), native fetch + streaming SSE, useFetch/useAsyncData/$fetch Nuxt, waterfall/paralel/pagination (2026-10-09)
+- [[axios-interceptors]] - Axios: instance, request/response interceptor, alur refresh-token single-flight, ReqRes, vs $fetch (2026-10-09)
+- [[graphql-with-vue]] - GraphQL di Vue: Apollo Client cache, vue-apollo v4 useQuery/useMutation/useSubscription, SSR, Rick and Morty (2026-10-09)
+- [[vue-query]] - TanStack Vue Query: queryKey/useQuery/useMutation, staleTime/gcTime, invalidasi & optimistic update, vs useAsyncData (2026-10-09)
+- [[forms-validation]] - Forms Vue: v-model & modifier, state machine submit, Zod, VeeValidate, alternatif Vuelidate/FormKit, server route Nuxt (2026-10-09)
+
+### 9. System Design
+
+- [[system-design-fundamentals]] - Distributed systems, availability nines, CAP theorem, load balancing (2026-10-12)
+- [[caching-and-partitioning]] - Strategi write cache, eviction, data partitioning, consistent hashing (2026-10-12)
+- [[sql-vs-nosql]] - SQL vs NoSQL, ACID, indexing & trade-off read/write (2026-10-12)
+
+### 10. Framework & Ecosystem
+
+- [[vue-progressive-framework]] - Progressive framework: 6 cara pakai Vue, scaling-up tooling, routing/state/plugins, ekosistem resmi (2026-10-14)
+
+### 11. State, Routing & SSR
+
+- [[pinia-state-management]] - State management (props drilling → provide/inject → Pinia/Vuex), defineStore options/setup, getters/actions, storeToRefs, persist, SSR per-request (2026-10-15)
+- [[nuxt-routing-middleware]] - Vue Router core (guards, lazy routes, history modes) + routing Nuxt (file-based, definePageMeta, layouts, middleware auth, navigateTo) (2026-10-15)
+- [[nuxt-ssr-plugins]] - SSR/hydration, SSG & routeRules hybrid rendering, nuxt.config/runtimeConfig, overview Nuxt, plugin (provide, suffix .client/.server) (2026-10-15)
+
+### 12. Performance & Quality
+
+- [[tailwind-css]] - Utility-first styling, Tailwind v4 di Nuxt (vite plugin), pola kelas komponen Vue, alternatif UI framework (#67–69 baca) (2026-10-16)
+- [[vue-transitions]] - Transition (6 class + hooks JS + appear/mode), TransitionGroup & FLIP list animasi (2026-10-16)
+- [[teleport-dynamic-components]] - Teleport modal portal, <component :is>, KeepAlive, async component + Suspense (2026-10-16)
+- [[vue-performance]] - v-memo/v-once, reaktivitas dangkal, virtual list, bundle analysis & Core Web Vitals (2026-10-16)
+- [[vue-debugging]] - Vue DevTools (timeline/profiler), app.config.errorHandler/warnHandler, hydration & logging (2026-10-16)
+- [[vue-testing]] - Piramida test, Vitest, Vue Testing Library, mocking auto-import Nuxt, Playwright E2E (2026-10-16)
+- [[vueuse]] - Pustaka composable utilitas: useDebounceFn, useEventListener, useIntersectionObserver, useStorage, @vueuse/nuxt (2026-10-16)
 
 ## Analyses
 
@@ -88,8 +135,10 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 
 ## Learning
 
-- [[vuejs-fundamentals]] - Jalur belajar Vue.js dari dasar hingga mahir
-- [[askvue-vue-roadmap]] - Matriks 82 topik roadmap.sh Vue → proyek AskVue (Nuxt 4) (2026-10-09)
+- [[askvue-vue-roadmap]] - Jalur belajar Vue/Nuxt utama: matriks 82 topik roadmap.sh → proyek AskVue (Nuxt 4), gaya PZN — pertanyaan "kenapa" → praktik (2026-10-29)
+- [[tutorial-vuejs-dasar-pzn]] - Sumber utama jalur belajar: kelas Vue.js dasar PZN — tontonan pendamping urut dari nol sampai slots (2026-10-29)
+- [[system-design-interview-prep]] - Jalur belajar system design untuk technical interview (2026-10-12)
+- [[vue-em-interview-kisi-kisi]] - Kisi-kisi 23 pertanyaan EM untuk 101 Vue engineer + jawaban & red flag (2026-10-12)
 
 ## Career
 
@@ -98,6 +147,7 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 
 ## Projects
 
+- [[3d-urban-climate-vulnerability-index]] - UrbVuln 3D: dokumen bisnis hackathon — Indeks Kerentanan Iklim Perkotaan 3D (PostGIS + GeoServer + Kepler.gl), rencana 10 hari (Active)
 - [[askvue]] - AskVue: platform belajar AI (Nuxt 4) — kendaraan praktik jalur Vue, di Documents/work/my_project/askvue (Active)
 - [[nms-akses-internet]] - Monitoring jaringan internet nasional: 10 siklus bisnis, 30 modul frontend (Active)
 - [[pmt-bht-pms-ai]] - Manajemen pembangunan site BAKTI: 16 modul, migrasi Nuxt 3 → 4 (Active)

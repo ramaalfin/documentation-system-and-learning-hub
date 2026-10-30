@@ -2,7 +2,7 @@
 title: "Props"
 type: concept
 created: 2026-09-17
-updated: 2026-10-09
+updated: 2026-10-29
 tags: [vue, vue3, props, components, validation, data-flow]
 sources:
   - "../../raw/Components Basics.md"
@@ -20,7 +20,6 @@ related:
   - "../sources/component-basics-passing-props.md"
   - "../sources/props-vuejs.md"
   - "../concepts/component-registration.md"
-  - "../learning/vuejs-fundamentals.md"
   - "../learning/askvue-vue-roadmap.md"
 ---
 
@@ -28,6 +27,14 @@ related:
 
 > **Urutan baca**: #15 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A.
 > Sebelumnya: #14 → [[component-registration]] · Berikutnya: #16 slots → [[slots]] · Peta: [[askvue-vue-roadmap]]
+
+**Kenapa komponen butuh props, bukan salin-tempel kode?**
+Komponen dibuat supaya bisa dipakai berulang — seperti function: satu badan kode,
+dipanggil dengan input berbeda-beda. Props itulah "parameter"-nya. Kalau tiap
+pemakaian harus menyalin kode, tim kembali ke masalah awal: gaya beda-beda dan
+sulit dirawat. Satu hal yang wajib diingat: props itu **satu arah** (parent →
+child) — child tidak boleh mengubahnya; kalau butuh balasan, pakai
+[[component-events]] (emit).
 
 Props adalah custom attributes yang dideclare pada komponen untuk menerima data dari parent. Ini adalah cara utama untuk membuat komponen menjadi reusable dan dinamis.
 

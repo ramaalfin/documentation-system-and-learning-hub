@@ -2,7 +2,7 @@
 title: "Vue Template Fundamentals"
 type: concept
 created: 2026-09-13
-updated: 2026-10-09
+updated: 2026-10-29
 tags: [vue, vue3, templates, fundamentals, reactivity, compiler, ast, virtual-dom]
 sources:
   - ../../raw/Vue Templates.md
@@ -22,14 +22,21 @@ related:
   - "template-compilation.md"
   - "single-file-components.md"
   - "slots.md"
-  - "../learning/vuejs-fundamentals.md"
-  - "../projects/vue-portfolio.md"
   - "../learning/askvue-vue-roadmap.md"
+  - "../projects/vue-portfolio.md"
 ---
 ## Vue Template Fundamentals
 
 > **Urutan baca**: #1, #5 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A. Fundamentals.
 > Sebelumnya: — (awal) · Berikutnya: #2 components → [[component-registration]] · Peta: [[askvue-vue-roadmap]]
+
+**Kenapa ada dua halaman tentang template (ini dan [[template-syntax]])?**
+Karena ada dua sudut yang sama pentingnya: halaman ini menyoroti *aliran data*
+— bagaimana sebuah nilai dari script bisa muncul di layar dan ikut berubah
+sendiri (interpolasi, attribute binding, reaktivitas ringkas), sedangkan
+[[template-syntax]] merinci *tata bahasanya* — expression apa yang boleh
+ditulis, sintaks mana yang valid. Baca halaman ini dulu sebagai pengantar
+visual, lalu [[template-syntax]] untuk detail aturan.
 
 Template adalah HTML-based syntax yang dideklarasikan secara declarative untuk mengikat rendered DOM ke component data.
 

@@ -1,13 +1,20 @@
 ---
-title: "Component Events"
+title: Component Events
 type: source
 created: 2026-09-17
 updated: 2026-09-17
-tags: [vue, vue3, components, events, emit, validation, source]
+tags:
+  - vue
+  - vue3
+  - components
+  - events
+  - emit
+  - validation
+  - source
 related:
-  - "../concepts/component-events.md"
-  - "../sources/component-basics-listening-to-events.md"
-  - "../learning/vuejs-fundamentals.md"
+  - ../concepts/component-events.md
+  - ../sources/component-basics-listening-to-events.md
+  - ../learning/askvue-vue-roadmap.md
 ---
 
 ## Component Events

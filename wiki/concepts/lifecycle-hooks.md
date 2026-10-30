@@ -2,7 +2,7 @@
 title: "Lifecycle Hooks"
 type: concept
 created: 2026-10-09
-updated: 2026-10-09
+updated: 2026-10-29
 tags: [vue, lifecycle, hooks, composition-api, options-api, ssr, nuxt, hydration]
 sources:
   - https://vuejs.org/guide/essentials/lifecycle.html
@@ -28,6 +28,15 @@ roadmap-topic: lifecycle-hooks
 ## Lifecycle Hooks
 
 > **Urutan baca**: posisi **#11** dari 82 · bagian **A. Fundamentals** — [[askvue-vue-roadmap]] · Sebelumnya: [[reactivity-fundamentals]] (#9–#10) · Berikutnya: [[single-file-components]] (#12)
+
+**Kenapa komponen butuh "umur"?**
+Komponen Vue lahir, tumbuh, dan mati — dan momen-momen itu menentukan kapan
+kode Anda boleh jalan. Fetch data terlalu cepat (sebelum komponen muncul di
+DOM) = sia-sia; lupa membersihkan interval saat komponen mati = memory leak
+yang menumpuk diam-diam di aplikasi besar. Lifecycle hooks adalah daftar momen
+resmi itu: `onMounted` saat sudah siap di DOM, `onUnmounted` saat waktunya
+pergi. Di Nuxt, hooks ini juga yang menentukan kode jalan di server atau
+browser.
 
 Setiap instance komponen Vue melewati serangkaian langkah inisialisasi: menyiapkan
 observasi data, mengompilasi template, mem-mount instance ke DOM, lalu memperbarui

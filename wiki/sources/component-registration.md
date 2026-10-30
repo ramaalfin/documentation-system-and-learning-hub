@@ -6,7 +6,7 @@ updated: 2026-09-17
 tags: [vue, vue3, components, registration, source]
 related:
   - "../concepts/component-registration.md"
-  - "../learning/vuejs-fundamentals.md"
+  - "../learning/askvue-vue-roadmap.md"
 ---
 
 ## Component Registration

@@ -2,7 +2,7 @@
 title: "Async Components"
 type: concept
 created: 2026-10-09
-updated: 2026-10-09
+updated: 2026-10-29
 tags: [vue, components, async, defineAsyncComponent, suspense, code-splitting, hydration, nuxt]
 sources:
   - https://vuejs.org/guide/components/async.html
@@ -35,6 +35,15 @@ roadmap-topic: async-components
 
 > **Urutan baca**: #20 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A. Fundamentals.
 > Sebelumnya: [[global-properties]] (#19) · Berikutnya: [[template-directives]] (#21) · Peta: [[askvue-vue-roadmap]]
+
+**Kenapa komponen perlu bisa "dimuat terlambat"?**
+Semua kode yang di-import ikut terbundel — termasuk modal yang jarang dibuka
+atau editor yang hanya dipakai satu halaman. Akibatnya pengguna mengunduh kode
+yang bahkan tidak pernah dipakai hari itu. `defineAsyncComponent` memecahnya:
+komponen dijadikan potongan terpisah dan baru diambil saat benar-benar
+dibutuhkan. Di Nuxt halaman sudah otomatis dipotong — fitur ini untuk komponen
+berat di dalam halaman, sering dipasangkan dengan `<Suspense>` sebagai
+penunggunya.
 
 Async components memungkinkan **kode komponen di-download dari server saat benar-benar dibutuhkan** (code splitting), sambil menampilkan state loading/error yang terkontrol. Di sisi lain, `<Suspense>` mengorkestrasi **async dependencies** (async `setup()` + async components) di satu subtree dan menampilkan satu fallback tunggal. Di Nuxt, konsep "lazy" meluas ke data fetching (`useLazyFetch`) dan preload route/component.
 
