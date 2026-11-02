@@ -123,11 +123,11 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 
 - [[tailwind-css]] - Utility-first styling, Tailwind v4 di Nuxt (vite plugin), pola kelas komponen Vue, alternatif UI framework (#67–69 baca) (2026-10-16)
 - [[vue-transitions]] - Transition (6 class + hooks JS + appear/mode), TransitionGroup & FLIP list animasi (2026-10-16)
-- [[teleport-dynamic-components]] - Teleport modal portal, <component :is>, KeepAlive, async component + Suspense (2026-10-16)
 - [[vue-performance]] - v-memo/v-once, reaktivitas dangkal, virtual list, bundle analysis & Core Web Vitals (2026-10-16)
 - [[vue-debugging]] - Vue DevTools (timeline/profiler), app.config.errorHandler/warnHandler, hydration & logging (2026-10-16)
 - [[vue-testing]] - Piramida test, Vitest, Vue Testing Library, mocking auto-import Nuxt, Playwright E2E (2026-10-16)
 - [[vueuse]] - Pustaka composable utilitas: useDebounceFn, useEventListener, useIntersectionObserver, useStorage, @vueuse/nuxt (2026-10-16)
+- [[teleport-dynamic-components]] Teleport modal portal, KeepAlive, async component + Suspense
 
 ## Analyses
 
