@@ -45,7 +45,7 @@ roadmap-topic: [forms, forms-handling, vee-validate, vuelidate, formkit]
 
 ## Forms & Validasi
 
-> **Urutan baca**: #49–#53 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian D. Forms (Tahap 2).
+> **Urutan baca**: #49–#53 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 9. Forms Handling (#49–50) & 13c. Forms (library) (#51–53) (Tahap 2).
 > Sebelumnya: #48 tanstack-query → [[vue-query]] · Berikutnya: #54 state-management → [[pinia-state-management]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa form adalah bagian tersulit di aplikasi web?**
@@ -1330,4 +1330,4 @@ Di-fetch sebelum menulis halaman ini:
 - [[custom-directives]] — pola directive untuk perilaku input reusable (mis. fokus/mask)
 - [[error-handling]] — error async di handler submit yang lolos try/catch
 - [[askvue-vue-roadmap]] — posisi #49–#53 (implement #49–#51, baca #52–#53) dari 82 topik
-- [[askvue-vue-roadmap]] — jalur belajar dasar Vue yang mendahului bagian Forms
+- [[askvue-vue-roadmap]] — jalur belajar dasar Vue yang mendahului seksi Forms Handling

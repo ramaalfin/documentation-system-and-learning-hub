@@ -2,7 +2,7 @@
 title: Conventions
 type: conventions
 created: 2026-09-13
-updated: 2026-09-13
+updated: 2026-11-12
 tags: [conventions, preferences]
 ---
 
@@ -69,14 +69,42 @@ Catatan: halaman **concepts** TETAP mengikuti standar kedalaman teknis di
 atas (vuejs.org-style, ≥300 baris) — gaya narasi ini untuk penyampaian
 (motivasi, framing, analogi), bukan untuk mengurangi kedalaman teknis.
 
-## Urutan Baca (roadmap.sh/vue)
+## Peta & Urutan Baca (roadmap.sh/vue)
 
-Topik diurutkan 1–82 mengikuti urutan visual `roadmap.sh/vue`. Nominasi urutan
-ada di `wiki/learning/askvue-vue-roadmap.md` bagian "Urutan Baca (1–82)".
+Ada dua halaman terpisah di `wiki/learning/`:
 
-- Frontmatter halaman concepts memakai `roadmap-order:` dan `roadmap-topic:`
-- Badan halaman dibuka/bertanda blok kutip: posisi ke-N dari 82, tautan ke
-  `[[askvue-vue-roadmap]]`, topik sebelumnya & sesudahnya
+- **`askvue-vue-roadmap.md`** — peta topik. Strukturnya **mengikuti hierarki
+  visual roadmap.sh/vue** (kategori → sub-kelompok → topik daun), bukan daftar
+  datar. Ini sumber kebenaran untuk *"topik apa saja, aksinya apa, materinya
+  di mana"*. Nomor `#1–82` = ID topik yang stabil.
+- **`askvue-progress.md`** — sisi waktu: aturan dual-loop (Teori ↔ Praktik),
+  rencana 6 tahap, dan Progress Log. Ini sumber kebenaran untuk *"kapan
+  dikerjakan dan sudah sampai mana"*.
+
+Topik diurutkan 1–82 mengikuti urutan konten `roadmap.sh/vue` (pengambilan
+2026-10-09 dari repo `kamranahmedse/developer-roadmap`). Referensi seksi di
+halaman lain memakai nomor seksi peta (mis. "seksi 13g. API Calls") —
+**jangan** memakai penomoran lama A–H yang sudah dihapus.
+
+Frontmatter halaman concepts memakai `roadmap-order:` dan `roadmap-topic:`
+Badan halaman dibuka/bertanda blok kutip: posisi ke-N dari 82, seksi di peta,
+tautan ke `[[askvue-vue-roadmap]]`, topik sebelumnya & sesudahnya.
+
+### Anchor heading & nama file kembar (sejak 2026-11-12)
+
+- Kolom Wiki di peta memakai anchor: `[[halaman#Judul Bagian]]` — supaya klik
+  topik mendarat tepat di sectionnya walau satu halaman menampung banyak topik.
+- Saat menulis anchor, **buang semua `#` dari teks heading** (termasuk yang
+  diawal, mis. heading `#52 Vuelidate…` ditulis `#52 Vuelidate…` → anchor
+  `halaman#52 Vuelidate…`). Parser subpath Obsidian gagal kalau `#` ada di
+  posisi lain — teruji empiris: `#58` gagal, `58` justru cocok. Backtick juga
+  tidak perlu ditulis (Obsidian menormalisasi); kurung, kolon, dan em-dash aman.
+- **Lima nama file kembar** pasangan sources/concepts — `component-v-model`,
+  `component-events`, `component-registration`, `fallthrough-attributes`,
+  `single-file-components` — wajib ditulis dengan path eksplisit
+  `[[wiki/concepts/…]]` di luar folder `concepts/`. Link polos dari
+  `index.md`/`learning/`/`career/`/`projects/` deterministik resolved ke
+  `sources/` (file summary, bukan halaman konsep).
 
 
 ## Naming

@@ -274,7 +274,7 @@ AskVue: `useChatStream` (Tahap 2) — bungkus fetch ReadableStream + state
 **Red flag:** composable = "copy-paste logic ke folder composables/" tanpa
 kontrak return value.
 
-→ Tahap 2 [[askvue-vue-roadmap]]
+→ [[askvue-progress]] (Tahap 2)
 
 ---
 
@@ -565,12 +565,12 @@ Cara mengerjakan yang dinilai senior:
 - [ ] Bisa jawab Q1–Q10 tanpa buka wiki (core)
 - [ ] Siap 3 war story AskVue: SSR directive, DOMPurify onMounted, SFC `</script>`
 - [ ] Siap 1 pertanyaan balik ke EM (stack, Pinia?, testing budget?, Vue 2/3?)
-- [ ] Review [[askvue-vue-roadmap]] bagian "Cara Kerja: Teori ↔ Praktik"
+- [ ] Review [[askvue-progress]] bagian "Cara Kerja: Teori ↔ Praktik"
 - [ ] Kalau ditanya progress: Tahap 1 selesai (14 test lulus), Tahap 2–3 ongoing
 
 ## Related
 
-- [[askvue-vue-roadmap]] — matriks 82 topik sebagai sumber kisi-kisi
+- [[askvue-vue-roadmap]] — peta 82 topik sebagai sumber kisi-kisi
 - [[askvue]] — bahan cerita nyata (lessons learned)
 - [[askvue-vue-roadmap]] — jalur belajar
 - [[frontend-developer]] — target karir senior FE

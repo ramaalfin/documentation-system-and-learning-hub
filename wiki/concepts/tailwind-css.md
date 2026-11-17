@@ -32,7 +32,7 @@ roadmap-topic: [tailwind-css]
 
 # Tailwind CSS di Vue & Nuxt
 
-> **Urutan baca**: #63 tailwind-css dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian G. Performance & Quality (Tahap 4).
+> **Urutan baca**: #63 tailwind-css dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 13e. Styling (Tahap 4).
 > Sebelumnya: #58–#62 → [[nuxt-ssr-plugins]] · Berikutnya: #64–65 transition → [[vue-transitions]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa memilih utility CSS, bukan framework komponen seperti Vuetify?**
@@ -41,7 +41,7 @@ disesuaikan tanpa melawan sistemnya. Utility-first seperti Tailwind
 memberi bata kosong: lebih banyak menulis kelas, tapi hasilnya persis seperti
 yang didesain. Di AskVue keputusannya Tailwind; Vuetify/Quasar/Element cukup
 dipelajari tingkat "tahu kapan dipakai" — trade-off ini didiskusikan di
-matriks [[askvue-vue-roadmap]].
+peta [[askvue-vue-roadmap]] (seksi 13e. Styling).
 
 Tailwind CSS adalah framework CSS **utility-first**: alih-alih menulis class komponen sendiri (`.btn`, `.card`) di file `.css`, kamu merakit tampilan langsung di template dengan **utility class atomik** seperti `flex items-center gap-2 rounded-xl border border-slate-200`. Docs resminya mendefinisikan cara kerja inti begini: Tailwind **memindai semua file HTML/JS/template** kamu untuk menemukan nama class, lalu **membuat CSS yang sesuai dan menulisnya ke file statis** — hasilnya *fast, flexible, and reliable — with zero-runtime*. Tidak ada JS yang jalan di browser untuk styling; semua sudah jadi CSS murni di build output. Di AskVue (Nuxt 4 + Tailwind v4), integrasi dilakukan lewat **Vite plugin `@tailwindcss/vite`**, bukan module Nuxt — alasan dan detailnya di bagian B.
 
@@ -938,7 +938,7 @@ Vuetify/Quasar/Element tetap **layak dibaca** (#67–69) sebagai referensi: kapa
 - **Dark mode**: render class tema di `<html>` dari state server (cookie/`useState`) untuk cegah flash; toggle client hanya untuk perubahan eksplisit user.
 - **Prerender/SSG** (`routeRules: { '/artikel/**': { prerender: true } }` di AskVue): CSS final sudah komplit — halaman statis tidak membutuhkan Tailwind di runtime sama sekali.
 - **CSP**: Tailwind v4 murni CSS (tanpa inline JS eval) — ramah Content-Security-Policy; nonce diperlukan hanya untuk script Nuxt itu sendiri.
-- Keterkaitan performa menyeluruh: CSS kecil + zero-runtime + HMR cepat = kontribusi nyata ke metrik Tahap 4 (bagian G roadmap) — lihat [[vue-performance]], dan untuk pola render/async terkait [[nuxt-ssr-plugins]], [[teleport-dynamic-components]].
+- Keterkaitan performa menyeluruh: CSS kecil + zero-runtime + HMR cepat = kontribusi nyata ke metrik Tahap 4 (peta seksi 13e & 6) — lihat [[vue-performance]], dan untuk pola render/async terkait [[nuxt-ssr-plugins]], [[teleport-dynamic-components]].
 
 ## Sumber
 
@@ -967,4 +967,4 @@ Catatan URL: docs Tailwind v4 memakai `/docs/installation/using-vite` (bukan `/w
 - [[error-handling]] — state error UI (`bg-red-50`, `aria-invalid`)
 - [[pinia-state-management]] — state tema dark mode & preferensi UI
 - [[nuxt-ssr-plugins]] — konteks SSR/routeRules AskVue
-- [[askvue-vue-roadmap]] — peta posisi #63 di bagian G
+- [[askvue-vue-roadmap]] — peta posisi #63, seksi 13e. Styling

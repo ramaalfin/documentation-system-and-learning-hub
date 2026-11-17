@@ -29,7 +29,7 @@ related:
 
 ## Single-File Components (SFC)
 
-> **Urutan baca**: #12 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A.
+> **Urutan baca**: #12 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 2. Components.
 > Sebelumnya: #11 lifecycle-hooks → [[lifecycle-hooks]] · Berikutnya: #13 attribute-inheritance → [[fallthrough-attributes]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa komponen disimpan dalam satu file `.vue`, bukan HTML+JS+CSS terpisah?**

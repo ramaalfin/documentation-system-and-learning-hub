@@ -26,7 +26,7 @@ related:
 
 ## Component Events
 
-> **Urutan baca**: #6, #7 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A.
+> **Urutan baca**: #6, #7 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 2. Components (#6) & 10. Event Handling (#7).
 > Sebelumnya: #5 binding-events → [[event-handling]] · Berikutnya: #8 input-bindings → [[template-syntax]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa child tidak boleh mengubah data parent langsung?**

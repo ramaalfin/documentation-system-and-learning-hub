@@ -29,7 +29,7 @@ roadmap-topic: [axios]
 ---
 ## Axios Interceptors
 
-> **Urutan baca**: #46 axios dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian C. API Styles & Data (Tahap 2).
+> **Urutan baca**: #46 axios dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 13g. API Calls (Tahap 2).
 > Sebelumnya: #45 fetch → [[data-fetching-patterns]] · Berikutnya: #47 apollo → [[graphql-with-vue]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa axios masih relevan kalau Nuxt sudah punya `$fetch`?**
@@ -1085,4 +1085,4 @@ Catatan URL: `https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_t
 - [[reactivity-fundamentals]] — composable mengembalikan ref; `watch` untuk reaksi perubahan data auth
 - [[lifecycle-hooks]] — `onBeforeUnmount` untuk `controller.abort()`, `onMounted` untuk akses browser API
 - [[../projects/askvue|askvue]] — target implementasi: `app/plugins/api.ts`, `useApi()`, auth ReqRes, refresh JWT
-- [[askvue-vue-roadmap]] — posisi #46 dari 82 topik, kolom Tahap 2
+- [[askvue-vue-roadmap]] — posisi #46 dari 82 topik, seksi 13g. API Calls (praktik Tahap 2)

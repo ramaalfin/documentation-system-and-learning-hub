@@ -25,7 +25,7 @@ related:
 
 ## Props
 
-> **Urutan baca**: #15 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A.
+> **Urutan baca**: #15 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 2. Components.
 > Sebelumnya: #14 → [[component-registration]] · Berikutnya: #16 slots → [[slots]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa komponen butuh props, bukan salin-tempel kode?**

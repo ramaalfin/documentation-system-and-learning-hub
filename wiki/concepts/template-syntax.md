@@ -2,7 +2,7 @@
 title: "Template Syntax"
 type: concept
 created: 2026-09-17
-updated: 2026-10-29
+updated: 2026-11-02
 tags: [vue, vue3, templates, syntax, interpolation, binding, directives, class-and-style, typescript, nuxt]
 sources:
   - ../../raw/Vue Templates.md
@@ -25,11 +25,12 @@ related:
   - "fallthrough-attributes.md"
   - "global-properties.md"
   - "../learning/askvue-vue-roadmap.md"
+  - "../sources/tutorial-vuejs-dasar-pzn.md"
 ---
 
 ## Template Syntax
 
-> **Urutan baca**: #1, #8 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A.
+> **Urutan baca**: #1, #8 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 3. Templates (#1) & 9. Forms Handling (#8).
 > Sebelumnya: — (awal) · Berikutnya: #2 components → [[component-registration]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa perlu template, tidak langsung tulis DOM seperti jQuery?**
@@ -40,13 +41,39 @@ data; Vue yang mengurus DOM-nya. Itulah standarisasi yang dibawa framework
 (lihat [[vue-progressive-framework]]). Template Vue tetap HTML valid —
 seperti HTML biasa, hanya saja ada `{{ }}` dan `v-*` sebagai jembatan data.
 
-Vue menggunakan HTML-based template syntax untuk declaratively bind rendered DOM ke component data. Semua template Vue adalah valid HTML yang bisa di-parse oleh browser.
+**Praktik dulu, baru teori** (cara belajar di kelas [[tutorial-vuejs-dasar-pzn]]):
+simpan cuplikan ini sebagai `App.vue`, jalankan `npm run dev`, lalu ketik di
+input-nya — lihat tampilannya berubah sendiri tanpa kita menyentuh DOM:
+
+```vue
+<script setup>
+import { ref } from 'vue' // di Nuxt baris ini tidak perlu (auto-import)
+const nama = ref('teman-teman')
+</script>
+
+<template>
+  <h1>Halo, {{ nama }}!</h1>
+  <input v-model="nama">
+</template>
+```
+
+Setelah cobalah, baru baca urutan di bawah: teks → HTML mentah → attribute →
+ekspresi → directive → class/style. Tiap bagian dibuka pertanyaan "kenapa"
+dulu, teknisnya menyusul.
+
+Vue memakai template berbasis HTML: teman-teman menulis markup seperti HTML
+biasa, lalu Vue menghubungkannya ke data komponen. Semua template Vue adalah
+HTML valid yang bisa di-parse browser — tidak ada bahasa baru yang harus
+dihafal di luar `{{ }}` dan `v-*`.
 
 Di balik layar, Vue mengompilasi template menjadi JavaScript yang highly-optimized. Digabung dengan reactivity system, Vue bisa menentukan jumlah component minimal yang harus di-re-render dan jumlah DOM manipulations minimal saat app state berubah. Karena itu template mendapat **compile-time optimizations** (hoisting, patch flags) yang tidak dimiliki render function mentah — lihat [[template-compilation]].
 
 ## 1. Text Interpolation
 
-Cara paling basic untuk menampilkan data:
+**Kenapa cukup tulis `{{ nilai }}` — tanpa `document.getElementById`?**
+Karena Vue menganggap isi kurung kurawal itu *ekspresi yang hidup*: nilainya
+dihitung ulang setiap data berubah, hasilnya mengisi teks di layar. Inilah
+cara paling dasar menampilkan data:
 
 ```vue
 <script setup>
@@ -97,7 +124,10 @@ const count = ref(42)
 
 ## 2. Raw HTML
 
-`{{ }}` menginterpretasi data sebagai **plain text**, bukan HTML:
+**Kenapa `{{ rawHtml }}` menampilkan tag-nya mentah, bukan merender-nya?**
+Karena Vue sengaja memperlakukan isi `{{ }}` sebagai **plain text** — dan itu
+perlindungan pertama terhadap XSS. Kalau yang diinginkan benar-benar HTML
+mentah (dari sumber terpercaya), pintunya ada satu: `v-html`:
 
 ```vue
 <script setup>
@@ -130,7 +160,11 @@ Detail soal directive `v-html` ada di [[template-directives]].
 
 ## 3. Attribute Binding (`v-bind`)
 
-Mustache **TIDAK** bisa digunakan di HTML attributes. Gunakan `v-bind`:
+**Kenapa mustache tidak boleh di dalam attribute?**
+Karena attribute butuh *nilai*, bukan potongan markup — `<div id="{{ x }}">`
+akan menghasilkan attribute literal berisi `{{ x }}` (browser tidak meng-compile
+template). Jembatannya adalah `v-bind`, dengan shorthand `:` yang jauh lebih
+sering dipakai:
 
 ```vue
 <template>
@@ -215,7 +249,11 @@ true      → attribute rendered
 
 ## 4. JavaScript Expressions
 
-Vue mendukung **full JavaScript expressions** di semua data bindings:
+**Kenapa di dalam `{{ }}` boleh ada kode JavaScript?**
+Karena yang dibutuhkan adalah *nilai hasil hitung*, bukan perintah — ekspresi
+seperti `count + 1` atau `ok ? 'YES' : 'NO'` menghasilkan satu nilai dan aman
+dihitung ulang berkali-kali. Vue mendukung **full JavaScript expressions** di
+semua data bindings:
 
 ```vue
 <template>
@@ -253,7 +291,10 @@ Daftar globals dibatasi oleh *globals allow list* di source Vue (`globalsAllowLi
 
 ## 5. Directives
 
-Directives adalah special attributes dengan prefix `v-`:
+**Kenapa ada simbol `v-` di mana-mana?**
+Karena Vue butuh pembeda yang jelas antara atribut untuk browser (yang statis)
+dan instruksi untuk Vue (yang reaktif). Directives adalah special attributes
+dengan prefix `v-`:
 
 ```vue
 <template>
@@ -347,7 +388,11 @@ Contoh:
 
 ## 6. Class and Style Binding
 
-`class` dan `style` adalah attribute **istimewa**: selain string, expression-nya boleh berupa **object** atau **array** (hasil normalisasi di-merge ke atribut yang sama). Tanpa fitur ini, menyusun class dinamis harus lewat string concatenation yang rawan salah.
+**Kenapa `class` dan `style` diperlakukan istimewa?**
+Karena dua attribute ini paling sering berubah mengikuti data — dan menulisnya
+sebagai string concatenation (`'badge-' + type`) rawan salah dan sulit dibaca.
+Maka Vue mengizinkan expression berupa **object** atau **array** untuk keduanya
+(hasil normalisasi di-merge ke attribute yang sama):
 
 ### 6.1 String (Cara Biasa)
 
@@ -578,6 +623,21 @@ Di Nuxt, sebagian besar import di template **tidak perlu ditulis**:
 - Caveat dari dokumen Nuxt: ref/computed yang bukan top-level di template **tidak otomatis di-unwrap** (aturan unwrap Vue untuk non-top-level refs) — bungkus dalam `computed` bila perlu.
 - Directive built-in (`v-if`, `v-bind`, `v-model`, …) selalu tersedia — itu bagian dari runtime Vue, bukan hasil auto-import; auto-import Nuxt hanya menyangkut components/composables/functions. Catatan SSR per directive: [[template-directives]].
 - Template Nuxt sudah di-compile saat build → `v-cloak` (yang hanya berguna pada no-build-step setup) biasanya tidak diperlukan.
+
+## Praktik di AskVue (konteks nyata)
+
+Materi ini bukan teori di atas kertas — di proyek AskVue dipakai tiap hari:
+
+- **`v-model` textarea prompt** (`app/pages/chat.vue`) = bagian #8 input-bindings;
+  Enter kirim / Shift+Enter newline di `ChatInput.vue`
+- **`:class` sidebar & status streaming** — kondisi aktif/topik sedang dibuka
+- **`:disabled` saat streaming** + label "Mengetik…" — boolean attribute binding
+- **`:src`/`:href` dinamis** di daftar topik dan artikel
+- Sanitasi `v-html` jawaban markdown dengan DOMPurify — praktik langsung dari
+  bagian #2 (XSS) di halaman ini
+
+Peta lengkap 82 topik: [[askvue-vue-roadmap]] · tontonan pendamping:
+[[tutorial-vuejs-dasar-pzn]] (bagian text interpolation & directives).
 
 ## Pitfall / Kesalahan Umum
 

@@ -33,7 +33,7 @@ roadmap-topic: [vitest, vue-testing-library, playwright]
 
 # Testing Vue: Vitest, Vue Testing Library & Playwright
 
-> **Urutan baca**: #74 vitest, #75 vue-testing-library, #76 playwright dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian G. Performance & Quality (Tahap 4).
+> **Urutan baca**: #74 vitest, #75 vue-testing-library, #76 playwright dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 13b. Testing (Tahap 4).
 > Sebelumnya: #72–73 debugging → [[vue-debugging]] dan [[error-handling]] · Berikutnya: #77 cypress (gap — ditutup Tahap 5), #78 vueuse → [[vueuse]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa menulis test di Vue bukan sekadar `expect(component).toBeOk`?**
@@ -44,7 +44,7 @@ by role, klik by text) sehingga test tidak rusak saat implementasi direfactor.
 Di AskVue semua pola ini dipraktikkan: unit test composable, component test,
 dan E2E Playwright.
 
-Halaman ini menutup **tiga topik pertama bagian G. Performance & Quality**: #74 **Vitest** (runner unit/component test berbasis Vite), #75 **Vue Testing Library** (pustaka render + query berbasis DOM, bukan instance komponen), dan #76 **Playwright** (runner E2E di browser sungguhan). Docs Vue di halaman `Scaling Up → Testing` memberi kerangkanya: ada **tiga tipe test** — *unit*, *component*, *end-to-end* — masing-masing melindungi dari jenis bug berbeda, dan rekomendasi resminya adalah **Vitest** untuk unit/component serta **Playwright** untuk E2E.
+Halaman ini menutup **tiga topik di seksi 13b. Testing peta Vue**: #74 **Vitest** (runner unit/component test berbasis Vite), #75 **Vue Testing Library** (pustaka render + query berbasis DOM, bukan instance komponen), dan #76 **Playwright** (runner E2E di browser sungguhan). Docs Vue di halaman `Scaling Up → Testing` memberi kerangkanya: ada **tiga tipe test** — *unit*, *component*, *end-to-end* — masing-masing melindungi dari jenis bug berbeda, dan rekomendasi resminya adalah **Vitest** untuk unit/component serta **Playwright** untuk E2E.
 
 Konteks nyata yang dipakai sebagai contoh sepanjang halaman: **AskVue** (Nuxt 4 + Vue 3.5) dengan **Vitest 5** (`vitest@^5.0.3`), **Vue Testing Library 8** (`@testing-library/vue@^8.1.0`), `@vue/test-utils@^2.5.1`, **jsdom 30**, tanpa `@nuxt/test-utils` dan tanpa Playwright (E2E dijadwalkan Tahap 4). Saat ini: **6 file spec, 48 test, semua hijau** (`npm test` → `vitest run`). Detail inventaris di bagian H.
 
@@ -1539,7 +1539,7 @@ Poin penting dari docs Nuxt:
 | 4 | halaman/container presentasional | perubahan sering, nilai assertion rendah | jangan dikejar |
 | 5 | konfigurasi, plugin sekali-jalan, slot kosong | mustahil diuji murah | `coverage.exclude` |
 
-Verifikasi Tahap 4 di [[askvue-vue-roadmap]]: **coverage composable/store ≥80%**. Itu sebabnya `coverage.include: ['app/**/*.{ts,vue}']` harus hati-hati — memasukkan seluruh `app/pages/*.vue` sekaligus menurunkan rata-rata tanpa menambah kepercayaan. Solusinya dua arah: naikkan coverage halaman penting (login, chat) dengan test komponen, atau kecualikan halaman trivia secara sadar dan **dokumentasikan** alasannya.
+Verifikasi Tahap 4 di [[askvue-progress]]: **coverage composable/store ≥80%**. Itu sebabnya `coverage.include: ['app/**/*.{ts,vue}']` harus hati-hati — memasukkan seluruh `app/pages/*.vue` sekaligus menurunkan rata-rata tanpa menambah kepercayaan. Solusinya dua arah: naikkan coverage halaman penting (login, chat) dengan test komponen, atau kecualikan halaman trivia secara sadar dan **dokumentasikan** alasannya.
 
 ### G.2 Test sebagai dokumentasi
 
@@ -1556,7 +1556,7 @@ Sebaliknya, test seperti `"test store"` atau `"snapshot 1"` tidak mendokumentasi
 
 ### G.3 Kapan menulis test (perintah docs Vue)
 
-Docs Vue: *"Start testing early!"* — semakin lama ditunda, semakin banyak dependensi dan semakin sulit dimulai. Pola Tahap 2–4 AskVue mengikuti: **implement → tulis test sebagai verifikasi → baru lanjut**; dan menurut [[askvue-vue-roadmap]] bagian Verifikasi: tulis test untuk fitur yang baru diimplementasikan, coverage dan Lighthouse CI sebagai gerbang kualitas akhir.
+Docs Vue: *"Start testing early!"* — semakin lama ditunda, semakin banyak dependensi dan semakin sulit dimulai. Pola Tahap 2–4 AskVue mengikuti: **implement → tulis test sebagai verifikasi → baru lanjut**; dan menurut [[askvue-progress]] (Cara Kerja — langkah Verifikasi): tulis test untuk fitur yang baru diimplementasikan, coverage dan Lighthouse CI sebagai gerbang kualitas akhir.
 
 ## H. Praktik AskVue: inventaris & rencana
 
@@ -2017,6 +2017,6 @@ Referensi tidak di-fetch tapi dirujuk sebagai konsep: kutipan Kent C. Dodds diku
 - [[axios-interceptors]] — #46: alur refresh-token single-flight yang diuji lewat adapter mock (`api-client.spec.ts`, D.5).
 - [[nuxt-ssr-plugins]] — #58–62: plugin runtime & SSR; alasan unit test memakai jsdom + `define: import.meta.client`, bukan server Nuxt.
 - [[vueuse]] — #78: komposable util yang datang berikutnya di Tahap 4 — banyak di antaranya (debounce, watch debounced) langsung teruji pola fake timers B.7.
-- [[askvue-vue-roadmap]] — peta posisi #74–76 dari 82 topik, bagian G. Performance & Quality (Tahap 4), termasuk keputusan menggeser E2E ke tahap ini.
+- [[askvue-vue-roadmap]] — peta posisi #74–76 dari 82 topik, seksi 13b. Testing (Tahap 4), termasuk keputusan menggeser E2E ke tahap ini.
 - [[forms-validation]] — #49–51: validasi Zod/vee-validate yang memunculkan test `login-form.spec.ts`; debounce search sebagai kasus fake timers.
 - [[nuxt-routing-middleware]] — #56–57: middleware auth & bring-back redirect; objek unit test D.3 dan skenario E2E #5 (H.3).

@@ -30,7 +30,7 @@ roadmap-topic: slots
 
 ## Slots
 
-> **Urutan baca**: #16 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A. Fundamentals.
+> **Urutan baca**: #16 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 12. Advanced Topics.
 > Sebelumnya: [[props]] (#15) · Berikutnya: [[provide-inject]] (#17) · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa butuh slots, bukan props teks saja?**

@@ -35,7 +35,7 @@ roadmap-topic: [performance, optimizing-renders]
 
 # Performa Vue
 
-> **Urutan baca**: #70 performance, #71 optimizing-renders dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian G. Performance & Quality (Tahap 4).
+> **Urutan baca**: #70 performance, #71 optimizing-renders dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 6. App Configurations (#70) & 5. Rendering (#71) (Tahap 4).
 > Sebelumnya: #63–66 → [[tailwind-css]] dan [[teleport-dynamic-components]] · Berikutnya: #72 debugging → [[vue-debugging]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa aplikasi Vue terasa lambat padahal framework-nya cepat?**
@@ -1120,7 +1120,7 @@ Yang perlu diingat agar tidak salah baca:
 
 - **Lab, bukan lapangan**: hasil Lighthouse disimulasikan (perangkat & jaringan terkendali), sehingga tidak mewakili pengguna nyata; INP tidak terukur di sini (H.1).
 - Audit seperti *Reduce JavaScript execution time*, *Avoid enormous network payloads*, *Minimize main-thread work*, dan *Optimize DOM size* adalah **penerjemahan langsung** dari G, E, dan F ke daftar periksa.
-- Untuk CI/budget, gabungkan dengan **Lighthouse CI** (target di AskVue: *Lighthouse CI pass* pada verifikasi Tahap 4 di [[askvue-vue-roadmap]]).
+- Untuk CI/budget, gabungkan dengan **Lighthouse CI** (target di AskVue: *Lighthouse CI pass* pada verifikasi Tahap 4 di [[askvue-progress]]).
 
 Alternatif yang juga disebut dokumentasi Vue/Nuxt untuk profil beban: **PageSpeed Insights** (gabung lab + lapangan), **WebPageTest** (pengujian mendalam, lintas lokasi/kondisi jaringan), **Chrome DevTools Performance panel**, **Vue DevTools** (profil render), dan **Nuxt DevTools** (tab *Timeline*, *Assets*, *Render Tree*, *Inspect*).
 
@@ -1189,7 +1189,7 @@ Target tindak lanjut yang mengikuti G.4: (a) pastikan `graphql`/`@apollo/client`
 ### I.4 Observasi yang sudah ada
 
 - `app/plugins/lazy.ts` — direktif `v-lazy` berbasis `IntersectionObserver` dengan fallback: pola F.4 yang sudah berjalan.
-- Tidak ditemukan pemakaian `shallowRef`, `v-memo`, atau virtual list di kode saat ini — ketiganya adalah pekerjaan Tahap 4 sesuai tabel di [[askvue-vue-roadmap]].
+- Tidak ditemukan pemakaian `shallowRef`, `v-memo`, atau virtual list di kode saat ini — ketiganya adalah pekerjaan Tahap 4 sesuai tabel di [[askvue-progress]].
 - `nuxt.config.ts` belum mengaktifkan `build.analyze` maupun `sourcemap` — diaktifkan hanya untuk sesi pengukuran, bukan permanen (ukuran build & waktu build bertambah).
 
 ## Pitfall / Kesalahan Umum
@@ -1514,5 +1514,5 @@ Aturan SSR yang berdampak pada performa:
 - [[tailwind-css]] — styling virtual list & state kartu topik tanpa menambah selector berat
 - [[vueuse]] — `useDebounceFn`, `useVirtualList`, `useIntersectionObserver`, `usePerformanceObserver`, `useRafFn` (topik #78; halaman belum tersedia)
 - [[pinia-state-management]] — `useState`/store dan aturan serialisasi payload SSR (Catatan Nuxt/SSR)
-- [[askvue-vue-roadmap]] — posisi #70–#71 dari 82, bagian G. Performance & Quality, Tahap 4; target praktik `v-memo`, virtual list, bundle analysis
+- [[askvue-vue-roadmap]] — posisi #70–#71 dari 82, seksi 6. App Configurations & 5. Rendering, Tahap 4; target praktik `v-memo`, virtual list, bundle analysis
 

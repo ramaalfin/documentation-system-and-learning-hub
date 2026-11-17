@@ -32,7 +32,7 @@ roadmap-topic: options-api
 ---
 ## Options API vs Composition API
 
-> **Urutan baca**: #42 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian C. API Styles & Data (Tahap 2).
+> **Urutan baca**: #42 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 7. API Styles (Tahap 2).
 > Sebelumnya: #41 composition-api → [[composition-api]] · Berikutnya: #43 api-calls → [[data-fetching-patterns]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa Vue masih menyimpan Options API kalau Composition API lebih baru?**
@@ -73,7 +73,7 @@ export default {
 Aturan (referensi `options-state`):
 
 - `data` adalah **fungsi yang mengembalikan objek polos** — fungsi dipanggil per instance sehingga tiap instance punya salinan state sendiri.
-- Objek hasil dibuat **reactive** oleh Vue; semua properti top-level **wajib** ada di dalamnya. Nilai belum tersedia → deklarasikan `null`/`undefined` sebagai placeholder agar Vue tahu properti itu ada.
+- Objek yang kamu kembalikan dari `data()` akan Vue ubah jadi **reaktif**. Vue akan memantau setiap properti di dalamnya: jika nilainya berubah, Vue tahu dan akan memperbarui tampilan komponen. Karena Vue hanya memantau properti yang sudah ada sejak awal, **kamu wajib menuliskan semua properti top-level di dalam objek `data()`**. Jika ada properti yang nilainya belum diketahui (misalnya masih menunggu data dari API), tetap tulis propertinya dengan nilai `null` atau `undefined` dulu sebagai penanda, agar Vue tahu bahwa properti itu memang ada dan harus diikutkan dalam sistem reaktivitas.
 - Penambahan properti baru ke `this.$data` dimungkinkan tapi **tidak disarankan** — deklarasikan sejak awal di `data()`.
 - Properti ber-prefix `_` atau `$` **tidak di-proxy** ke instance (bentrok dengan API internal Vue) → akses manual `this.$data._x`.
 - Jangan kembalikan objek ber-state sendiri (browser API, objek prototype) — hanya plain object state.
@@ -509,7 +509,7 @@ FAQ resmi membolehkan — dan kadang merekomendasikan — **kedua gaya dalam sat
 
 | Langkah | Aksi | Catatan |
 |---|---|---|
-| 0. Baseline | Pastikan semua test lulus sebelum mulai | Vitest + Testing Library (topik Tahap 4 di [[askvue-vue-roadmap]]) |
+| 0. Baseline | Pastikan semua test lulus sebelum mulai | Vitest + Testing Library (seksi 13b. Testing di [[askvue-vue-roadmap]]) |
 | 1. Komponen baru | Tulis `<script setup>` sejak awal | Jangan menulis gaya baru dengan opsi lama |
 | 2. Jembatani library | Komponen Options API yang perlu composable/library Composition → tambah opsi `setup()` | Pola resmi yang direkomendasikan FAQ untuk integrasi |
 | 3. Ekstrak logika | Pindahkan blok fitur dari `data`/`methods`/`computed`/`watch` ke composable, hook `onXxx` | Satu concern per migrasi; komponen tetap Options API di bagian lain |

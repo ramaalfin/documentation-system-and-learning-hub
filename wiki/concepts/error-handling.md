@@ -34,7 +34,7 @@ related:
 
 ## Error Handling di Vue
 
-> **Urutan baca**: #73 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian G. Performance & Quality (Tahap 4).
+> **Urutan baca**: #73 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 6. App Configurations (Tahap 4).
 > Sebelumnya: #72 debugging → [[vue-debugging]] · Berikutnya: #74 vitest → [[vue-testing]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa error di Vue perlu ditangani khusus?**
@@ -721,4 +721,4 @@ Bila plugin melempar error, plugin tersebut tidak dijalankan ulang sampai error 
 - [[vue-template-fundamentals]] — di mana error render terjadi dalam pipeline render
 - [[template-directives]] — directive hooks sebagai sumber error (`directive hook`)
 - [[slots]] — pola fallback UI serupa dengan error boundary
-- [[askvue-vue-roadmap]] — posisi #73 dari 82 topik (bagian G. Performance & Quality)
+- [[askvue-vue-roadmap]] — posisi #73 dari 82 topik (seksi 6. App Configurations)

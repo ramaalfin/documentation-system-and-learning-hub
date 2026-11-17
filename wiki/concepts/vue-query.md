@@ -34,7 +34,7 @@ roadmap-topic: tanstack-query
 
 ## TanStack Vue Query — Cache Server State (#48 tanstack-query)
 
-> **Urutan baca**: #48 tanstack-query dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian C. API Styles & Data (Tahap 2).
+> **Urutan baca**: #48 tanstack-query dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 13g. API Calls (Tahap 2).
 > Sebelumnya: #47 apollo → [[graphql-with-vue]] · Berikutnya: #49 forms → [[forms-validation]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa butuh library untuk fetch data, bukan fetch biasa?**
@@ -901,6 +901,6 @@ Catatan URL (koreksi setelah verifikasi):
 - [[reactivity-fundamentals]] — `ref`/`computed` yang menopang `data`, `isPending`, `queryKey` reaktif; pemisahan state klien vs server
 - [[lifecycle-hooks]] — `onMounted` vs library fetch; `onServerPrefetch` untuk SSR Vue Query
 - [[error-handling]] — menampilkan `error` dari `useQuery`/`useMutation` di UI, pola retry
-- [[askvue-vue-roadmap]] — posisi #48 dari 82 topik, bagian C. API Styles & Data (Tahap 2)
+- [[askvue-vue-roadmap]] — posisi #48 dari 82 topik, seksi 13g. API Calls (Tahap 2)
 - [[askvue-vue-roadmap]] — jalur belajar Vue secara menyeluruh
 - [[data-fetching-patterns]] — #43–#45 (`api-calls`, `api-styles`, `fetch`) · [[axios-interceptors]] — #46 axios

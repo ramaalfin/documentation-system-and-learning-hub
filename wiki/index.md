@@ -2,7 +2,7 @@
 title: Wiki Index
 type: index
 created: 2026-09-13
-updated: 2026-10-28 (Ingest AI Is Replacing Frontend Jobs: 1 source, 1 entity, 3 concepts)
+updated: 2026-11-12 (Restruktur peta Vue: pisah peta hierarkis & askvue-progress)
 tags: [index, navigation]
 ---
 
@@ -36,6 +36,8 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 - [[vue-js-explained-in-100-seconds]] - Video Fireship: inti Vue — komponen reaktif, template deklaratif, progressive framework (2026-10-14)
 - [[ai-is-replacing-frontend-jobs]] - Video theSeniorDev: 3 langkah bertahan (otomasi diri, full stack, domain) (2026-10-28)
 - [[tutorial-vuejs-dasar-pzn]] - Video PZN: kelas Vue.js dasar dari nol — motivasi framework, setup Vite, template → slots, gaya narasi "teman-teman" (2026-10-29)
+- [[every-software-architecture-pattern-explained]] - Video theSeniorDev: empat pola arsitektur modern (micro-frontend, BFF, API gateway, event-driven) + trade-off & hubungan antar pola (2026-11-07)
+- [[experienced-but-not-senior-enough]] - Video theSeniorDev: 5 alasan "senior on paper" (AI, fundamental, red tape, knowledge kantor, takut lead) + solusi (2026-11-11)
 
 ## Entities
 
@@ -92,11 +94,17 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 - [[frontend-to-fullstack-transition]] - Transisi FE → full stack: otomasi lapisan verifikasi, end-to-end ownership, replika backend, timeline 3–6 bulan (2026-10-28)
 - [[ai-era-engineering-roles]] - Peta peran design / product / forward deployed / systems engineer + skill & metriknya (2026-10-28)
 - [[domain-knowledge-over-tech-stack]] - Positioning berbasis sektor: nilai = stack × domain × bukti (2026-10-28)
+- [[engineering-judgment-ai-era]] - Anti paper tiger: judgment vs "mid proxy to AI", drilling coding tangan 30 menit/hari (2026-11-11)
+- [[fundamentals-depth-interviews]] - Interview senior menggali kedalaman: pola "just enough", petakan gap per konsep (2026-11-11)
+- [[end-to-end-ownership]] - Melawan red tape: paparan full lifecycle (CI/CD → produksi), operate at the border of possible (2026-11-11)
+- [[company-knowledge-trap]] - Jebakan knowledge satu perusahaan: aturan 5–7 tahun + referensi eksternal (meetup/OSS/volunteer) (2026-11-11)
+- [[technical-initiative]] - Technical/product/organizational initiative: ticket farming vs perbaikan mingguan tanpa izin (2026-11-11)
 
 ### 8. API, Data & Forms
 
 - [[composition-api]] - Composition API: setup(), this-loss, blok-fitur state→methods, composables, effectScope, async setup, TS, auto-import Nuxt (2026-10-09)
 - [[options-api-vs-composition]] - Options API lengkap vs Composition: merge strategy, migrasi incremental, kapan Options API tetap tepat; gap #42, praktik Tahap 5 (2026-10-09)
+- [[crud-data-management]] - CRUD lengkap: tabel index, tambah/edit/detail/hapus via modal, Options API & Composition API berdampingan (detail implementasi di cases/crud/) (2026-11-08)
 - [[data-fetching-patterns]] - API styles (REST/GraphQL/RPC), native fetch + streaming SSE, useFetch/useAsyncData/$fetch Nuxt, waterfall/paralel/pagination (2026-10-09)
 - [[axios-interceptors]] - Axios: instance, request/response interceptor, alur refresh-token single-flight, ReqRes, vs $fetch (2026-10-09)
 - [[graphql-with-vue]] - GraphQL di Vue: Apollo Client cache, vue-apollo v4 useQuery/useMutation/useSubscription, SSR, Rick and Morty (2026-10-09)
@@ -108,6 +116,7 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 - [[system-design-fundamentals]] - Distributed systems, availability nines, CAP theorem, load balancing (2026-10-12)
 - [[caching-and-partitioning]] - Strategi write cache, eviction, data partitioning, consistent hashing (2026-10-12)
 - [[sql-vs-nosql]] - SQL vs NoSQL, ACID, indexing & trade-off read/write (2026-10-12)
+- [[software-architecture-patterns]] - Pola arsitektur modern: micro-frontend, BFF, API gateway, event-driven + trade-off dan hubungan antar pola (2026-11-07)
 
 ### 10. Framework & Ecosystem
 
@@ -135,7 +144,8 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 
 ## Learning
 
-- [[askvue-vue-roadmap]] - Jalur belajar Vue/Nuxt utama: matriks 82 topik roadmap.sh → proyek AskVue (Nuxt 4), gaya PZN — pertanyaan "kenapa" → praktik (2026-10-29)
+- [[askvue-vue-roadmap]] - Peta hierarki 82 topik roadmap.sh/vue (mengikuti bentuk pohon aslinya) → halaman concepts; sumber kebenaran posisi & aksi topik (2026-11-12)
+- [[askvue-progress]] - Sisi waktu jalur Vue/Nuxt: rencana 6 tahap, aturan dual-loop, dan Progress Log praktik AskVue (2026-11-12)
 - [[tutorial-vuejs-dasar-pzn]] - Sumber utama jalur belajar: kelas Vue.js dasar PZN — tontonan pendamping urut dari nol sampai slots (2026-10-29)
 - [[system-design-interview-prep]] - Jalur belajar system design untuk technical interview (2026-10-12)
 - [[vue-em-interview-kisi-kisi]] - Kisi-kisi 23 pertanyaan EM untuk 101 Vue engineer + jawaban & red flag (2026-10-12)

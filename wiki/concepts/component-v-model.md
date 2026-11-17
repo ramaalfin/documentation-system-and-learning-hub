@@ -24,7 +24,7 @@ related:
 
 ## Component v-model
 
-> **Urutan baca**: #8, #27 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A/B.
+> **Urutan baca**: #8, #27 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 9. Forms Handling (#8) & 4. Directives (#27).
 > Sebelumnya: #7 event-handling → [[event-handling]] · Berikutnya: #9 computed-properties → [[reactivity-fundamentals]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa `v-model` di komponen custom terasa seperti sulap?**

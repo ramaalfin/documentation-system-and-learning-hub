@@ -25,7 +25,7 @@ roadmap-order: [9, 10]
 roadmap-topic: [computed-properties, watchers]
 ---
 ## Reactivity Fundamentals
-> **Urutan baca**: #9 computed-properties & #10 watchers dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A. Fundamentals.
+> **Urutan baca**: #9 computed-properties & #10 watchers dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 11. Computed Properties (#9) & 12. Advanced Topics (#10).
 > Sebelumnya: #8 input-bindings → [[template-syntax]] · Berikutnya: #11 lifecycle-hooks → [[lifecycle-hooks]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa tidak perlu `document.getElementById` lagi di Vue?**

@@ -36,27 +36,27 @@ materi berikutnya.
 
 ### Alur materi (urutan video)
 
-| # | Bahasan | Halaman wiki |
-|---|---|---|
-| 1 | Prasyarat kelas: JavaScript, Node.js, HTML/CSS (TypeScript opsional, kelas pakai JS) | — |
-| 2 | **Kenapa butuh framework?** — standarisasi tim; tanpa framework tiap orang gayanya beda → aplikasi sulit di-maintain | [[vue-progressive-framework]] |
-| 3 | Sejarah Vue: dibuat Evan You, rilis 2013, open source, kini dikelola core team | [[vue-progressive-framework]] · [[programmer-zaman-now]] |
-| 4 | **Komponen** = kumpulan kode independen (HTML+JS+CSS dalam satu file),Reusable; analogi: seperti function — tidak ada aturan ukuran, tujuannya dipakai berulang | [[single-file-components]] |
-| 5 | **Kenapa Vue?** — ekosistem dikembangkan core team sendiri (Vue Router, Pinia, Vite, Vitest) → integrasi mulus; kekurangan: ekosistem pihak ketiga tidak sebanyak React | [[vue-progressive-framework]] |
-| 6 | Setup proyek: `npm create vite@latest nama -- --template vue`, `npm install`, `npm run dev` | [[vue-template-fundamentals]] |
-| 7 | Options API vs Composition API; kelas fokus Composition API (yang direkomendasikan) | [[options-api-vs-composition]] · [[composition-api]] |
-| 8 | **Template**: di-compile Vue ke JS lalu dirender ke DOM (bukan tampil mentah) | [[template-compilation]] · [[template-syntax]] |
-| 9 | Text interpolation `{{ }}` (terinspirasi Mustache.js); `v-html`; `v-bind` (+ shorthand `:`), argumen directive | [[template-syntax]] · [[template-directives]] |
-| 10 | Event handling `v-on`/`@`, handler method vs inline | [[event-handling]] |
-| 11 | **Reactive state**: `ref()` vs `reactive()`; kenapa akses `.value` | [[reactivity-fundamentals]] |
-| 12 | `computed` untuk nilai turunan | [[reactivity-fundamentals]] |
-| 13 | `watch` untuk efek samping (termasuk deep watch & array/object) | [[reactivity-fundamentals]] |
-| 14 | Lifecycle: `onMounted` dll. | [[lifecycle-hooks]] |
-| 15 | **Komponen lanjutan**: buat komponen, props (`defineProps`), props validation | [[props]] |
-| 16 | Events antar-komponen: `defineEmits` / `$emit` | [[component-events]] |
-| 17 | **Slots**: default, named (`#nama`), scoped slot (data dari child ke parent) | [[slots]] |
-| 18 | `v-model` di komponen custom | [[component-v-model]] |
-| 19 | Penutup: rujuk API docs resmi sebagai referensi lengkap; **next: routing (SPA) & Pinia (state management)** | [[nuxt-routing-middleware]] · [[pinia-state-management]] |
+| #   | Bahasan                                                                                                                                                                 | Halaman wiki                                             |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| 1   | Prasyarat kelas: JavaScript, Node.js, HTML/CSS (TypeScript opsional, kelas pakai JS)                                                                                    | —                                                        |
+| 2   | **Kenapa butuh framework?** — standarisasi tim; tanpa framework tiap orang gayanya beda → aplikasi sulit di-maintain                                                    | [[vue-progressive-framework]]                            |
+| 3   | Sejarah Vue: dibuat Evan You, rilis 2013, open source, kini dikelola core team                                                                                          | [[vue-progressive-framework]] · [[programmer-zaman-now]] |
+| 4   | **Komponen** = kumpulan kode independen (HTML+JS+CSS dalam satu file),Reusable; analogi: seperti function — tidak ada aturan ukuran, tujuannya dipakai berulang         | [[single-file-components]]                               |
+| 5   | **Kenapa Vue?** — ekosistem dikembangkan core team sendiri (Vue Router, Pinia, Vite, Vitest) → integrasi mulus; kekurangan: ekosistem pihak ketiga tidak sebanyak React | [[vue-progressive-framework]]                            |
+| 6   | Setup proyek: `npm create vite@latest nama -- --template vue`, `npm install`, `npm run dev`                                                                             | [[vue-template-fundamentals]]                            |
+| 7   | Options API vs Composition API; kelas fokus Composition API (yang direkomendasikan)                                                                                     | [[options-api-vs-composition]] · [[composition-api]]     |
+| 8   | **Template**: di-compile Vue ke JS lalu dirender ke DOM (bukan tampil mentah)                                                                                           | [[template-compilation]] · [[template-syntax]]           |
+| 9   | Text interpolation `{{ }}` (terinspirasi Mustache.js); `v-html`; `v-bind` (+ shorthand `:`), argumen directive                                                          | [[template-syntax]] · [[template-directives]]            |
+| 10  | Event handling `v-on`/`@`, handler method vs inline                                                                                                                     | [[event-handling]]                                       |
+| 11  | **Reactive state**: `ref()` vs `reactive()`; kenapa akses `.value`                                                                                                      | [[reactivity-fundamentals]]                              |
+| 12  | `computed` untuk nilai turunan                                                                                                                                          | [[reactivity-fundamentals]]                              |
+| 13  | `watch` untuk efek samping (termasuk deep watch & array/object)                                                                                                         | [[reactivity-fundamentals]]                              |
+| 14  | Lifecycle: `onMounted` dll.                                                                                                                                             | [[lifecycle-hooks]]                                      |
+| 15  | **Komponen lanjutan**: buat komponen, props (`defineProps`), props validation                                                                                           | [[props]]                                                |
+| 16  | Events antar-komponen: `defineEmits` / `$emit`                                                                                                                          | [[component-events]]                                     |
+| 17  | **Slots**: default, named (`#nama`), scoped slot (data dari child ke parent)                                                                                            | [[slots]]                                                |
+| 18  | `v-model` di komponen custom                                                                                                                                            | [[component-v-model]]                                    |
+| 19  | Penutup: rujuk API docs resmi sebagai referensi lengkap; **next: routing (SPA) & Pinia (state management)**                                                             | [[nuxt-routing-middleware]] · [[pinia-state-management]] |
 
 ### Key takeaways (gaya penyampaian)
 
@@ -84,7 +84,7 @@ materi berikutnya.
 - **Konfirmasi urutan belajar**: video membuktikan urutan
   template → events → ref/computed/watch → lifecycle → komponen/props/emit/slots
   adalah jalur pemula yang teruji — sama dengan urutan di
-  [[askvue-vue-roadmap]] grup A.
+  peta [[askvue-vue-roadmap]] (seksi 2–4: Components, Templates, Directives).
 
 ### Catatan kritis
 

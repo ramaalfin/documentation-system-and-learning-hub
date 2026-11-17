@@ -123,7 +123,7 @@ Belum ada: Cypress (Tahap 5).
 
 ## Milestones
 
-Ikuti rencana 6 tahap di [[askvue-vue-roadmap]]:
+Ikuti rencana 6 tahap di [[askvue-progress]]:
 
 | Tahap | Fokus | Verifikasi | Status |
 |---|---|---|---|
@@ -132,7 +132,7 @@ Ikuti rencana 6 tahap di [[askvue-vue-roadmap]]:
 | 3 (minggu 5) | State, routing, SSR: Pinia `chat/user/settings`, `/topik/[slug]`, `/artikel`, middleware auth | Test store + middleware + persist, smoke SSR *(E2E Playwright digeser ke Tahap 4)* | **Selesai (2026-10-15)** — 48/48 test (baru 14 store + 3 middleware), build 40 route prerender, `/admin` 302 |
 | 4 (minggu 6) | Kualitas: `v-memo`, error handler → toast, Lighthouse CI | Coverage ≥80% | **Selesai (2026-10-16)** — 53/53 test (baru 5 useChatStream), 4/4 E2E Playwright, build + smoke SSR |
 | 5 (minggu 7) | Tutup 4 gap (Options API modul admin, Cypress, `/docs`, playground create-vue) | Gap = 0 | Belum |
-| 6 | Rekap matriks + sinkron `[[askvue-vue-roadmap]]` | 75 implement selesai | Belum |
+| 6 | Rekap peta + sinkron `[[askvue-vue-roadmap]]` | 75 implement selesai | Belum |
 
 ## Struktur Target
 
@@ -168,9 +168,9 @@ tests/            # Vitest unit + Playwright E2E
 
 | Dari wiki | Ke AskVue |
 |---|---|
-| [[askvue-vue-roadmap]] | Matriks 82 topik → tugas per tahap |
+| [[askvue-vue-roadmap]] | Peta 82 topik → halaman materi per topik |
 | `wiki/concepts/*` (26 halaman terkait Vue, 31 file total) | Teori tiap topik `implement` |
-| [[askvue-vue-roadmap]] | Progress skill di-update setiap tahap selesai |
+| [[askvue-progress]] | Rencana tahap + progress skill di-update setiap tahap selesai |
 
 Aturan dual-loop: **tidak menambah kode fitur tanpa halaman konsep, dan tidak
 menulis konsep tanpa dipraktikkan di AskVue.**
@@ -251,7 +251,7 @@ menulis konsep tanpa dipraktikkan di AskVue.**
 
 ## Related
 
-- [[askvue-vue-roadmap]] — matriks 82 topik roadmap.sh × proyek ini
-- [[askvue-vue-roadmap]] — jalur belajar Vue
+- [[askvue-vue-roadmap]] — peta 82 topik roadmap.sh × proyek ini
+- [[askvue-progress]] — rencana 6 tahap & log kemajuan jalur belajar Vue
 - [[vue-portfolio]] — proyek Vue lain (portfolio)
 - [[frontend-developer]] — tujuan karir

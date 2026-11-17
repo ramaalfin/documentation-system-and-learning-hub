@@ -30,7 +30,7 @@ priority: high
 
 ## Custom Directives
 
-> **Urutan baca**: #40 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian B. Template & Directives.
+> **Urutan baca**: #40 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 12. Advanced Topics.
 > Sebelumnya: #39 modifiers → [[template-directives]] · Berikutnya: #41 composition-api → [[composition-api]] (Tahap 2) · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa butuh directive kustom, padahal v-* sudah banyak?**

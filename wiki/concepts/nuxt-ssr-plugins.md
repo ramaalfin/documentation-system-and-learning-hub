@@ -41,7 +41,7 @@ roadmap-topic: [ssr, ssg, app-configurations, nuxtjs, plugins]
 
 ## Nuxt SSR & Plugins
 
-> **Urutan baca**: #58 ssr, #59 ssg, #60 app-configurations, #61 nuxtjs, #62 plugins dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian E. State & Routing (Tahap 3).
+> **Urutan baca**: #58 ssr, #59 ssg, #60 app-configurations, #61 nuxtjs, #62 plugins dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 13a. SSR / SSG / Nuxt · 6. App Configurations · 12. Advanced Topics (Tahap 3).
 > Sebelumnya: #56–#57 routing → [[nuxt-routing-middleware]] · Berikutnya: #63 tailwind → [[tailwind-css]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa butuh Nuxt, bukan Vue biasa + Vite?**
@@ -1273,7 +1273,7 @@ Yang belum terverifikasi penuh: perilaku bila kunci `routeRules` dieja salah (di
 - [[composition-api]] — konteks wajib composable, pitfall #12 state module scope di Nuxt
 - [[axios-interceptors]] — prinsip rahasia tidak boleh di bundle client (padanan `runtimeConfig` private)
 - [[../projects/askvue|askvue]] — implementasi: `routeRules` prerender `/artikel/**`, plugin `analytics.client.ts` + `auth.ts`, Tailwind v4 via `vite.plugins`
-- [[askvue-vue-roadmap]] — posisi #58–#62 dari 82 topik, kolom Tahap 3
+- [[askvue-vue-roadmap]] — posisi #58–#62 dari 82 topik (praktik Tahap 3)
 - [[askvue-vue-roadmap]] — jalur belajar Vue dari dasar sebelum masuk Nuxt
 
 Topik tetangga yang halamannya menyusul (teks biasa, bukan wikilink): #54–#55 state-management & pinia (state store yang dibahas di bagian C/G), #56–#57 vue-router & routing (guard yang dirujuk di tabel middleware), #63 tailwind-css (Tahap 4).

@@ -35,7 +35,7 @@ roadmap-topic: [api-calls, api-styles, fetch]
 ---
 ## Data Fetching Patterns
 
-> **Urutan baca**: #43 api-calls, #44 api-styles, #45 fetch dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian C. API Styles & Data (Tahap 2).
+> **Urutan baca**: #43 api-calls, #44 api-styles, #45 fetch dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 13g. API Calls (Tahap 2).
 > Sebelumnya: #42 options-api → [[options-api-vs-composition]] · Berikutnya: #46 axios → [[axios-interceptors]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa mengambil data di Vue punya banyak sekali cara?**
@@ -1177,4 +1177,4 @@ Catatan URL: `https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_t
 - [[lifecycle-hooks]] — `onMounted` (client-only) vs `onServerPrefetch`, cleanup saat unmount
 - [[error-handling]] — pemetaan error global, toast, `onErrorCaptured`, sanitasi konten dari API
 - [[../projects/askvue|askvue]] — target implementasi: `composables/useChatStream`, proxy Pollinations, auth ReqRes
-- [[askvue-vue-roadmap]] — posisi #43–#45 dari 82 topik, kolom Tahap 2
+- [[askvue-vue-roadmap]] — posisi #43–#45 dari 82 topik, seksi 13g. API Calls (praktik Tahap 2)

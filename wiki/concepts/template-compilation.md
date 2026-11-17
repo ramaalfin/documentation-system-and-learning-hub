@@ -29,7 +29,7 @@ related:
 
 ## Vue Template Compilation
 
-> **Urutan baca**: #1 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A.
+> **Urutan baca**: #1 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 3. Templates.
 > Sebelumnya: — (awal) · Berikutnya: #2 components → [[component-registration]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa perlu tahu isi "dapur" template?**

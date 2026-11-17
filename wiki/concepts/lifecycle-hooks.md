@@ -27,7 +27,7 @@ roadmap-topic: lifecycle-hooks
 
 ## Lifecycle Hooks
 
-> **Urutan baca**: posisi **#11** dari 82 · bagian **A. Fundamentals** — [[askvue-vue-roadmap]] · Sebelumnya: [[reactivity-fundamentals]] (#9–#10) · Berikutnya: [[single-file-components]] (#12)
+> **Urutan baca**: posisi **#11** dari 82 · seksi **8. Lifecycle Hooks** — [[askvue-vue-roadmap]] · Sebelumnya: [[reactivity-fundamentals]] (#9–#10) · Berikutnya: [[single-file-components]] (#12)
 
 **Kenapa komponen butuh "umur"?**
 Komponen Vue lahir, tumbuh, dan mati — dan momen-momen itu menentukan kapan

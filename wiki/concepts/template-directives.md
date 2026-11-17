@@ -35,7 +35,7 @@ roadmap-topic: [directives, v-bind, v-on, v-if, v-else, v-else-if, v-for, v-show
 
 ## Directives
 
-> **Urutan baca**: #21–#40 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian B. Template & Directives.
+> **Urutan baca**: #21–#40 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 4. Directives.
 > Sebelumnya: #20 async-components → [[async-components]] · Berikutnya: #41 composition-api (Tahap 2) · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa istilahnya "directive", bukan atribut biasa?**

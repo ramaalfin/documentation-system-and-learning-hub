@@ -32,7 +32,7 @@ roadmap-topic: [transition, transition-group]
 
 # Transisi & Animasi di Vue
 
-> **Urutan baca**: #64 transition, #65 transition-group dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian G. Performance & Quality (Tahap 4).
+> **Urutan baca**: #64 transition, #65 transition-group dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 12. Advanced Topics (Tahap 4).
 > Sebelumnya: #63 tailwind → [[tailwind-css]] · Berikutnya: #66 teleport → [[teleport-dynamic-components]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa menambah animasi bukan sekadar hiasan?**

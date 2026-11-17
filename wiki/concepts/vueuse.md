@@ -45,7 +45,7 @@ roadmap-topic: [vueuse]
 
 # VueUse — pustaka composable utilitas
 
-> **Urutan baca**: #78 vueuse dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian G. Performance & Quality (Tahap 4). #77 cypress adalah gap (ditutup Tahap 5) sehingga dilewati.
+> **Urutan baca**: #78 vueuse dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 13i. Utilities (Tahap 4). #77 cypress adalah gap (ditutup Tahap 5) sehingga dilewati.
 > Sebelumnya: #74–76 testing → [[vue-testing]] · Berikutnya: #79–80 vitepress & create-vue (gap) → [[askvue-vue-roadmap]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa perlu VueUse, bukan menulis utilitas sendiri?**
@@ -1366,7 +1366,7 @@ Uji komponen memakai mount + dispatch event keyboard/scroll (bukan fake API brow
 6. **Jangan menyimpan state aplikasi di VueUse** — `useStorage` untuk state lokal/UI, Pinia persist untuk app state; server state tetap `useAsyncData`/vue-query → [[pinia-state-management]].
 7. **Selalu jalur non-SSR** untuk `document`/`window`: target default, `onMounted`, atau `.client.vue`; jangan mengandalkan "mungkin aman" (tabel B.5).
 8. **Tulis composable sendiri hanya setelah mengecek docs** — 200+ fungsi mencakup sebagian besar kebutuhan mikro; bila menulis sendiri, tiru pola `toValue` + `tryOnScopeDispose` (bagian E).
-9. **Ukur dampaknya**: bundle sebelum/sesudah penggantian (bagian A.4) dan regresi lewat test — ini yang membuat topik #78 berada di bagian Performance & Quality bersama [[vue-testing]].
+9. **Ukur dampaknya**: bundle sebelum/sesudah penggantian (bagian A.4) dan regresi lewat test — ini yang membuat topik #78 berada di cabang Ecosystems bersama [[vue-testing]].
 10. **Kunci versi `@vueuse/core`** dan baca release notes saat naik mayor (v12 membuang Vue 2; v14.4.0 menambah `flush`/`isPending`).
 
 ## Catatan Nuxt/SSR
@@ -1415,7 +1415,7 @@ Sumber verifikasi perilaku internal (source resmi GitHub `vueuse/vueuse`):
 - [[lifecycle-hooks]] — siklus hidup yang mendasari cleanup otomatis (`tryOnScopeDispose` ≈ `onBeforeUnmount` otomatis).
 - [[reactivity-fundamentals]] — `ref`/`computed`, unwrap di template vs `.value`, `customRef` debounce alternatif, `useState` vs storage.
 - [[custom-directives]] — padanan directive untuk composable (`vIntersectionObserver`, `v-lazy` di AskVue).
-- [[vue-performance]] — sasaran bagian G: tree-shaking, Export Size, lazy load gambar/riwayat.
+- [[vue-performance]] — sasaran praktik Tahap 4: tree-shaking, Export Size, lazy load gambar/riwayat.
 - [[vue-testing]] — gap roadmap #77 (Cypress) yang ditutup Tahap 5; regresi setelah mengganti kode manual.
 - [[tailwind-css]] — breakpoint responsif yang dipasangkan dengan `useMediaQuery`.
 - [[pinia-state-management]] — pembagian tugas state global (Pinia persist) vs utilitas lokal (VueUse).
@@ -1423,4 +1423,4 @@ Sumber verifikasi perilaku internal (source resmi GitHub `vueuse/vueuse`):
 - [[teleport-dynamic-components]] — modal teleport tempat pola Escape menutup diterapkan.
 - [[data-fetching-patterns]] — peringatan nama reserved `useFetch` VueUse di Nuxt.
 - [[nuxt-ssr-plugins]] — `useHead`, auto-import Nuxt, batasan composable di plugin.
-- [[askvue-vue-roadmap]] — posisi #78 di urutan 1–82, Tahap 4 bagian G.
+- [[askvue-vue-roadmap]] — posisi #78 di urutan 1–82, seksi 13i. Utilities (Tahap 4).

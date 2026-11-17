@@ -27,7 +27,7 @@ related:
 ---
 ## Vue Template Fundamentals
 
-> **Urutan baca**: #1, #5 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A. Fundamentals.
+> **Urutan baca**: #1, #5 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 3. Templates (#1) & 10. Event Handling (#5).
 > Sebelumnya: — (awal) · Berikutnya: #2 components → [[component-registration]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa ada dua halaman tentang template (ini dan [[template-syntax]])?**

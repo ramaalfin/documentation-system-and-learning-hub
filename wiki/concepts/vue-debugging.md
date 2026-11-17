@@ -31,7 +31,7 @@ roadmap-topic: [debugging, error--warn-handler]
 
 # Debugging Vue & Nuxt
 
-> **Urutan baca**: #72 debugging, #73 error--warn-handler dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian G. Performance & Quality (Tahap 4).
+> **Urutan baca**: #72 debugging, #73 error--warn-handler dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 5. Rendering (#72) & 6. App Configurations (#73) (Tahap 4).
 > Sebelumnya: #70–71 performa → [[vue-performance]] · Berikutnya: #74 vitest → [[vue-testing]] · #73 didalami di [[error-handling]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa debug Vue tidak seperti console.log biasa?**
@@ -923,4 +923,4 @@ Gagal diverifikasi (404, dihapus dari docs): `https://vuejs.org/guide/scaling-up
 - [[axios-interceptors]] — menangkap error HTTP terpusat di interceptor
 - [[lifecycle-hooks]] — kapan hook dipanggil, konteks `info` untuk error per hook
 - [[template-compilation]] — peringatan compile-time vs runtime; production build stripping
-- [[askvue-vue-roadmap]] — posisi #72–73 dari 82 topik (bagian G. Performance & Quality)
+- [[askvue-vue-roadmap]] — posisi #72–73 dari 82 topik (seksi 5. Rendering & 6. App Configurations)

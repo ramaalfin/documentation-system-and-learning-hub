@@ -38,7 +38,7 @@ roadmap-topic: apollo
 
 ## GraphQL with Vue — Apollo Client & vue-apollo v4
 
-> **Urutan baca**: #47 apollo dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian C. API Styles & Data (Tahap 2).
+> **Urutan baca**: #47 apollo dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 13g. API Calls (Tahap 2).
 > Sebelumnya: #46 axios → [[axios-interceptors]] · Berikutnya: #48 tanstack-query → [[vue-query]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa GraphQL muncul di kelas Vue, bukan hanya REST?**
@@ -1187,5 +1187,5 @@ Catatan URL (koreksi setelah verifikasi):
 - [[error-handling]] — pola menampilkan `error` dari query/mutation di UI
 - [[provide-inject]] — mekanisme `provide(DefaultApolloClient, ...)` yang dipakai vue-apollo
 - [[single-file-components]] — seluruh contoh halaman ini memakai `<script setup>`
-- [[askvue-vue-roadmap]] — posisi #47 dari 82 topik, bagian C. API Styles & Data
+- [[askvue-vue-roadmap]] — posisi #47 dari 82 topik, seksi 13g. API Calls
 - [[askvue-vue-roadmap]] — jalur belajar Vue secara menyeluruh

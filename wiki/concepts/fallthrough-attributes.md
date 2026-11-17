@@ -27,7 +27,7 @@ related:
 
 ## Fallthrough Attributes (Attribute Inheritance)
 
-> **Urutan baca**: #13 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A.
+> **Urutan baca**: #13 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 2. Components.
 > Sebelumnya: #12 → [[single-file-components]] · Berikutnya: #14 component-registration → [[component-registration]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa `class` yang saya tulis di komponen tidak muncul?**

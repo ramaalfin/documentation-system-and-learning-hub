@@ -2,11 +2,12 @@
 title: "theSeniorDev"
 type: entity
 created: 2026-10-28
-updated: 2026-10-28
+updated: 2026-11-11
 tags: [entity, content-creator, channel, career, ai, fullstack, youtube]
 sources: [https://www.youtube.com/@therealseniordev]
 related:
   - "../sources/ai-is-replacing-frontend-jobs.md"
+  - "../sources/experienced-but-not-senior-enough.md"
   - "../concepts/frontend-to-fullstack-transition.md"
   - "../concepts/ai-era-engineering-roles.md"
 ---
@@ -28,9 +29,19 @@ mendapatkan offer.
 
 ### Konten terkait di wiki
 
+- [[every-software-architecture-pattern-explained]] — video 2026-11,
+  *"Every Software Architecture Pattern Explained (Micro-Frontends, BFF, API
+  Gateway, Event Driven)"*: empat pola arsitektur modern + trade-off dan
+  hubungan antar pola (dilengkapi konsep [[software-architecture-patterns]]).
 - [[ai-is-replacing-frontend-jobs]] — video 2026-10, *"AI Is Replacing Frontend
   Jobs, Here's How to Survive"*: tiga langkah bertahan (otomasi diri, full stack,
   domain knowledge) + peta peran design/product/FDE/systems engineer.
+- [[experienced-but-not-senior-enough]] — video 2026-11, *"experienced, but not
+  Senior enough? (here's how to fix it)"*: 5 alasan "senior on paper" (AI untuk
+  segalanya, fundamental lemah, red tape, knowledge spesifik kantor, takut ambil
+  lead) + solusi masing-masing — melahirkan 5 halaman concepts:
+  [[engineering-judgment-ai-era]], [[fundamentals-depth-interviews]],
+  [[end-to-end-ownership]], [[company-knowledge-trap]], [[technical-initiative]].
 
 ### Karakteristik konten
 

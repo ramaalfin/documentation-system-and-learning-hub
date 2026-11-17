@@ -34,12 +34,12 @@ roadmap-topic: progressive-framework-ecosystem
 ## Vue Progressive Framework
 
 > **Urutan baca**: posisi **#54–62** dari 82 (lintas-topik: state-management,
-> vue-router, plugins) · bagian **E. State, Routing, SSR** —
+> vue-router, plugins) · seksi **13. Ecosystems** (state, routing, SSR) —
 > [[askvue-vue-roadmap]] · Sebelumnya: [[forms-validation]] (#49–51) ·
 > Berikutnya: tailwind-css (#63, halaman menyusul)
 
 **Kenapa Vue menyebut dirinya "progressive"?**
-Karena Vue tidak menuntut Anda memakai semuanya sejak awal. Butuh hanya
+Karena Vue tidak menuntut Anda memakai semuanya sejak awal. Hanya butuh
 interaktivitas kecil di halaman statis? Cukup `createApp` beberapa baris.
 Aplikasi bertambah besar? Tambahkan router, Pinia, lalu Nuxt — tiap lapisan
 dipasang saat dibutuhkan, bukan sejak awal. Perbandingan dengan React di

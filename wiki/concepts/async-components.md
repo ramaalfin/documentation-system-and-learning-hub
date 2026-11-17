@@ -33,7 +33,7 @@ roadmap-topic: async-components
 
 ## Async Components
 
-> **Urutan baca**: #20 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A. Fundamentals.
+> **Urutan baca**: #20 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 12. Advanced Topics.
 > Sebelumnya: [[global-properties]] (#19) · Berikutnya: [[template-directives]] (#21) · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa komponen perlu bisa "dimuat terlambat"?**

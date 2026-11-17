@@ -51,7 +51,7 @@ roadmap-topic: [state-management, pinia]
 
 ## State Management & Pinia
 
-> **Urutan baca**: #54 state-management, #55 pinia dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian E. State & Routing (Tahap 3).
+> **Urutan baca**: #54 state-management, #55 pinia dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 13f. State Management (Tahap 3).
 > Sebelumnya: #49–#53 forms → [[forms-validation]] · Berikutnya: #56 vue-router → [[nuxt-routing-middleware]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa perlu Pinia, bukan ref biasa?**
@@ -1278,5 +1278,5 @@ Di-fetch sebelum menulis halaman ini:
 - [[error-handling]] — menangkap error action; `onError` pada `$onAction` untuk tracking runtime error
 - [[axios-interceptors]] — tempat memasang header/token hasil auth store pada request HTTP
 - [[single-file-components]] — `<script setup>` tempat `useStore()` dipanggil top-level
-- [[askvue-vue-roadmap]] — posisi #54–#55 (implement) dari 82 topik, bagian E. State & Routing; rencana store `chat`/`user`/`settings`
-- [[askvue-vue-roadmap]] — jalur belajar dasar Vue yang mendahului bagian State & Routing
+- [[askvue-vue-roadmap]] — posisi #54–#55 (implement) dari 82 topik, seksi 13f. State Management; rencana store `chat`/`user`/`settings`
+- [[askvue-vue-roadmap]] — jalur belajar dasar Vue yang mendahului seksi State & Routing

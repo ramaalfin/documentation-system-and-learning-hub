@@ -30,7 +30,7 @@ roadmap-topic: composition-api
 ---
 ## Composition API
 
-> **Urutan baca**: #41 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian C. API Styles & Data (Tahap 2).
+> **Urutan baca**: #41 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 7. API Styles (Tahap 2).
 > Sebelumnya: #40 custom-directives → [[custom-directives]] · Berikutnya: #42 options-api → [[options-api-vs-composition]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa ada Composition API, bukan cukup satu gaya saja?**

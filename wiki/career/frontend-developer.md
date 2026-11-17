@@ -2,7 +2,7 @@
 title: "Frontend Developer Career Path"
 type: career
 created: 2026-10-08
-updated: 2026-10-28
+updated: 2026-11-11
 tags: [career, frontend-engineer, react, nextjs, typescript, ai-native]
 sources: [../../raw/CV_Rama_Alfin.md]
 related:
@@ -210,6 +210,22 @@ konsultan).
 yang lebih realistis dan lebih tahan AI adalah **"front-end-heavy full stack di
 domain telco/ISP"** — perpanjangan pekerjaan yang sudah ada, bukan karier baru
 dari nol.
+
+### Self-check "senior on paper" (2026-11-11)
+
+Dari [[experienced-but-not-senior-enough]] (theSeniorDev): title senior tidak
+otomatis datang dengan lima hal ini — pakai sebagai cek berkala:
+
+| # | Sumber | Pertanyaan cek | Halaman |
+|---|---|---|---|
+| 1 | AI untuk segalanya | Masih menulis kode tanpa AI 30 menit/hari? | [[engineering-judgment-ai-era]] |
+| 2 | Fundamental lemah | Bisa jawab tingkat "kenapa" di topik inti? | [[fundamentals-depth-interviews]] |
+| 3 | Red tape | Bisa deploy/debug sendiri dari editor ke produksi? | [[end-to-end-ownership]] |
+| 4 | Knowledge kantor | Ada cerita dari konteks kedua (eksternal)? | [[company-knowledge-trap]] |
+| 5 | Takut ambil lead | Jumat sore terakhir: perbaikan apa yang kamu selesaikan sendiri? | [[technical-initiative]] |
+
+Mayoritas solusinya sudah ada di target 90 hari di atas (CI, E2E, satu tiket
+lintas layer) — cek ini menambah **kebiasaan mingguan** yang menopangnya.
 
 ### What Makes a "Highly Sought After" Frontend Engineer in 2026:
 

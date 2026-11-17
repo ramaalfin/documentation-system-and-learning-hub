@@ -29,7 +29,7 @@ roadmap-topic: global-properties
 
 ## Global Properties
 
-> **Urutan baca**: posisi **#19** dari 82 · bagian **A. Fundamentals** —
+> **Urutan baca**: posisi **#19** dari 82 · seksi **6. App Configurations** —
 > [[askvue-vue-roadmap]] · Sebelumnya: [[event-handling]] (#18) ·
 > Berikutnya: [[async-components]] (#20)
 

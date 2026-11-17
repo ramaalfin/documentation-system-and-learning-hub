@@ -31,7 +31,7 @@ roadmap-topic: provide--inject
 
 ## Provide / Inject
 
-> **Urutan baca**: #17 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A. Fundamentals.
+> **Urutan baca**: #17 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 12. Advanced Topics.
 > Sebelumnya: [[slots]] (#16) · Berikutnya: [[event-handling]] (#18) · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa perlu provide/inject, bukan props biasa?**

@@ -56,7 +56,7 @@ roadmap-topic: [vue-router, routing]
 
 ## Vue Router & Nuxt Routing
 
-> **Urutan baca**: #56 vue-router, #57 routing dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian E. State & Routing (Tahap 3).
+> **Urutan baca**: #56 vue-router, #57 routing dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 13d. Routing (Tahap 3).
 > Sebelumnya: #54–#55 state/pinia → [[pinia-state-management]] · Berikutnya: #58 ssr → [[nuxt-ssr-plugins]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa aplikasi Vue butuh router, bukan banyak file HTML?**
@@ -67,7 +67,7 @@ mengatur pindahnya itulah router — dan di Nuxt tugas ini diambil alih oleh
 **file-based routing**: buat file di `pages/`, rute jadi ada. Halaman ini juga
 membahas guard auth — tempat Anda berkata "yang belum login, jangan lewat sini".
 
-Halaman ini menutup dua topik berurutan di bagian **E. State & Routing**: **#56 `vue-router`** — library routing resmi Vue, konsep SPA routing, guards, dan lazy loading (bagian A) — lalu **#57 `routing`** — routing level aplikasi di Nuxt: file-based routing, `definePageMeta`, layouts, dan route middleware (bagian B).
+Halaman ini menutup dua topik berurutan di peta seksi **13d. Routing**: **#56 `vue-router`** — library routing resmi Vue, konsep SPA routing, guards, dan lazy loading (bagian A) — lalu **#57 `routing`** — routing level aplikasi di Nuxt: file-based routing, `definePageMeta`, layouts, dan route middleware (bagian B).
 
 Struktur halaman:
 
@@ -1469,5 +1469,5 @@ Di-fetch sebelum menulis halaman ini:
 - [[component-registration]] — `RouterView`/`RouterLink` terdaftar global via `app.use(router)`
 - [[forms-validation]] — pola `redirect` query roundtrip dipakai kembali setelah submit login
 - [[../projects/askvue|askvue]] — `app.vue` dengan `<NuxtPage>`/`<NuxtLayout>`, catch-all `app/pages/[...slug].vue`, rencana middleware auth
-- [[askvue-vue-roadmap]] — posisi #56–#57 (bagian E. State & Routing, Tahap 3) dari 82 topik
+- [[askvue-vue-roadmap]] — posisi #56–#57 (seksi 13d. Routing, Tahap 3) dari 82 topik
 - [[askvue-vue-roadmap]] — dasar Vue yang mendahului pemakaian router

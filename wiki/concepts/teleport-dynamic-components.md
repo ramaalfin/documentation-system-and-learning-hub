@@ -30,7 +30,7 @@ roadmap-topic: [teleport-components]
 
 ## Teleport & Komponen Dinamis
 
-> **Urutan baca**: #66 teleport-components dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian G. Performance & Quality (Tahap 4).
+> **Urutan baca**: #66 teleport-components dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 12. Advanced Topics (Tahap 4).
 > Sebelumnya: #64–65 transition → [[vue-transitions]] · Berikutnya: #67–69 baca alternatif UI → ringkas di [[tailwind-css]] bagian H · lalu #70 performance → [[vue-performance]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa modal harus "di-teleport", bukan biasa saja?**
@@ -1019,4 +1019,4 @@ Props `<Suspense>`: `timeout`, `suspensible`; events: `pending`, `resolve`, `fal
 - [[error-handling]] — `onErrorCaptured` untuk error async dependency di luar Suspense.
 - [[pinia-state-management]] — state yang dibuka/ditutup modal dan riwayat chat di AskVue.
 - [[tailwind-css]] — styling utility untuk overlay/dialog (posisi, z-index, transisi).
-- [[askvue-vue-roadmap]] — posisi #66 di bagian G. Performance & Quality.
+- [[askvue-vue-roadmap]] — posisi #66 di seksi 12. Advanced Topics.

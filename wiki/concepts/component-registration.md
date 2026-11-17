@@ -27,7 +27,7 @@ related:
 
 ## Component Registration
 
-> **Urutan baca**: #14 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — bagian A.
+> **Urutan baca**: #14 dari 82 ([roadmap.sh/vue](https://roadmap.sh/vue)) — seksi 2. Components.
 > Sebelumnya: #13 → [[fallthrough-attributes]] · Berikutnya: #15 props → [[props]] · Peta: [[askvue-vue-roadmap]]
 
 **Kenapa komponen perlu "didftarkan" dulu sebelum dipakai?**

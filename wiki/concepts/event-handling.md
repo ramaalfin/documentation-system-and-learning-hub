@@ -26,7 +26,7 @@ roadmap-topic: [binding-events, event-handling, inline--method-handlers]
 ## Event Handling
 
 > **Urutan baca**: posisi **#5, #7, #18** dari 82 (topik `binding-events`,
-> `event-handling`, `inline--method-handlers`) · bagian A. Fundamentals —
+> `event-handling`, `inline--method-handlers`) · seksi 10. Event Handling —
 > [[askvue-vue-roadmap]] · Sebelumnya: #4 rendering-lists → [[template-directives]] ·
 > Berikutnya: #6 events → [[component-events]]
 
