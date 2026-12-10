@@ -2,10 +2,12 @@
 title: "Programmer Zaman Now"
 type: entity
 created: 2026-10-29
-updated: 2026-10-29
+updated: 2026-12-10
 tags: [entity, youtube, indonesian, educator, programming, eko-kurniawan]
 related:
   - "../sources/tutorial-vuejs-dasar-pzn.md"
+  - "../sources/from-code-to-delivery-ai-developer-produktif.md"
+  - "../concepts/ai-assisted-development-workflow.md"
   - "../entities/fireship.md"
   - "../learning/askvue-vue-roadmap.md"
 ---
@@ -45,6 +47,9 @@ e-commerce terbesar di Indonesia dengan pengalaman kerja 11+ tahun.
 
 - [[tutorial-vuejs-dasar-pzn]] — "Tutorial Vue.js Dasar" (Vue 3 + Vite,
   Composition API, dari setup sampai slots)
+- [[from-code-to-delivery-ai-developer-produktif]] — "From Code to Delivery"
+  (video preview, ±10 menit): AI assistant untuk produktivitas developer,
+  paradigm shift tukang→mandor, instruksi spesifik + rules file, tooling AI agent
 
 ## Gaya narasi yang diadopsi wiki ini
 

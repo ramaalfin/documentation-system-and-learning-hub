@@ -2,7 +2,7 @@
 title: Wiki Index
 type: index
 created: 2026-09-13
-updated: 2026-11-12 (Restruktur peta Vue: pisah peta hierarkis & askvue-progress)
+updated: 2026-11-26 (Eksplorasi SGDS → analyses/ + ekosistem freelance + proyek design-system & web-katalog)
 tags: [index, navigation]
 ---
 
@@ -38,6 +38,8 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 - [[tutorial-vuejs-dasar-pzn]] - Video PZN: kelas Vue.js dasar dari nol — motivasi framework, setup Vite, template → slots, gaya narasi "teman-teman" (2026-10-29)
 - [[every-software-architecture-pattern-explained]] - Video theSeniorDev: empat pola arsitektur modern (micro-frontend, BFF, API gateway, event-driven) + trade-off & hubungan antar pola (2026-11-07)
 - [[experienced-but-not-senior-enough]] - Video theSeniorDev: 5 alasan "senior on paper" (AI, fundamental, red tape, knowledge kantor, takut lead) + solusi (2026-11-11)
+- [[designing-a-database-like-a-senior-engineer]] - Video: desain basis data produksi dari nol (PRD → ERD → 8 tabel → PK surrogate → FK → hubungan 1:1/1:N/M-N via join table) (2026-12-09)
+- [[from-code-to-delivery-ai-developer-produktif]] - Video PZN (preview ±10 mnt): AI assistant untuk produktivitas dev — tukang→mandor, instruksi spesifik + rules file, tooling AI agent (2026-12-10)
 
 ## Entities
 
@@ -91,6 +93,7 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 
 - [[agent-first-ui]] - Agent-first UI: desain interface untuk audiens manusia + AI agent (2026-10-10)
 - [[developer-as-ai-orchestrator]] - Developer sebagai AI orchestrator: spek → agent → review, outcome billing (2026-10-10)
+- [[ai-assisted-development-workflow]] - Workflow harian pakai AI coding: tukang→mandor, instruksi spesifik, rules file, scaffolding & CRUD, pola manual-dulu (2026-12-10)
 - [[frontend-to-fullstack-transition]] - Transisi FE → full stack: otomasi lapisan verifikasi, end-to-end ownership, replika backend, timeline 3–6 bulan (2026-10-28)
 - [[ai-era-engineering-roles]] - Peta peran design / product / forward deployed / systems engineer + skill & metriknya (2026-10-28)
 - [[domain-knowledge-over-tech-stack]] - Positioning berbasis sektor: nilai = stack × domain × bukti (2026-10-28)
@@ -116,6 +119,8 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 - [[system-design-fundamentals]] - Distributed systems, availability nines, CAP theorem, load balancing (2026-10-12)
 - [[caching-and-partitioning]] - Strategi write cache, eviction, data partitioning, consistent hashing (2026-10-12)
 - [[sql-vs-nosql]] - SQL vs NoSQL, ACID, indexing & trade-off read/write (2026-10-12)
+- [[database-design-principles]] - Alur desain basis data produksi: PRD minimal → ERD → tabel → optimasi (snake_case, plural, timestamps) → PK surrogate → hubungan (2026-12-09)
+- [[database-relationships]] - Tipe hubungan relasional: 1:1, 1:N, M-N via join table, aturan FK, true 1:1 dengan unique (2026-12-09)
 - [[software-architecture-patterns]] - Pola arsitektur modern: micro-frontend, BFF, API gateway, event-driven + trade-off dan hubungan antar pola (2026-11-07)
 
 ### 10. Framework & Ecosystem
@@ -141,6 +146,7 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 ## Analyses
 
 - [[second-brain-workflow-guide]] - Panduan lengkap menggunakan Second Brain secara efektif dan terstruktur
+- [[sgds-design-system-anatomy]] - Anatomi SGDS v3 (designsystem.tech.gov.sg): IA, pola halaman komponen, foundations/blocks/templates, seksi AI → blueprint design system untuk freelance (2026-11-26)
 
 ## Learning
 
@@ -154,6 +160,7 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 
 - [[CV_FE_Rama_Alfin]] — Source of truth CV Frontend (di-build ke PDF via scripts/build-cv.sh)
 - [[frontend-developer]] - Tujuan karir frontend developer
+- [[ekosistem-freelance]] - Ekosistem karir menuju Product Engineer (teknis × desain × bisnis): jalur eksplorasi UI/UX → BE → DevOps → proyek utuh; loop wiki + nuxt-docs + freelance-kit + proyek nyata (2026-11-26)
 
 ## Projects
 
@@ -164,10 +171,13 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 - [[ndh-2026-summary]] - NDH 2026: data governance Telkomsel — UI slicing, ongoing
 - [[vue-portfolio]] - Portfolio website menggunakan Vue.js 3
 - [[getjob-hiring-platform]] - GetJob: platform rekrutmen multi-peran, Next.js 14 (Completed)
+- [[AI Trading Bot for Crypto (ChatGPT) — Jerry Parker]] - Ingest video YouTube "AI trading bot" (ChatGPT): ringkasan + ⚠️ analisis red flag pola scam flash-loan-arbitrage — disimpan di projects/bot/ (Active)
 - [[fiberzone]] - Fiberzone (Varnion): website ISP dengan alur langganan end-to-end (Completed)
 - [[varnion-bali-company-profile]] - Company profile Varnion Bali: halaman produk, animasi, font self-hosted (Completed)
 - [[heyhao-web]] - HeyHao Web Dashboard: chat real-time & revenue untuk komunitas berbayar (Completed)
 - [[heyhao-app]] - HeyHao Mobile App: React Native lintas platform (Completed)
+- [[freelance-design-system]] - Design system + dokumentasi web ala SGDS sebagai seksi baru di nuxt-docs (Active)
+- [[web-katalog]] - Katalog meja & kursi kayu solid (Nuxt 4 + CMS + WhatsApp): FE selesai, system thinking BE dibuat (Active)
 
 ## Journal
 
