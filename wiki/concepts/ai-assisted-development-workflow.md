@@ -2,7 +2,7 @@
 title: "AI-Assisted Development Workflow (Vibe Coding ala Mandor)"
 type: concept
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 tags: [concept, ai, productivity, vibe-coding, ai-agent, claude-code, prompt-engineering, workflow, programmer-zaman-now]
 sources:
   - https://www.youtube.com/watch?v=vh5VbvP0dPM
@@ -10,6 +10,7 @@ related:
   - "../sources/from-code-to-delivery-ai-developer-produktif.md"
   - "../concepts/developer-as-ai-orchestrator.md"
   - "../concepts/engineering-judgment-ai-era.md"
+  - "../concepts/crud-data-management.md"
   - "../entities/programmer-zaman-now.md"
 ---
 
@@ -93,25 +94,119 @@ Kebiasaan yang menjaga judgment sekaligus memanfaatkan AI:
 
 Lawan dari pola ini: menyerahkan tugas tanpa paham tujuan → hasil ngawur, dan skill kita tidak tumbuh (lihat [[engineering-judgment-ai-era]]).
 
-## 7. Relevansi untuk Wiki Ini
+### Kurva belajar yang realistis
+
+| Fase | Yang terasa | Yang terjadi |
+|---|---|---|
+| Awal (beberapa task) | Lebih lambat daripada coding sendiri | Belum tahu konteks yang perlu diberikan; rules belum ada |
+| Tengah | Mulai seimbang | Rules file matang, contoh spesifikasi mulai dipakai ulang |
+| Setelah terbiasa | Task sejenis jauh lebih cepat | Instruksi detail jadi aset, bukan biaya per task |
+
+Jangan mengukur keberhasilan dari satu task pertama. Ukur setelah ada
+perbandingan sebelum/sesudah untuk jenis task yang sama.
+
+## 7. Template Rules File
+
+Rules file = dokumen markdown di repo yang dibaca agent setiap task. Nama
+tergantung tool: `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, atau bagian
+pengembangan di `README`.
+
+```markdown
+# Aturan Proyek
+
+## Struktur
+- Backend: controller → service → repository (query tidak boleh di controller)
+- Frontend: halaman di app/pages, komponen reusable di components/
+- Semua akses API lewat services/, bukan fetch langsung di komponen
+
+## Konvensi
+- TypeScript strict; tidak boleh `any` tanpa alasan tertulis
+- Nama file kebab-case; nama komponen PascalCase
+- Error response: { success: false, message: string }
+
+## Database
+- Primary key: surrogate id (UUID/bigint), bukan email/username
+- Semua tabel punya created_at & updated_at
+- Migration wajib punya rollback
+
+## Larangan
+- Jangan menambah dependency baru tanpa persetujuan
+- Jangan mengubah migrasi yang sudah dijalankan
+- Jangan menulis test yang selalu lolos (test palsu)
+
+## Perintah
+- Test: `npm test` / `go test ./...`
+- Lint: `npm run lint`
+```
+
+Setiap koreksi review yang berulang sebaiknya dipindahkan menjadi aturan baru —
+dengan begitu rules file ikut tumbuh bersama proyek.
+
+## 8. Anatomi Spesifikasi yang Baik
+
+Spesifikasi yang efektif menjawab lima hal:
+
+1. **Tujuan** — hasil akhir yang diinginkan, bukan hanya nama fitur.
+2. **Lokasi** — layer/file yang boleh disentuh.
+3. **Bentuk data** — struktur tabel, payload, tipe.
+4. **Batasan** — yang tidak boleh dilakukan/diubah.
+5. **Definisi selesai** — test, perilaku, atau acceptance criteria.
+
+```markdown
+## Task: Endpoint daftar produk dengan filter kategori
+
+### Tujuan
+GET /products?category=kayu&page=1 mengembalikan produk published + metadata
+pagination untuk halaman katalog.
+
+### Lokasi
+- handler/product.go (baru), service/product.go, repository/product.go
+- Jangan menyentuh file migrasi
+
+### Data
+Product: id, slug, name, price, category, is_published, created_at
+Response: { success, data: Product[], meta: { page, perPage, total } }
+
+### Batasan
+- Hanya produk is_published = true
+- Filter category opsional; page default 1, perPage max 50
+- Tidak boleh ada raw SQL di handler
+
+### Selesai bila
+- go test ./... hijau
+- Ada test: filter kosong, kategori tidak ada, page di luar range
+```
+
+## 9. Relevansi untuk Wiki Ini
 
 - [[developer-as-ai-orchestrator]] — **peran & billing** (spek → agent → review, outcome billing). Workflow ini adalah **praktik harian** dari peran tersebut.
 - [[engineering-judgment-ai-era]] — menjaga skill: "manual dulu, baru AI" + coding tangan rutin.
 - [[from-code-to-delivery-ai-developer-produktif]] — sumber video (PZN).
 - [[programmer-zaman-now]] — kanal/entity sumber.
 
-## 8. Pitfall
+## 10. Pitfall
 
 | Pitfall | Solusi |
 |---------|--------|
 | Instruksi general ("bikinin fitur A") | Spesifik: layer, DB, batasan, tujuan |
 | Menuntut AI menulis kode persis sesuai bayangan | Deskripsikan tujuan & acceptance criteria |
 | Tanpa rules → output tidak konsisten | Buat file aturan proyek, rujuk setiap prompt |
+| Rules file basi | Perbarui setiap ada keputusan arsitektur baru |
 | Menyerahkan tugas yang belum dipahami | Manual dulu, baru delegasikan |
 | Mengira AI selalu lebih cepat | Awal-awal bisa lebih lambat; investasi di instruksi & rules |
 | Ganti-ganti tool terus | Pilih satu workflow, kuasai, baru evaluasi |
+| Review formalitas | Baca diff penuh + jalankan test sebelum merge |
 
-## 9. Quick Reference
+## 11. Checklist Adopsi Mingguan
+
+- [ ] Rules file ada dan berisi struktur, konvensi, larangan, perintah test?
+- [ ] Minimal satu task minggu ini punya spesifikasi tertulis sebelum dikerjakan?
+- [ ] Diff AI dibaca penuh sebelum merge?
+- [ ] Ada test yang membuktikan perilaku (bukan test palsu)?
+- [ ] Ada koreksi review yang sudah dipindahkan menjadi aturan baru?
+- [ ] Saya masih menulis kode sendiri minimal beberapa jam per minggu?
+
+## 12. Quick Reference
 
 - Kita = **mandor/navigator**, AI = **tukang/driver**.
 - Hasil ngawur = **instruksi kurang spesifik** (bukan AI bodoh).

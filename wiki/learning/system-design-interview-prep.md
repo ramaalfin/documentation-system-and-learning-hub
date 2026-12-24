@@ -2,7 +2,7 @@
 title: "System Design Interview Prep"
 type: learning
 created: 2026-10-12
-updated: 2026-10-12
+updated: 2026-12-11
 tags: [learning, system-design, interview, career, distributed-systems]
 status: active
 priority: medium
@@ -12,6 +12,8 @@ related:
   - "../concepts/system-design-fundamentals.md"
   - "../concepts/caching-and-partitioning.md"
   - "../concepts/sql-vs-nosql.md"
+  - "../concepts/high-concurrency-counters.md"
+  - "../sources/belajar-system-design-likes-system.md"
   - "../career/frontend-developer.md"
 ---
 
@@ -28,6 +30,7 @@ framework/UI tanpa materi backend/infra.
 - [x] Paham SQL vs NoSQL, ACID, indexing
 - [x] Paham partitioning + consistent hashing
 - [ ] Latihan mendesain 3 sistem end-to-end (URL shortener, news feed, chat)
+- [x] Studi kasus pertama: Likes System (hot row → Redis buffer → eventual consistency)
 - [ ] Baca 1 sumber mendalam (ByteByteGo crash course)
 - [ ] Mock interview system design
 
@@ -59,9 +62,9 @@ framework/UI tanpa materi backend/infra.
 
 ### End-to-end Design Practice
 - Level: Beginner
-- Progress: 0%
-- Resources: []
-- Notes: "Belum mulai — target 3 sistem klasik."
+- Progress: 15%
+- Resources: [[belajar-system-design-likes-system]], [[high-concurrency-counters]]
+- Notes: "Likes System selesai dibaca; sudah bisa menjelaskan hot row, Redis INCR, worker flush, dan trade-off eventual consistency. Perlu latihan menulis jawaban sendiri + menambah idempotensi/crash recovery."
 
 ## Milestones
 
@@ -86,8 +89,15 @@ framework/UI tanpa materi backend/infra.
 - [[system-design-fundamentals]] — distribusi, CAP, load balancing
 - [[caching-and-partitioning]] — cache + partitioning + consistent hashing
 - [[sql-vs-nosql]] — pilihan DB, ACID, indexing
+- [[high-concurrency-counters]] — counter panas: Redis buffer + batch flush + eventual consistency
+- [[belajar-system-design-likes-system]] — studi kasus Likes System (Code Kyra)
 
 ## Progress Log
+
+### 2026-12-11
+- Ingest studi kasus Likes System dari Code Kyra (2026-02-14)
+- Menambah konsep high-concurrency-counters: hot row, Redis INCR, worker batch flush, eventual consistency, checklist production
+- Latihan end-to-end pertama dimulai (progress 15%)
 
 ### 2026-10-12
 - Ingest source video Kiki's Bytes (2024-09-10)

@@ -2,12 +2,13 @@
 title: "Developer sebagai AI Orchestrator (Peran Baru Frontend)"
 type: concept
 created: 2026-10-10
-updated: 2026-10-10
+updated: 2026-12-11
 tags: [concept, career, ai, orchestration, prompt-engineering, outcome-billing, frontend]
 sources: [https://www.youtube.com/watch?v=S7kUdfRI1lY]
 related:
   - "../sources/front-end-development-is-dead.md"
   - "../concepts/agent-first-ui.md"
+  - "../concepts/ai-assisted-development-workflow.md"
   - "../career/frontend-developer.md"
 ---
 
@@ -46,6 +47,11 @@ Spek eksplisit → delegasi ke agent → review ketat → test → iterasi
   test-nya benar (test palsu = ilusi aman).
 - **Domain knowledge tak tergantikan** — agent tidak tahu konteks bisnis,
   regulation, dan riwayat keputusan produk kamu.
+
+> **Mandor, bukan tukang** (dari [[from-code-to-delivery-ai-developer-produktif]]):
+> kalau output agent ngawur, penyebab utamanya biasanya bukan model — tapi
+> instruksi yang terlalu general dan tidak adanya aturan proyek tertulis.
+> Praktik operasionalnya ada di [[ai-assisted-development-workflow]].
 
 Contoh spek yang efektif untuk agent:
 

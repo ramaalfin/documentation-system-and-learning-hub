@@ -4,53 +4,24 @@
     "type": "split",
     "children": [
       {
-        "id": "f36e8c13f927a25a",
+        "id": "b2d30f0c9f7b05ba",
         "type": "tabs",
         "children": [
           {
-            "id": "a5a0398a0ce6163d",
+            "id": "9e9afa041be80fdb",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "wiki/career/frontend-developer.md",
+                "file": "wiki/daftar-isi.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "frontend-developer"
-            }
-          },
-          {
-            "id": "c75b0803237eab0a",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "wiki/career/ekosistem-freelance.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "ekosistem-freelance"
-            }
-          },
-          {
-            "id": "7471316a8002f35d",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "wiki/concepts/component-registration.md",
-                "mode": "source",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "component-registration"
+              "title": "daftar-isi"
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -84,7 +55,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "crud-",
+                "query": "",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -214,35 +185,35 @@
       "bases:Buat basis baru": false
     }
   },
-  "active": "c75b0803237eab0a",
+  "active": "9e9afa041be80fdb",
   "lastOpenFiles": [
+    "wiki/sources/i-aced-technical-interviews-system-design-basics.md",
+    "wiki/daftar-isi.md",
+    "wiki/index.md",
+    "wiki/learning/askvue-crud-team-learning.md",
+    "outline.md",
+    "transkrip.md",
+    "wiki/learning/askvue-vue-roadmap.md",
+    "wiki/learning/askvue-progress.md",
+    "wiki/concepts/database-design-principles.md",
+    "wiki/entities/code-kyra.md",
+    "wiki/concepts/high-concurrency-counters.md",
+    "wiki/sources/belajar-system-design-likes-system.md",
+    "archives/Belajar System Design - Likes System (Code Kyra).md",
+    "wiki/ingest-index.md",
+    "wiki/sources/from-code-to-delivery-ai-developer-produktif.md",
+    "wiki/concepts/ai-assisted-development-workflow.md",
+    "archives/from-code-to-delivery-ai-developer-produktif.md",
+    "wiki/concepts/ai-assisted-coding-workflow.md",
+    "wiki/sources/from-code-to-delivery-ai-developer-productivity.md",
+    "archives/From Code to Delivery - AI dan Produktivitas Developer (transcript).md",
+    "wiki/career/ekosistem-freelance.md",
     "wiki/concepts/props.md",
     "wiki/projects/web-katalog.md",
     "wiki/projects/freelance-design-system.md",
-    "wiki/career/ekosistem-freelance.md",
     "wiki/analyses/sgds-design-system-anatomy.md",
-    "wiki/learning/askvue-vue-roadmap.md",
     "wiki/concepts/component-registration.md",
-    "wiki/learning/askvue-progress.md",
-    "wiki/projects/bot/AI Trading Bot for Crypto (ChatGPT) — Jerry Parker.md",
-    "archives/AI Trading Bot for Crypto (ChatGPT) - Jerry Parker (transcript).md",
-    "raw/AI Trading Bot for Crypto (ChatGPT) - Jerry Parker (transcript).md",
-    "wiki/journal/template.md",
     "wiki/projects/bot",
-    "wiki/analyses/second-brain-workflow-guide.md",
-    "wiki/concepts/vue-query.md",
-    "wiki/career/frontend-developer.md",
-    "wiki/index.md",
-    "wiki/concepts/event-handling.md",
-    "wiki/concepts/template-syntax.md",
-    "wiki/concepts/single-file-components.md",
-    "wiki/concepts/vue-template-fundamentals.md",
-    "wiki/concepts/template-compilation.md",
-    "wiki/concepts/template-directives.md",
-    "wiki/sources/component-v-model.md",
-    "wiki/concepts/component-v-model.md",
-    "wiki/sources/single-file-components.md",
-    "wiki/sources/fallthrough-attributes.md",
     "wiki/concepts/cases/crud",
     "wiki/concepts/cases",
     "scripts/build-cv.sh",

@@ -2,13 +2,17 @@
 title: Wiki Index
 type: index
 created: 2026-09-13
-updated: 2026-11-26 (Eksplorasi SGDS → analyses/ + ekosistem freelance + proyek design-system & web-katalog)
+updated: 2026-12-11 (Ingest video PZN "From Code to Delivery" + studi kasus Likes System Code Kyra)
 tags: [index, navigation]
 ---
 
 # Wiki Index
 
 Content-oriented catalog of all wiki pages. Updated on every ingest.
+
+> **Lihat juga:** [Daftar Isi Wiki](daftar-isi.md) — satu halaman TOC berurutan: 82 topik roadmap.sh/vue + hasil ingest wiki.
+>
+> [Daftar Isi Ingest](ingest-index.md) — semua hasil ingest diurutkan kronologis berdasarkan tanggal dibuat.
 
 ## Sources
 
@@ -39,7 +43,8 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 - [[every-software-architecture-pattern-explained]] - Video theSeniorDev: empat pola arsitektur modern (micro-frontend, BFF, API gateway, event-driven) + trade-off & hubungan antar pola (2026-11-07)
 - [[experienced-but-not-senior-enough]] - Video theSeniorDev: 5 alasan "senior on paper" (AI, fundamental, red tape, knowledge kantor, takut lead) + solusi (2026-11-11)
 - [[designing-a-database-like-a-senior-engineer]] - Video: desain basis data produksi dari nol (PRD → ERD → 8 tabel → PK surrogate → FK → hubungan 1:1/1:N/M-N via join table) (2026-12-09)
-- [[from-code-to-delivery-ai-developer-produktif]] - Video PZN (preview ±10 mnt): AI assistant untuk produktivitas dev — tukang→mandor, instruksi spesifik + rules file, tooling AI agent (2026-12-10)
+- [[from-code-to-delivery-ai-developer-produktif]] - Video PZN: AI wajib di kantor, developer jadi mandor/navigator, spesifikasi detail + AI rules file, delegasi CRUD & scaffolding (2026-12-11)
+- [[belajar-system-design-likes-system]] - Code Kyra: studi kasus likes — hot row/row locking → Redis buffer + worker flush → eventual consistency & trade-off (2026-12-11)
 
 ## Entities
 
@@ -48,7 +53,8 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 - [[kikis-bytes]] - Kanal YouTube system design & interview prep
 - [[fireship]] - Brand konten developer: YouTube "100 Seconds", Bytes, kursus
 - [[theseniordev]] - Kanal YouTube + mentorship: transisi front-end → full stack di era AI (2026-10-28)
-- [[programmer-zaman-now]] - Kanal/kursus programming Indonesia (Eko Kurniawan); sumber gaya narasi wiki (2026-10-29)
+- [[programmer-zaman-now]] - Kanal/kursus programming Indonesia (Eko Kurniawan); sumber gaya narasi wiki + video adopsi AI (2026-10-29)
+- [[code-kyra]] - Kanal YouTube Indonesia: programming, karier, dan studi kasus system design (2026-12-11)
 
 ## Concepts
 
@@ -93,7 +99,7 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 
 - [[agent-first-ui]] - Agent-first UI: desain interface untuk audiens manusia + AI agent (2026-10-10)
 - [[developer-as-ai-orchestrator]] - Developer sebagai AI orchestrator: spek → agent → review, outcome billing (2026-10-10)
-- [[ai-assisted-development-workflow]] - Workflow harian pakai AI coding: tukang→mandor, instruksi spesifik, rules file, scaffolding & CRUD, pola manual-dulu (2026-12-10)
+- [[ai-assisted-development-workflow]] - Workflow praktis AI coding: rules file, spesifikasi 5 bagian, delegasi CRUD/scaffolding, kurva belajar & checklist adopsi (2026-12-11)
 - [[frontend-to-fullstack-transition]] - Transisi FE → full stack: otomasi lapisan verifikasi, end-to-end ownership, replika backend, timeline 3–6 bulan (2026-10-28)
 - [[ai-era-engineering-roles]] - Peta peran design / product / forward deployed / systems engineer + skill & metriknya (2026-10-28)
 - [[domain-knowledge-over-tech-stack]] - Positioning berbasis sektor: nilai = stack × domain × bukti (2026-10-28)
@@ -122,6 +128,7 @@ Content-oriented catalog of all wiki pages. Updated on every ingest.
 - [[database-design-principles]] - Alur desain basis data produksi: PRD minimal → ERD → tabel → optimasi (snake_case, plural, timestamps) → PK surrogate → hubungan (2026-12-09)
 - [[database-relationships]] - Tipe hubungan relasional: 1:1, 1:N, M-N via join table, aturan FK, true 1:1 dengan unique (2026-12-09)
 - [[software-architecture-patterns]] - Pola arsitektur modern: micro-frontend, BFF, API gateway, event-driven + trade-off dan hubungan antar pola (2026-11-07)
+- [[high-concurrency-counters]] - Counter panas: row locking, Redis INCR buffer, worker batch flush, eventual consistency, checklist production (2026-12-11)
 
 ### 10. Framework & Ecosystem
 

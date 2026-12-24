@@ -2,7 +2,7 @@
 title: "Caching Strategies & Data Partitioning"
 type: concept
 created: 2026-10-12
-updated: 2026-10-12
+updated: 2026-12-11
 tags: [concept, system-design, caching, cdn, partitioning, consistent-hashing, interview]
 sources:
   - https://www.youtube.com/watch?v=FxAom29OEKE
@@ -11,6 +11,7 @@ related:
   - "../sources/i-aced-technical-interviews-system-design-basics.md"
   - "../concepts/system-design-fundamentals.md"
   - "../concepts/sql-vs-nosql.md"
+  - "../concepts/high-concurrency-counters.md"
   - "../learning/system-design-interview-prep.md"
 ---
 
@@ -97,6 +98,16 @@ Tambah/hapus server → hanya rentang kecil yang berpindah owner.
 **Masalah yang dibuka partitioning:** join lintas partition sulit; rebalancing
 data tricky saat skala berubah.
 
+### Write-back untuk counter panas (hot row)
+
+Write-back bukan hanya untuk cache query. Pola yang sama dipakai untuk
+**counter konkurensi tinggi** (likes, views): increment ditampung di Redis,
+lalu di-flush batch oleh worker ke database setiap interval. Database tidak
+menerima ribuan write ke satu row; konsekuensinya eventual consistency.
+
+Lihat [[high-concurrency-counters]] dan studi kasus
+[[belajar-system-design-likes-system]].
+
 ### Pitfall
 
 | Pitfall | Solusi |
@@ -132,3 +143,4 @@ data tricky saat skala berubah.
 - [[sql-vs-nosql]] — bagaimana pilihan DB mempengaruhi skema partition.
 - [[system-design-interview-prep]] — jalur belajar.
 - [[i-aced-technical-interviews-system-design-basics]] — sumber.
+- [[high-concurrency-counters]] — penerapan write-back untuk counter panas (Redis + worker).

@@ -2,8 +2,8 @@
 title: "Programmer Zaman Now"
 type: entity
 created: 2026-10-29
-updated: 2026-12-10
-tags: [entity, youtube, indonesian, educator, programming, eko-kurniawan]
+updated: 2026-12-11
+tags: [entity, youtube, indonesian, educator, programming, eko-kurniawan, ai]
 related:
   - "../sources/tutorial-vuejs-dasar-pzn.md"
   - "../sources/from-code-to-delivery-ai-developer-produktif.md"
@@ -48,8 +48,24 @@ e-commerce terbesar di Indonesia dengan pengalaman kerja 11+ tahun.
 - [[tutorial-vuejs-dasar-pzn]] — "Tutorial Vue.js Dasar" (Vue 3 + Vite,
   Composition API, dari setup sampai slots)
 - [[from-code-to-delivery-ai-developer-produktif]] — "From Code to Delivery"
-  (video preview, ±10 menit): AI assistant untuk produktivitas developer,
-  paradigm shift tukang→mandor, instruksi spesifik + rules file, tooling AI agent
+  (10 menit, potongan gratis): adopsi AI wajib di kantor, peran developer
+  bergeser dari tukang ke mandor, pentingnya spesifikasi detail + rules file.
+  Konsep turunannya: [[ai-assisted-development-workflow]].
+
+## Pandangan tentang AI (dari video "From Code to Delivery", 2026-02)
+
+- AI coding assistant sudah **wajib** di tempat kerjanya; usage per user
+  diukur dan tim dengan usage tinggi justru lebih produktif.
+- Klaim internal: **±30% lebih cepat** dengan biaya $20–40/user/bulan —
+  lebih murah daripada menambah 30% headcount.
+- **Vibe coding** hanya berbahaya bila dikerjakan junior/orang tanpa dasar IT;
+  untuk senior, AI memperbesar throughput.
+- Developer harus jadi **navigator/mandor**, bukan eksekutor; hasil AI yang
+  ngawur adalah sinyal instruksi kurang spesifik atau tidak ada rules file.
+- Tool (Claude Code, Copilot, Codex, Gemini CLI, Cursor, Windsurf, Junie)
+  hampir setara; yang membedakan adalah kualitas konteks yang diberikan.
+- Use case pertama yang didemokan: **scaffolding proyek** untuk ekosistem tanpa
+  generator (Go, Rust) — menggantikan template yang harus dimaintain.
 
 ## Gaya narasi yang diadopsi wiki ini
 

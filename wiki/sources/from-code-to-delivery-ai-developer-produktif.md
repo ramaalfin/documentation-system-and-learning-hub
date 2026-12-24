@@ -2,7 +2,7 @@
 title: "From Code to Delivery: Bagaimana AI Membantu Developer Bekerja Lebih Produktif"
 type: source
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 tags: [source, ai, productivity, vibe-coding, ai-agent, claude-code, programmer-zaman-now, video-transcript]
 sources:
   - https://www.youtube.com/watch?v=vh5VbvP0dPM
@@ -116,6 +116,16 @@ Inti pesannya bukan "AI menggantikan programmer", melainkan **pergeseran peran**
 ---
 
 ## 5. Catatan Kritis
+
+### Klaim vs verifikasi
+
+| Klaim | Sifat | Catatan |
+|---|---|---|
+| 50% coding memakai AI | Pengalaman pribadi | Bukan benchmark; bergantung jenis pekerjaan |
+| Hampir 30% lebih cepat | Survei internal | Tanpa metodologi, sample, atau kontrol kualitas |
+| $20–40/user/bulan | Harga lisensi | Bisa berbeda per vendor & enterprise deal |
+| AI "tidak halusinasi" jika ada rules file | Klaim praktisi | Mengurangi, bukan menghilangkan; review tetap wajib |
+| Semua tool setara | Penyederhanaan | Workflow, konteks, dan integrasi tool tetap berbeda |
 
 - **Video preview terpotong.** Transkrip berakhir di menit ~10:00 dengan ajakan membership. Use case lain (CRUD, testing, delivery) yang dijanjikan judul "From Code to Delivery" **tidak tercakup** — hanya motivasi + use case setup project. Jangan mengklaim cakupan penuh.
 - **Angka tanpa metodologi terbuka:** "~30% lebih cepat", "$20–40/orang", "50% coding pakai AI". Ini **survei internal** & pengalaman pribadi, bukan studi independen. Perlakukan sebagai indikasi, bukan patokan.
